@@ -1,0 +1,90 @@
+---
+import RichText from './RichText.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  titleSerif?: string;
+  description: string;
+  badgeText?: string;
+  badgeVariant?: 'accent' | 'warn' | 'example' | 'ok';
+}
+
+const {
+  eyebrow = 'CP2b · Eixo 1',
+  title,
+  titleSerif,
+  description,
+  badgeText,
+  badgeVariant = 'accent',
+} = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap page-hero__inner">
+    <div class="page-hero__meta">
+      <span class="page-hero__eyebrow">{eyebrow}</span>
+      {badgeText && <span class={`badge badge--${badgeVariant}`}>{badgeText}</span>}
+    </div>
+    <h1 class="page-hero__title">
+      <RichText text={title} />
+      {titleSerif && (
+        <>
+          {' '}
+          <span class="serif">{titleSerif}</span>
+        </>
+      )}
+    </h1>
+    <p class="page-hero__desc"><RichText text={description} /></p>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background: var(--night);
+    color: var(--ink-inverse);
+    padding-top: calc(var(--head-h) + 3.25rem);
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #2b2723;
+  }
+
+  .page-hero__inner {
+    max-width: 54rem;
+    margin-inline: 0;
+  }
+
+  .page-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .page-hero__eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .page-hero__title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .page-hero__title .serif {
+    color: var(--sand);
+  }
+
+  .page-hero__desc {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--muted-inverse);
+    max-width: 48rem;
+  }
+</style>

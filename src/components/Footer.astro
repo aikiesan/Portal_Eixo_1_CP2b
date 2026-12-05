@@ -1,0 +1,113 @@
+---
+import type { SiteContent } from '../lib/content';
+import RichText from './RichText.astro';
+
+interface Props {
+  site: SiteContent;
+}
+
+const { site } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">{site.portalWordmark}<i>.</i></p>
+      <p class="footer-ack"><RichText text={site.footer.acknowledgment} /></p>
+      <p class="footer-contact"><RichText text={site.footer.contactLine} /></p>
+      <p class="footer-id-note"><RichText text={site.identityNote} /></p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Links públicos e referências</h2>
+      <ul class="footer-links">
+        {site.footer.links.map((item) => (
+          <li>
+            {item.url ? (
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                {item.label} ↗
+              </a>
+            ) : (
+              <span>
+                {item.label}: <RichText text={item.note || '[A CONFIRMAR]'} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--night);
+    color: var(--muted-inverse);
+    border-top: 1px solid #2b2723;
+    padding-block: 3rem 3.25rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .footer-brand {
+    margin: 0 0 0.65rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .footer-brand i {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .footer-ack,
+  .footer-contact {
+    margin: 0 0 0.65rem;
+    color: var(--ink-inverse);
+  }
+
+  .footer-id-note {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted-inverse);
+  }
+
+  .footer-heading {
+    margin: 0 0 0.75rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .footer-links a {
+    color: var(--ink-inverse);
+  }
+
+  .footer-links a:hover {
+    color: #ffffff;
+  }
+
+  @media (max-width: 780px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

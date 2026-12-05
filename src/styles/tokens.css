@@ -1,0 +1,74 @@
+/*
+ * ============================================================================
+ * TOKENS DE IDENTIDADE VISUAL — PORTAL DO EIXO 1 (CP2b)
+ * ============================================================================
+ * Baseado no sistema visual do data_BEPE (fundo areia, abertura escura,
+ * cartões brancos de figura, tipografia Instrument Sans + Instrument Serif)
+ * com acento provisório isolado neste arquivo.
+ *
+ * ATENÇÃO: Identidade visual provisória. Sem logo do CP2b nesta etapa.
+ * Quando a equipe de comunicação do CP2b aprovar a identidade oficial,
+ * basta substituir as variáveis abaixo — todo o portal herda automaticamente.
+ */
+
+:root {
+  /* Superfícies editoriais (sistema data_BEPE) */
+  --sand: #ebe8e2;
+  --sand-2: #dfdbd3;
+  --night: #171513;
+  --night-2: #24211e;
+  --paper: #ffffff;
+  --paper-2: #f4f2ed;
+
+  /* Tipografia e linhas (contraste WCAG AA/AAA) */
+  --ink: #22201d;
+  --ink-2: #4a4641;
+  --muted: #656058;
+  --ink-inverse: #f4f1eb;
+  --muted-inverse: #b9b3a9;
+  --rule: #e2ded6;
+  --line: #cfcac0;
+
+  /* Acento provisório (substituir pelas cores oficiais do CP2b após validação) */
+  --accent: #16897f;
+  --accent-strong: #0e5c55;
+  --accent-soft: #e2f2f0;
+  --accent-border: #a5d6d0;
+
+  /* Paleta auxiliar para figuras (referência data_BEPE) */
+  --c1: #16897f;
+  --c2: #2a46c9;
+  --c3: #d39a17;
+  --c4: #c84b31;
+  --c5: #6f6a62;
+
+  /* Estados, pendências [A CONFIRMAR] e marcação [EXEMPLO] */
+  --warn-bg: #fbf0d8;
+  --warn-border: #c57a14;
+  --warn-text: #5d3600;
+
+  --example-bg: #ece8f8;
+  --example-border: #6c57b8;
+  --example-text: #34246d;
+
+  --ok-bg: #e2f2ec;
+  --ok-border: #1b7857;
+  --ok-text: #0e4a35;
+
+  /* Foco de teclado (acessibilidade) */
+  --focus: #16897f;
+
+  /* Tipografia */
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escala e layout */
+  --wrap-max: 1240px;
+  --gutter: clamp(18px, 3.6vw, 44px);
+  --head-h: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgba(23, 21, 19, 0.05), 0 8px 24px rgba(23, 21, 19, 0.04);
+}

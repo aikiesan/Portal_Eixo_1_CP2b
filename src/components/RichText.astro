@@ -1,0 +1,20 @@
+---
+import { splitPlaceholders } from '../lib/format';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const segments = splitPlaceholders(text);
+---
+
+{segments.map((segment) =>
+  segment.kind === 'tbd' ? (
+    <mark class="tbd">{segment.text}</mark>
+  ) : segment.kind === 'example' ? (
+    <mark class="example-tag">{segment.text}</mark>
+  ) : (
+    segment.text
+  )
+)}

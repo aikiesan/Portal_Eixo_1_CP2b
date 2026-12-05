@@ -1,0 +1,234 @@
+---
+import type { SiteContent } from '../lib/content';
+import { t, type Locale } from '../i18n/ui';
+import { isActivePath, withBase } from '../lib/urls';
+
+interface Props {
+  site: SiteContent;
+  locale: Locale;
+}
+
+const { site, locale } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<header class="head" id="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href={withBase('/')}>
+      {site.portalWordmark}<i>.</i>
+    </a>
+
+    <button
+      type="button"
+      class="menu-btn"
+      id="menu-btn"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label={t(locale, 'openMenu')}
+      data-open-label={t(locale, 'openMenu')}
+      data-close-label={t(locale, 'closeMenu')}
+    >
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav id="primary-navigation" class="menu" aria-label={t(locale, 'primaryNavLabel')}>
+      {site.navigation.map((item) => {
+        const active = isActivePath(currentPath, item.href);
+        return (
+          <a
+            href={withBase(item.href)}
+            class:list={['menu-link', { on: active }]}
+            aria-current={active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const head = document.getElementById('site-head');
+  const toggle = document.getElementById('menu-btn') as HTMLButtonElement | null;
+  const nav = document.getElementById('primary-navigation');
+
+  const syncHeader = () => {
+    if (!head) return;
+    head.classList.toggle('solid', window.scrollY > 24);
+  };
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  if (toggle && nav) {
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', toggle.dataset.openLabel || 'Abrir menu');
+      nav.classList.remove('is-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        closeMenu();
+      } else {
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', toggle.dataset.closeLabel || 'Fechar menu');
+        nav.classList.add('is-open');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .head {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: var(--head-h);
+    color: var(--ink-inverse);
+    background: rgba(23, 21, 19, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .head.solid {
+    background: rgba(235, 232, 226, 0.92);
+    color: var(--ink);
+    border-bottom-color: var(--line);
+  }
+
+  .head-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .logo i {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .menu-link {
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    opacity: 0.82;
+    white-space: nowrap;
+    transition: opacity 0.16s ease, background-color 0.16s ease;
+  }
+
+  .menu-link:hover {
+    opacity: 1;
+    color: inherit;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .menu-link.on {
+    opacity: 1;
+    font-weight: 600;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+
+  .menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    place-items: center;
+  }
+
+  .menu-btn span,
+  .menu-btn span::before,
+  .menu-btn span::after {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+    margin: auto;
+    position: relative;
+  }
+
+  .menu-btn span::before,
+  .menu-btn span::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-btn span::before {
+    top: -5px;
+  }
+
+  .menu-btn span::after {
+    top: 5px;
+  }
+
+  @media (max-width: 960px) {
+    .menu-btn {
+      display: grid;
+    }
+
+    .menu {
+      display: none;
+      position: absolute;
+      top: var(--head-h);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.85rem var(--gutter) 1.1rem;
+      background: var(--night);
+      color: var(--ink-inverse);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 0.25rem;
+    }
+
+    .head.solid .menu {
+      background: var(--sand);
+      color: var(--ink);
+      border-bottom-color: var(--line);
+    }
+
+    .menu.is-open {
+      display: flex;
+    }
+
+    .menu-link {
+      padding: 0.6rem 0.85rem;
+    }
+  }
+</style>

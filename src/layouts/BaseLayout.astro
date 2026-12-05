@@ -1,0 +1,56 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { getSiteContent } from '../lib/content';
+import { DEFAULT_LOCALE, t, type Locale } from '../i18n/ui';
+import { withBase } from '../lib/urls';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import RichText from '../components/RichText.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  locale?: Locale;
+}
+
+const { title, description, locale = DEFAULT_LOCALE } = Astro.props;
+const site = getSiteContent(locale);
+const fullTitle = title === site.portalName ? title : `${title} · ${site.portalName}`;
+const metaDescription = description || site.tagline;
+---
+
+<!doctype html>
+<html lang={locale === 'pt-br' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={metaDescription} />
+    <meta name="theme-color" content="#171513" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">{t(locale, 'skipToContent')}</a>
+    <Header site={site} locale={locale} />
+    <main id="conteudo-principal" tabindex="-1">
+      <slot />
+      <div class="status-strip" role="note">
+        <div class="wrap status-strip__inner">
+          <span class="status-pill">
+            <i aria-hidden="true"></i>
+            {site.statusLabel}
+          </span>
+          <span><RichText text={site.statusNotice} /></span>
+        </div>
+      </div>
+    </main>
+    <Footer site={site} />
+  </body>
+</html>
