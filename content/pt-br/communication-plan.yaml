@@ -19,11 +19,11 @@ boardSection:
   subtitle: "Objetivo estratégico, aderência à missão do centro, decisões necessárias e estimativa de esforço."
   blocks:
     - heading: "Objetivo da proposta"
-      content: "Dar visibilidade periódica e acessível às bases públicas do Eixo 1 (REDU V3) e à plataforma PILAR-2b ao longo de 2027, por meio de 12 boletins mensais de uma página com depósito aberto no Zenodo (licença CC BY)."
+      content: "Dar visibilidade periódica e acessível às bases públicas do Eixo 1 (REDU V3) e à plataforma PILAR-2b ao longo de 2027, por meio de 12 boletins mensais de uma página arquivados com DOI numa comunidade CP2b no Zenodo (licença CC BY)."
     - heading: "Ligação com a missão do CP2b"
       content: "[A CONFIRMAR: explicitar a conexão direta com os objetivos de difusão científica, transferência de conhecimento e indicadores de impacto do CP2b/FAPESP]."
     - heading: "O que precisa de validação e aprovação"
-      content: "[A CONFIRMAR: listar aprovações esperadas — ex.: autorização do calendário conjunto de 12 boletins em 2027, uso da identidade visual oficial do CP2b neste portal e liberação do deploy no GitHub Pages]."
+      content: "Alinhamento conjunto sobre: (1) fluxo editorial em duas etapas — revisão e aprovação técnica por Lucas Nakamura Cerejo e Prof. Rubens Lamparelli, seguida do envio da URL do boletim para a agenda da Equipe de Comunicação do CP2b publicar no mês correspondente; (2) criação e curadoria de uma comunidade CP2b no Zenodo para emitir os DOIs (CC BY) dos boletins; (3) atualização do Boletim 02 com o indicador de ~1,2% do potencial N4 de biometano de SP; e (4) identidade visual oficial e autorização para ativar o GitHub Pages."
     - heading: "Estimativa de custo em tempo e pessoas"
       content: "[A CONFIRMAR: detalhar horas/mês estimadas para alunos autores, revisão técnica do Eixo 1, diagramação/revisão pela equipe de comunicação do CP2b e confirmar ausência de custo financeiro adicional de hospedagem no GitHub Pages/Zenodo]."
 
@@ -43,7 +43,7 @@ commsTeamSection:
       - part: "Parágrafo 3 — Metodologia e limites"
         detail: "Fonte pública dos dados, período de referência, licença e limites de interpretação (por exemplo, revisões retroativas da ANP)."
       - part: "Parágrafo 4 — Acesso, citação e DOI"
-        detail: "Link para explorar a PILAR-2b, baixar o CSV e citar o boletim via DOI permanente no Zenodo (CC BY)."
+        detail: "Link para explorar a PILAR-2b, baixar o CSV e citar o boletim via DOI permanente na comunidade CP2b no Zenodo (CC BY)."
 
   editorialWorkflow:
     title: "Fluxo editorial sugerido (em validação conjunta)"
@@ -54,12 +54,12 @@ commsTeamSection:
       - stage: "2. Redação inicial e figura/CSV"
         responsible: "Alunos do CP2b [A CONFIRMAR: lista de autores por mês]"
         description: "Produção do rascunho de 4 parágrafos curtos, tabela CSV de suporte e figura/camadas de mapa."
-      - stage: "3. Revisão científica e técnica"
+      - stage: "3. Revisão e aprovação técnica do Eixo 1"
         responsible: "Lucas Nakamura Cerejo e Prof. Rubens Lamparelli (Coordenação do Eixo 1)"
-        description: "Conferência numérica, rastreabilidade de fontes públicas, unidades e consistência metodológica."
-      - stage: "4. Edição de comunicação, identidade visual e publicação"
+        description: "Conferência numérica, rastreabilidade de fontes públicas, aprovação técnica final pelo Eixo 1 e depósito na comunidade CP2b no Zenodo (DOI sob licença CC BY)."
+      - stage: "4. Envio da URL para a agenda da Comunicação e divulgação mensal"
         responsible: "Equipe de Comunicação do CP2b [A CONFIRMAR: responsáveis]"
-        description: "Adequação de linguagem, aplicação da identidade visual oficial do CP2b, validação final, divulgação nos canais oficiais e liberação para DOI no Zenodo."
+        description: "Recebimento da URL do boletim aprovado para entrar na agenda mensal da Comunicação, adequação editorial/visual ao padrão do CP2b e publicação nos canais oficiais do mês."
 
   channels:
     title: "Canais sugeridos (sujeitos à validação da comunicação)"
@@ -67,7 +67,7 @@ commsTeamSection:
       - "[A CONFIRMAR: site oficial do CP2b — seção de boletins/notícias]"
       - "[A CONFIRMAR: redes sociais oficiais do CP2b]"
       - "[A CONFIRMAR: newsletter ou mailing institucional do CP2b e NIPE/UNICAMP]"
-      - "Página Boletins deste Portal do Eixo 1 + arquivamento permanente com DOI no Zenodo (CC BY)"
+      - "Página Boletins deste Portal do Eixo 1 (URL enviada para a agenda da Comunicação publicar no mês) + arquivamento permanente com DOI na comunidade CP2b no Zenodo (licença CC BY)"
 
   schedule2027:
     title: "Proposta preliminar de cronograma — 2027 (em validação)"
@@ -80,7 +80,7 @@ commsTeamSection:
         action: "Boletim 01 — Ecossistema do biogás: o ciclo do resíduo ao uso final (estreia do formato de uma página)."
         status: "Em validação"
       - period: "Fevereiro/2027"
-        action: "Boletim 02 — Atualização do boletim existente com o indicador de aproveitamento (~1,2% do potencial N4 de biometano de SP; PILAR-2b CP2b v5.1 + ANP Dados Abertos)."
+        action: "Boletim 02 — Atualização do boletim existente com o indicador de aproveitamento de ~1,2% do potencial N4 de biometano de SP (PILAR-2b / CP2b v5.1, cenário med: 6,158 bi Nm³/ano; ANP Dados Abertos, acumulado nov./2025 a out./2026, extração em 23/11/2026), com DOI na comunidade CP2b no Zenodo."
         status: "Em validação"
       - period: "Março a dezembro/2027"
         action: "Boletins 03 a 12 — Série mensal adaptada de abstracts submetidos ao III BBC Brazil, escrita por alunos do CP2b."
