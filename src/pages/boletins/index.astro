@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import RichText from '../../components/RichText.astro';
+import { getBulletinsContent } from '../../lib/content';
+import { t } from '../../i18n/ui';
+import { withBase } from '../../lib/urls';
+
+const locale = 'pt-br';
+const data = getBulletinsContent(locale);
+const publishedCount = data.calendar2027.filter((b) => b.status === 'publicado').length;
+const preparedCount = data.calendar2027.filter((b) => b.status === 'em_preparacao').length;
+---
+
+<BaseLayout title={data.pageTitle} description={data.pageDescription} locale={locale}>
+  <PageHeader
+    eyebrow="Série mensal · 2027"
+    title="Boletins"
+    titleSerif="do Eixo 1"
+    description={data.intro}
+    badgeText="TODOS EM PREPARAÇÃO"
+    badgeVariant="warn"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="callout callout--warn" role="note">
+        <h2>Série em preparação — nenhum boletim publicado nesta etapa</h2>
+        <p><RichText text={data.editorialNotice} /></p>
+        <p><RichText text={data.seriesRule} /></p>
+      </div>
+
+      <dl class="ledger ledger--spaced">
+        <div>
+          <dt>Edições planejadas (2027)</dt>
+          <dd>{data.calendar2027.length}<span class="ledger__note">1 boletim por mês</span></dd>
+        </div>
+        <div>
+          <dt>Publicados</dt>
+          <dd>{publishedCount}<span class="ledger__note">Aguardando validação editorial</span></dd>
+        </div>
+        <div>
+          <dt>Em preparação</dt>
+          <dd>{preparedCount}<span class="ledger__note">Sem texto até aprovação final</span></dd>
+        </div>
+        <div>
+          <dt>Depósito previsto</dt>
+          <dd>Zenodo<span class="ledger__note">DOI individual · licença CC BY</span></dd>
+        </div>
+      </dl>
+
+      <!-- Modelo único de demonstração [EXEMPLO] -->
+      <article class="card demo-card">
+        <div class="demo-card__head">
+          <div>
+            <span class="badge badge--example">{t(locale, 'bulletinDemo')}</span>
+            <h2 class="demo-card__title">
+              <RichText text={data.demoBulletin.titulo} />
+            </h2>
+            <p class="demo-card__desc">
+              <RichText text={data.demoBulletin.pergunta} />
+            </p>
+          </div>
+          <a class="btn btn--dark" href={withBase(`/boletins/${data.demoBulletin.slug}/`)}>
+            Ver modelo de página [EXEMPLO] →
+          </a>
+        </div>
+        <p class="demo-card__meta">
+          Demonstração da estrutura de um boletim de uma página (título, pergunta do setor, figura com CSV, 4 parágrafos curtos, autores, fonte, data e campo para DOI do Zenodo). Não representa publicação oficial.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="calendario-2027-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Calendário 2027</p>
+          <h2 id="calendario-2027-titulo">
+            Doze meses, <span class="serif">uma pergunta por edição</span>
+          </h2>
+          <p>
+            Janeiro e fevereiro reúnem o ciclo do biogás e a atualização do Boletim 02; de março a dezembro, cada edição adapta um abstract submetido ao III BBC Brazil.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Nº</th>
+              <th scope="col">Mês</th>
+              <th scope="col">Título / Tema</th>
+              <th scope="col">Origem</th>
+              <th scope="col">Status</th>
+              <th scope="col">DOI Zenodo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.calendar2027.map((item) => (
+              <tr>
+                <td><strong>{item.numero}</strong></td>
+                <td>{item.mes}</td>
+                <td>
+                  {item.status === 'publicado' ? (
+                    <a class="bulletin-link" href={withBase(`/boletins/${item.slug}/`)}>
+                      <strong><RichText text={item.titulo} /></strong>
+                    </a>
+                  ) : (
+                    <strong><RichText text={item.titulo} /></strong>
+                  )}
+                  <div class="row-sub"><RichText text={item.tema} /></div>
+                </td>
+                <td><RichText text={item.origem} /></td>
+                <td>
+                  {item.status === 'publicado' ? (
+                    <span class="badge badge--ok">{t(locale, 'bulletinPublished')}</span>
+                  ) : (
+                    <span class="badge badge--warn">{t(locale, 'bulletinPrepared')}</span>
+                  )}
+                </td>
+                <td>
+                  {item.zenodoDoi ? (
+                    <a href={`https://doi.org/${item.zenodoDoi}`} target="_blank" rel="noopener noreferrer">
+                      {item.zenodoDoi}
+                    </a>
+                  ) : (
+                    <span class="muted-text">{item.zenodoNote}</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ledger--spaced {
+    margin-block: 2rem;
+  }
+
+  .demo-card {
+    border-top: 4px solid var(--example-border);
+    background: var(--paper);
+  }
+
+  .demo-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+  }
+
+  .demo-card__title {
+    margin: 0.7rem 0 0.4rem;
+    font-size: 1.32rem;
+    color: var(--ink);
+  }
+
+  .demo-card__desc {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 44rem;
+  }
+
+  .demo-card__meta {
+    margin: 1rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .bulletin-link {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .bulletin-link:hover {
+    text-decoration: underline;
+    color: var(--accent-strong);
+  }
+
+  .row-sub {
+    margin-top: 0.25rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .muted-text {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+</style>

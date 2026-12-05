@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CascadeFigure from '../../components/CascadeFigure.astro';
+import RichText from '../../components/RichText.astro';
+import { getBulletinsContent, getDatasetsContent, type BulletinEntry } from '../../lib/content';
+import { withBase } from '../../lib/urls';
+
+export function getStaticPaths() {
+  const bulletins = getBulletinsContent('pt-br');
+  const published = bulletins.calendar2027.filter((b) => b.status === 'publicado');
+  const items: BulletinEntry[] = [bulletins.demoBulletin, ...published];
+
+  return items.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: BulletinEntry;
+}
+
+const { entry } = Astro.props;
+const locale = 'pt-br';
+const isDemo = entry.status === 'exemplo';
+const datasets = getDatasetsContent(locale);
+---
+
+<BaseLayout title={entry.titulo} description={entry.pergunta} locale={locale}>
+  <PageHeader
+    eyebrow={`Boletim ${entry.numero} · ${entry.mes}`}
+    title={entry.titulo}
+    description={entry.pergunta}
+    badgeText={isDemo ? 'MODELO DE DEMONSTRAÇÃO [EXEMPLO]' : 'PUBLICADO'}
+    badgeVariant={isDemo ? 'example' : 'ok'}
+  />
+
+  <section class="section">
+    <div class="wrap bulletin-wrap">
+      <div class="back-row">
+        <a class="btn btn--outline btn--sm" href={withBase('/boletins/')}>
+          ← Voltar ao calendário de Boletins
+        </a>
+      </div>
+
+      {isDemo && (
+        <div class="callout callout--example" role="note">
+          <h2>Página de demonstração [EXEMPLO] — não é um boletim publicado</h2>
+          <p>
+            Este modelo ilustra o formato editorial de uma página (pergunta do setor, figura com CSV público, quatro parágrafos curtos, autoria, fontes, data e DOI do Zenodo). Todos os 12 boletins de 2027 permanecem com status <strong>em preparação</strong>.
+          </p>
+        </div>
+      )}
+
+      <article class="bulletin-sheet">
+        <div class="card question-box">
+          <p class="eyebrow">Pergunta do setor</p>
+          <p class="question-box__text"><RichText text={entry.pergunta} /></p>
+        </div>
+
+        <!-- Figura principal -->
+        {isDemo ? (
+          <CascadeFigure figure={datasets.cascadeFigure} />
+        ) : (
+          entry.figura && (
+            <figure class="card">
+              <h2 class="fig-heading"><RichText text={entry.figura.titulo} /></h2>
+              <p><RichText text={entry.figura.descricao} /></p>
+              <figcaption class="fig-src">
+                <span><RichText text={entry.figura.sourceLine} /></span>
+                {entry.figura.csvPath && (
+                  <a class="csv-link" href={withBase(entry.figura.csvPath)} download>
+                    {entry.figura.csvLabel || 'Números (CSV)'} ↓
+                  </a>
+                )}
+              </figcaption>
+            </figure>
+          )
+        )}
+
+        <!-- 4 parágrafos curtos -->
+        <div class="card prose-card">
+          <p class="eyebrow">Leitura em quatro parágrafos</p>
+          <div class="prose-paragraphs">
+            {entry.paragrafos.map((paragraph) => (
+              <p><RichText text={paragraph} /></p>
+            ))}
+          </div>
+        </div>
+
+        <!-- Ficha técnica do boletim -->
+        <div class="card">
+          <p class="eyebrow">Ficha técnica e rastreabilidade</p>
+          <dl class="meta-grid">
+            <div class="meta-item">
+              <dt>Autores e revisão</dt>
+              <dd><RichText text={entry.autores} /></dd>
+            </div>
+            <div class="meta-item">
+              <dt>Fonte dos dados</dt>
+              <dd><RichText text={entry.fonteDados} /></dd>
+            </div>
+            <div class="meta-item">
+              <dt>Data de publicação</dt>
+              <dd><RichText text={entry.dataPublicacao} /></dd>
+            </div>
+            <div class="meta-item">
+              <dt>DOI no Zenodo (CC BY)</dt>
+              <dd>
+                {entry.zenodoDoi ? (
+                  <a href={`https://doi.org/${entry.zenodoDoi}`} target="_blank" rel="noopener noreferrer">
+                    https://doi.org/{entry.zenodoDoi}
+                  </a>
+                ) : (
+                  <RichText text={entry.zenodoNote} />
+                )}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bulletin-wrap {
+    max-width: 920px;
+  }
+
+  .back-row {
+    margin-bottom: 1.25rem;
+  }
+
+  .bulletin-sheet {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .question-box {
+    border-left: 4px solid var(--accent);
+  }
+
+  .question-box__text {
+    margin: 0;
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .fig-heading {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .prose-paragraphs {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .prose-paragraphs p {
+    margin: 0;
+  }
+</style>

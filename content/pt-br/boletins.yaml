@@ -1,0 +1,234 @@
+# Série de Boletins do Eixo 1 — Calendário 2027 (em validação / em preparação)
+#
+# COMO PUBLICAR UM BOLETIM NO FUTURO:
+# 1. Altere `status` de "em_preparacao" para "publicado".
+# 2. Preencha `titulo`, `pergunta`, `autores`, `fonteDados`, `dataPublicacao`, `zenodoDoi`, `figura` e os 4 itens de `paragrafos`.
+# 3. O Astro gerará automaticamente a página `/boletins/<slug>/` e o link no calendário.
+#
+# ATENÇÃO: Nesta etapa TODOS os 12 boletins de 2027 permanecem como "em_preparacao", sem texto.
+# Apenas `demoBulletin` é exibido como modelo visual claramente marcado com [EXEMPLO].
+
+pageTitle: "Boletins"
+pageDescription: "Série mensal de 12 boletins de uma página planejada para 2027 (em preparação), escrita por alunos do CP2b com revisão do Eixo 1 e validação da equipe de comunicação."
+intro: "Proposta da série mensal de boletins de uma página do Eixo 1 para 2027: uma pergunta do setor, um mapa ou figura com CSV público, quatro parágrafos curtos, fonte declarada e depósito no Zenodo (CC BY)."
+editorialNotice: "Status da série: todos os 12 boletins de 2027 estão em preparação e sem texto publicado. O calendário de março a dezembro usa entradas ilustrativas marcadas com [EXEMPLO] até a colagem da grade definitiva de abstracts do III BBC Brazil e a validação conjunta com a equipe de comunicação do CP2b."
+seriesRule: "Regra de publicação: apenas bases públicas (PILAR-2b, REDU V3, ANP Dados Abertos, IBGE, SNIS, MapBiomas). Cada boletim receberá DOI próprio no Zenodo (licença CC BY) somente após revisão técnica e validação institucional."
+
+demoBulletin:
+  numero: "MODELO"
+  slug: "modelo-exemplo"
+  mes: "Demonstração [EXEMPLO]"
+  status: "exemplo"
+  origem: "Modelo visual de página de boletim [EXEMPLO]"
+  tema: "Resíduos e metodologia [EXEMPLO]"
+  titulo: "[EXEMPLO] Por que o potencial logístico (N4) de SP é 75% menor que o teórico?"
+  pergunta: "[EXEMPLO] Por que estudos diferentes anunciam potenciais tão distintos para São Paulo — e o que se perde entre o potencial teórico (N1) e o disponível com restrição logística (N4)?"
+  autores: "[EXEMPLO] [A CONFIRMAR: Aluno(a) autor(a) do CP2b] · Revisão técnica: Lucas Nakamura Cerejo e Prof. Rubens Lamparelli · Validação editorial: Equipe de Comunicação do CP2b"
+  fonteDados: "PILAR-2b / CP2b v5.1 (24/09/2026); bases primárias públicas IBGE (PAM/PPM 2024), SNIS (2022) e UNICA (2020/21). [A CONFIRMAR: DOI do REDU V3]"
+  dataPublicacao: "[EXEMPLO] — modelo demonstrativo, não publicado"
+  zenodoDoi: null
+  zenodoNote: "Ainda não atribuído — [A CONFIRMAR: DOI do Zenodo (licença CC BY 4.0) após publicação oficial]"
+  figura:
+    titulo: "Cascata de potencial de biogás N1 → N4 em São Paulo (PILAR-2b / CP2b v5.1)"
+    descricao: "[EXEMPLO] Espaço reservado para o mapa (SIRGAS 2000 / EPSG:4674) ou figura principal do boletim, sempre acompanhado do arquivo CSV com os números exatos."
+    csvPath: "/data/figuras/fig01_cascata_n1_n4_sp.csv"
+    csvLabel: "Números da figura (CSV)"
+    sourceLine: "Fonte: PILAR-2b / CP2b v5.1 (24/09/2026), 645 municípios de São Paulo."
+  paragrafos:
+    - "[EXEMPLO — Parágrafo 1 · Contexto e pergunta] Estimativas de potencial de biogás para o Estado de São Paulo variam amplamente conforme o recorte metodológico adotado. Para oferecer uma base comum aos demais eixos do CP2b e a gestores públicos, a PILAR-2b (CP2b v5.1) decompõe o potencial em quatro níveis sucessivos (N1 a N4), aplicando filtros físicos, de usos concorrentes e de logística."
+    - "[EXEMPLO — Parágrafo 2 · O que a figura mostra] No cenário central (med), a soma dos 645 municípios paulistas parte de 23,64 bilhões Nm³ CH₄/ano no nível teórico (N1), cai para 15,21 bilhões no nível técnico (N2) e 7,00 bilhões no disponível (N3), chegando a 5,97 bilhões Nm³ CH₄/ano no nível logístico (N4) — uma redução acumulada de 74,7%."
+    - "[EXEMPLO — Parágrafo 3 · Metodologia e limites] Em biometano equivalente, o N4 central corresponde a 6,16 bilhões Nm³/ano (6,158 bilhões Nm³/ano, faixa min–max de 1,94 a 16,06 bilhões Nm³/ano) e já desconta 0,229 bilhão Nm³ CH₄/ano de uso existente de biogás. Como referência de escala, a produção realizada registrada na ANP Dados Abertos (acumulado nov./2025 a out./2026, extração em 23/11/2026) corresponde a ~1,2% desse potencial N4 de biometano."
+    - "[EXEMPLO — Parágrafo 4 · Como acessar e usar] Os números desta figura podem ser baixados diretamente em CSV nesta página e explorados por município na plataforma PILAR-2b. Quando publicado em versão definitiva, cada boletim receberá DOI permanente no Zenodo sob licença CC BY."
+
+calendar2027:
+  - numero: "01"
+    slug: "boletim-01-ecossistema-do-biogas"
+    mes: "Janeiro/2027"
+    status: "em_preparacao"
+    origem: "Série base do Eixo 1"
+    tema: "Ciclo do biogás"
+    titulo: "Ecossistema do biogás: o ciclo do resíduo ao uso final"
+    pergunta: "[A CONFIRMAR: pergunta central do Boletim 01 sobre o ciclo completo — biogás, biometano, energia, digestato e CO₂ biogênico]"
+    autores: "[A CONFIRMAR: autores do Boletim 01]"
+    fonteDados: "PILAR-2b / CP2b [A CONFIRMAR: fontes complementares públicas]"
+    dataPublicacao: "Previsto para janeiro/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "02"
+    slug: "boletim-02-aproveitamento-biometano-sp"
+    mes: "Fevereiro/2027"
+    status: "em_preparacao"
+    origem: "Atualização do Boletim 02 (Prof. Rubens Lamparelli)"
+    tema: "Mercado e aproveitamento"
+    titulo: "Aproveitamento do potencial de biometano em São Paulo (atualização do Boletim 02)"
+    pergunta: "Qual percentual do potencial N4 de biometano de São Paulo já está efetivamente realizado segundo a ANP?"
+    autores: "Prof. Rubens Lamparelli [A CONFIRMAR: coautores da atualização]"
+    fonteDados: "PILAR-2b / CP2b v5.1 (cenário med: 6,158 bi Nm³/ano) e ANP Dados Abertos (~1,2% no acumulado nov./2025 a out./2026; extração de 23/11/2026)"
+    dataPublicacao: "Previsto para fevereiro/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "03"
+    slug: "boletim-03-iii-bbc-brazil"
+    mes: "Março/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Resíduos e cascata metodológica"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 03"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor definida a partir do abstract aprovado]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas — PILAR-2b / REDU V3 / IBGE / SNIS / MapBiomas / ANP]"
+    dataPublicacao: "Previsto para março/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "04"
+    slug: "boletim-04-iii-bbc-brazil"
+    mes: "Abril/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Território e concentração espacial"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 04"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para abril/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "05"
+    slug: "boletim-05-iii-bbc-brazil"
+    mes: "Maio/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Substratos agroindustriais"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 05"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para maio/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "06"
+    slug: "boletim-06-iii-bbc-brazil"
+    mes: "Junho/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Saneamento e resíduos urbanos"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 06"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para junho/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "07"
+    slug: "boletim-07-iii-bbc-brazil"
+    mes: "Julho/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Codigestão e rotas tecnológicas"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 07"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para julho/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "08"
+    slug: "boletim-08-iii-bbc-brazil"
+    mes: "Agosto/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Pecuária e sistemas regionais"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 08"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para agosto/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "09"
+    slug: "boletim-09-iii-bbc-brazil"
+    mes: "Setembro/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Infraestrutura e uso da terra"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 09"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para setembro/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "10"
+    slug: "boletim-10-iii-bbc-brazil"
+    mes: "Outubro/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Sazonalidade e logística"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 10"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para outubro/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "11"
+    slug: "boletim-11-iii-bbc-brazil"
+    mes: "Novembro/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Coprodutos e sustentabilidade"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 11"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para novembro/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
+
+  - numero: "12"
+    slug: "boletim-12-iii-bbc-brazil"
+    mes: "Dezembro/2027"
+    status: "em_preparacao"
+    origem: "Abstract submetido ao III BBC Brazil [EXEMPLO]"
+    tema: "[EXEMPLO] Síntese anual e perspectivas"
+    titulo: "[EXEMPLO] Adaptação de abstract do III BBC Brazil — Edição 12"
+    pergunta: "[EXEMPLO] [A CONFIRMAR: pergunta do setor]"
+    autores: "[A CONFIRMAR: aluno(a) autor(a) do III BBC Brazil]"
+    fonteDados: "[A CONFIRMAR: bases públicas]"
+    dataPublicacao: "Previsto para dezembro/2027 (em preparação)"
+    zenodoDoi: null
+    zenodoNote: "A atribuir no Zenodo após publicação"
+    figura: null
+    paragrafos: []
