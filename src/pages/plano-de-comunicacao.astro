@@ -2,15 +2,39 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import RichText from '../components/RichText.astro';
-import { getCommunicationPlanContent } from '../lib/content';
+import { getBulletinsContent, getCommunicationPlanContent } from '../lib/content';
+import { withBase } from '../lib/urls';
 
 const locale = 'pt-br';
 const plan = getCommunicationPlanContent(locale);
+const bulletins = getBulletinsContent(locale);
+
+const maxSegmentRows = Math.max(...plan.ecosystemMapping.segments.map((s) => s.totalRows), 1);
+
+const phaseCounts = {
+  all: plan.audiencesAndChannels.channelRanking.length,
+  jan: plan.audiencesAndChannels.channelRanking.filter((c) => c.phase === 'jan').length,
+  fev_mar: plan.audiencesAndChannels.channelRanking.filter((c) => c.phase === 'fev_mar').length,
+  oportunista: plan.audiencesAndChannels.channelRanking.filter((c) => c.phase === 'oportunista')
+    .length,
+};
+
+function phaseBadgeClass(phase: 'jan' | 'fev_mar' | 'oportunista'): string {
+  if (phase === 'jan') return 'badge badge--accent';
+  if (phase === 'fev_mar') return 'badge badge--warn';
+  return 'badge';
+}
+
+function whenBadgeClass(when: string): string {
+  if (when === 'Jan') return 'badge badge--accent';
+  if (when === 'Fev–Mar') return 'badge badge--warn';
+  return 'badge';
+}
 ---
 
 <BaseLayout title={plan.pageTitle} description={plan.pageDescription} locale={locale}>
   <PageHeader
-    eyebrow="Proposta conjunta · Ciclo 2027"
+    eyebrow="Proposta conjunta · Ciclo 2026–2027"
     title="Plano de"
     titleSerif="comunicação"
     description={plan.intro}
@@ -18,6 +42,7 @@ const plan = getCommunicationPlanContent(locale);
     badgeVariant="warn"
   />
 
+  <!-- Abertura: Alerta de governança + Síntese executiva + Ledger + Navegação interna -->
   <section class="section">
     <div class="wrap">
       <div class="callout callout--warn" role="alert">
@@ -27,23 +52,63 @@ const plan = getCommunicationPlanContent(locale);
         ))}
       </div>
 
-      <nav class="audience-jump" aria-label="Atalhos por público desta proposta">
-        <a class="btn btn--outline" href="#visao-diretoria">
-          1. Visão para a Diretoria do CP2b ↓
-        </a>
-        <a class="btn btn--outline" href="#visao-comunicacao">
-          2. Visão para a Equipe de Comunicação do CP2b ↓
-        </a>
+      <div class="exec-card card">
+        <div class="exec-card__top">
+          <div>
+            <p class="eyebrow">Resumo executivo em uma linha</p>
+            <p class="exec-oneliner"><RichText text={plan.executiveSummary.oneLiner} /></p>
+          </div>
+          <blockquote class="central-quote">
+            <span class="central-quote__label">Mensagem central proposta</span>
+            <p class="central-quote__text serif">“{plan.executiveSummary.centralMessage}”</p>
+          </blockquote>
+        </div>
+
+        <div class="hook-strip">
+          <span class="badge badge--accent">{plan.executiveSummary.numericHookLabel}</span>
+          <p><RichText text={plan.executiveSummary.numericHook} /></p>
+        </div>
+
+        <div class="pillars-grid">
+          {plan.executiveSummary.whatWeCommunicate.map((item, idx) => (
+            <div class="pillar-item">
+              <span class="pillar-num">0{idx + 1}</span>
+              <h3>{item.pillar}</h3>
+              <p><RichText text={item.detail} /></p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <dl class="ledger plan-ledger" aria-label="Indicadores estruturais do plano">
+        {plan.executiveSummary.ledger.map((item) => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd>
+              {item.value}
+              <span class="ledger__note">{item.note}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <nav class="plan-subnav" aria-label="Navegação por seção do plano de comunicação">
+        <a class="subnav-pill" href="#diretoria">1. Diretoria & Governança</a>
+        <a class="subnav-pill" href="#acoes-cronograma">2. 15 Ações & Cronograma</a>
+        <a class="subnav-pill" href="#publicos-canais">3. Públicos & 15 Canais</a>
+        <a class="subnav-pill" href="#base-eventos">4. Ecossistema & Eventos</a>
+        <a class="subnav-pill" href="#boletins-bbc">5. Boletins & III BBC Brazil</a>
+        <a class="subnav-pill" href="#kit-divulgacao">6. Kit 1-a-1 & Modelos</a>
       </nav>
     </div>
   </section>
 
-  <!-- Bloco 1: Diretoria do CP2b -->
-  <section id="visao-diretoria" class="section section--alt" aria-labelledby="diretoria-titulo">
+  <!-- Seção 1: Diretoria do CP2b -->
+  <section id="diretoria" class="section section--alt anchor-section" aria-labelledby="diretoria-titulo">
     <div class="wrap">
       <div class="section-head">
         <div class="section-head__copy">
-          <span class="badge badge--accent">Público 1 · Diretoria do CP2b</span>
+          <span class="badge badge--accent">Seção 1 · Diretoria do CP2b</span>
           <h2 id="diretoria-titulo" class="audience-title">{plan.boardSection.title}</h2>
           <p>{plan.boardSection.subtitle}</p>
         </div>
@@ -57,22 +122,532 @@ const plan = getCommunicationPlanContent(locale);
           </article>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- Bloco 2: Equipe de Comunicação do CP2b -->
-  <section id="visao-comunicacao" class="section" aria-labelledby="comunicacao-titulo">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-head__copy">
-          <span class="badge badge--warn">Público 2 · Equipe de Comunicação (em validação conjunta)</span>
-          <h2 id="comunicacao-titulo" class="audience-title">{plan.commsTeamSection.title}</h2>
-          <p>{plan.commsTeamSection.subtitle}</p>
+      <!-- Quem faz o quê -->
+      <div class="subsection">
+        <h3>{plan.boardSection.responsibilitiesTitle}</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Papel / Equipe</th>
+                <th scope="col">Atribuições sugeridas</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.boardSection.responsibilities.map((item) => (
+                <tr>
+                  <td class="col-actor"><strong>{item.actor}</strong></td>
+                  <td><RichText text={item.role} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
 
+      <!-- Indicadores e Riscos lado a lado -->
+      <div class="subsection grid grid--2">
+        <article class="card card--accent-top">
+          <h3 class="subcard-title">{plan.boardSection.indicatorsTitle}</h3>
+          <ul class="clean-list clean-list--accent">
+            {plan.boardSection.indicators.map((ind) => (
+              <li><RichText text={ind} /></li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="card card--warn-top">
+          <h3 class="subcard-title">{plan.boardSection.risksTitle}</h3>
+          <ul class="clean-list clean-list--warn">
+            {plan.boardSection.risks.map((risk) => (
+              <li><RichText text={risk} /></li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 2: Primeiras 15 ações, Kit de lançamento e Cronograma -->
+  <section id="acoes-cronograma" class="section anchor-section" aria-labelledby="acoes-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="badge badge--accent">Seção 2 · Execução & Lançamento</span>
+          <h2 id="acoes-titulo" class="audience-title">{plan.launchPlan.title}</h2>
+          <p>{plan.launchPlan.subtitle}</p>
+        </div>
+      </div>
+
+      <!-- 15 ações em duas colunas -->
+      <div class="grid grid--2">
+        <article class="card">
+          <div class="card-head-inline">
+            <h3 class="subcard-title">{plan.launchPlan.decemberTitle}</h3>
+            <span class="badge badge--warn">Pré-recesso</span>
+          </div>
+          <ol class="action-list">
+            {plan.launchPlan.decemberActions.map((act) => (
+              <li>
+                <span class="step-badge">{String(act.number).padStart(2, '0')}</span>
+                <span><RichText text={act.text} /></span>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article class="card">
+          <div class="card-head-inline">
+            <h3 class="subcard-title">{plan.launchPlan.januaryTitle}</h3>
+            <span class="badge badge--accent">Lançamento</span>
+          </div>
+          <ol class="action-list" start="8">
+            {plan.launchPlan.januaryActions.map((act) => (
+              <li>
+                <span class="step-badge step-badge--accent">{String(act.number).padStart(2, '0')}</span>
+                <span><RichText text={act.text} /></span>
+              </li>
+            ))}
+          </ol>
+        </article>
+      </div>
+
+      <!-- Kit de lançamento (6 entregas) -->
+      <div class="subsection">
+        <h3>{plan.launchPlan.launchKitTitle}</h3>
+        <p class="subsection-note">{plan.launchPlan.launchKitSubtitle}</p>
+        <div class="grid grid--3">
+          {plan.launchPlan.launchKit.map((item) => (
+            <article class="card kit-card">
+              <span class="kit-card__num">{item.number}</span>
+              <h4>{item.title}</h4>
+              <p><RichText text={item.detail} /></p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Cronograma por fases -->
+      <div class="subsection">
+        <h3>{plan.launchPlan.phasesTitle}</h3>
+        <p class="subsection-note">{plan.launchPlan.phasesNote}</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Período</th>
+                <th scope="col">Foco</th>
+                <th scope="col">Entregas previstas</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.launchPlan.phases.map((p) => (
+                <tr>
+                  <td><strong>{p.period}</strong></td>
+                  <td><strong>{p.focus}</strong></td>
+                  <td><RichText text={p.deliverables} /></td>
+                  <td><span class="badge badge--warn">{p.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout--warn caution-box">
+          <h3>{plan.launchPlan.calendarCautionsTitle}</h3>
+          <ul class="caution-list">
+            {plan.launchPlan.calendarCautions.map((c) => (
+              <li><RichText text={c} /></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 3: Públicos, Canais Oficiais, Ranking de 15 Canais e Banco de Ideias -->
+  <section id="publicos-canais" class="section section--alt anchor-section" aria-labelledby="publicos-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="badge badge--accent">Seção 3 · Canais & Audiências</span>
+          <h2 id="publicos-titulo" class="audience-title">{plan.audiencesAndChannels.title}</h2>
+          <p>{plan.audiencesAndChannels.subtitle}</p>
+        </div>
+      </div>
+
+      <!-- Canais oficiais do CP2b -->
+      <div class="card">
+        <div class="card-head-inline">
+          <h3 class="subcard-title">{plan.audiencesAndChannels.officialChannelsTitle}</h3>
+          <span class="badge badge--ok">Canais oficiais verificados</span>
+        </div>
+        <p class="subsection-note">{plan.audiencesAndChannels.officialChannelsNote}</p>
+
+        <div class="official-grid">
+          {plan.audiencesAndChannels.officialChannels.map((ch) =>
+            ch.url ? (
+              <a
+                class="official-card official-card--link"
+                href={ch.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="official-card__top">
+                  <span class="badge badge--accent">{ch.kind}</span>
+                  <span class="ext-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h4>{ch.label}</h4>
+                <p><RichText text={ch.note} /></p>
+              </a>
+            ) : (
+              <div class="official-card">
+                <div class="official-card__top">
+                  <span class="badge">{ch.kind}</span>
+                </div>
+                <h4><RichText text={ch.label} /></h4>
+                <p><RichText text={ch.note} /></p>
+              </div>
+            )
+          )}
+        </div>
+      </div>
+
+      <!-- 9 públicos-alvo -->
+      <div class="subsection">
+        <h3>{plan.audiencesAndChannels.audiencesTitle}</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Público-alvo</th>
+                <th scope="col">O que interessa</th>
+                <th scope="col">Canal e abordagem sugerida</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.audiencesAndChannels.audiences.map((aud) => (
+                <tr>
+                  <td class="col-actor"><strong>{aud.audience}</strong></td>
+                  <td><RichText text={aud.interest} /></td>
+                  <td><RichText text={aud.approach} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cooperativas em SP -->
+      <div class="subsection card">
+        <h3 class="subcard-title">{plan.audiencesAndChannels.cooperativesTitle}</h3>
+        <p class="subsection-note">{plan.audiencesAndChannels.cooperativesNote}</p>
+        <div class="coop-grid">
+          {plan.audiencesAndChannels.cooperatives.map((coop) => (
+            <div class="coop-item">
+              <h4>{coop.chain}</h4>
+              <p><RichText text={coop.examples} /></p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Ranking de 15 canais com filtro interativo por fase -->
+      <div class="subsection">
+        <div class="ranking-head">
+          <div>
+            <h3>{plan.audiencesAndChannels.rankingTitle}</h3>
+            <p class="subsection-note">{plan.audiencesAndChannels.rankingNote}</p>
+          </div>
+          <span class="badge" id="ranking-counter">Mostrando {phaseCounts.all} de {phaseCounts.all}</span>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Filtrar ranking de canais por fase">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill" data-phase-filter="all" aria-pressed="true">
+              Todos ({phaseCounts.all})
+            </button>
+            <button type="button" class="filter-pill" data-phase-filter="jan" aria-pressed="false">
+              Fase 1 · Janeiro ({phaseCounts.jan})
+            </button>
+            <button type="button" class="filter-pill" data-phase-filter="fev_mar" aria-pressed="false">
+              Fase 2 · Fev–Mar ({phaseCounts.fev_mar})
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              data-phase-filter="oportunista"
+              aria-pressed="false"
+            >
+              Oportunistas ({phaseCounts.oportunista})
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="channel-ranking-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Canal / Comunidade</th>
+                <th scope="col">Fase</th>
+                <th scope="col">Por que encaixa</th>
+                <th scope="col">Formato que funciona</th>
+                <th scope="col">Esforço</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.audiencesAndChannels.channelRanking.map((row) => (
+                <tr data-phase={row.phase}>
+                  <td><span class="rank-num">{String(row.rank).padStart(2, '0')}</span></td>
+                  <td><strong>{row.channel}</strong></td>
+                  <td><span class={phaseBadgeClass(row.phase)}>{row.phaseLabel}</span></td>
+                  <td><RichText text={row.fit} /></td>
+                  <td><RichText text={row.format} /></td>
+                  <td><span class="effort-tag">{row.effort}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Institutos internacionais e redes -->
+      <div class="subsection">
+        <h3>{plan.audiencesAndChannels.internationalTitle}</h3>
+        <div class="grid grid--3">
+          {plan.audiencesAndChannels.internationalInstitutes.map((inst) => (
+            <article class="card">
+              <span class={whenBadgeClass(inst.phaseTag)}>{inst.phaseTag}</span>
+              <h4 class="inst-title">{inst.name}</h4>
+              <p class="subcard-body"><RichText text={inst.detail} /></p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Banco de ideias por frente (accordions) -->
+      <div class="subsection">
+        <h3>{plan.audiencesAndChannels.ideaBankTitle}</h3>
+        <p class="subsection-note">{plan.audiencesAndChannels.ideaBankNote}</p>
+        <div class="accordion-grid">
+          {plan.audiencesAndChannels.ideaTracks.map((group, idx) => (
+            <details class="accordion card" open={idx < 2}>
+              <summary class="accordion__summary">
+                <span>{group.track}</span>
+                <span class="badge">{group.items.length} ações</span>
+              </summary>
+              <ul class="idea-list">
+                {group.items.map((item) => (
+                  <li>
+                    <span class={whenBadgeClass(item.when)}>{item.when}</span>
+                    <span><RichText text={item.idea} /></span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 4: Ecossistema Mapeado (LGPD agregado) & Eventos Públicos -->
+  <section id="base-eventos" class="section anchor-section" aria-labelledby="ecossistema-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="badge badge--accent">Seção 4 · Prospecção Agregada (LGPD)</span>
+          <h2 id="ecossistema-titulo" class="audience-title">{plan.ecosystemMapping.title}</h2>
+          <p>{plan.ecosystemMapping.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="callout callout--accent" role="note">
+        <h3>Privacidade e conformidade LGPD</h3>
+        <p>{plan.ecosystemMapping.lgpdNotice}</p>
+      </div>
+
+      <!-- Distribuição por segmento com barras proporcionais -->
+      <div class="subsection card">
+        <h3 class="subcard-title">{plan.ecosystemMapping.segmentsTitle}</h3>
+        <div class="table-wrap table-wrap--embedded">
+          <table class="data-table segment-table">
+            <thead>
+              <tr>
+                <th scope="col">Segmento</th>
+                <th scope="col" class="col-bar">Proporção de registros</th>
+                <th scope="col" class="num-col">Orgs</th>
+                <th scope="col" class="num-col">Institucionais</th>
+                <th scope="col" class="num-col">Pessoas</th>
+                <th scope="col" class="num-col">Hist. e-mail</th>
+                <th scope="col" class="num-col">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.ecosystemMapping.segments.map((seg) => {
+                const widthPct = Math.max(2, Math.round((seg.totalRows / maxSegmentRows) * 100));
+                return (
+                  <tr>
+                    <td><strong>{seg.segment}</strong></td>
+                    <td class="col-bar">
+                      <div class="seg-bar-track" aria-hidden="true">
+                        <div class="seg-bar-fill" style={`width: ${widthPct}%`} />
+                      </div>
+                    </td>
+                    <td class="num-col">{seg.organizations}</td>
+                    <td class="num-col">{seg.institutionalRows}</td>
+                    <td class="num-col">{seg.peopleRows}</td>
+                    <td class="num-col">{seg.emailHistory}</td>
+                    <td class="num-col"><strong>{seg.totalRows}</strong></td>
+                  </tr>
+                );
+              })}
+              <tr class="total-row">
+                <td><strong>Total consolidado</strong></td>
+                <td class="col-bar"><span class="muted-small">100% da base interna</span></td>
+                <td class="num-col"><strong>{plan.ecosystemMapping.totals.organizations}</strong></td>
+                <td class="num-col"><strong>{plan.ecosystemMapping.totals.institutionalRows}</strong></td>
+                <td class="num-col"><strong>{plan.ecosystemMapping.totals.peopleRows}</strong></td>
+                <td class="num-col"><strong>{plan.ecosystemMapping.totals.emailHistory}</strong></td>
+                <td class="num-col"><strong>{plan.ecosystemMapping.totals.totalRows}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Entidades e associações públicas prioritárias -->
+      <div class="subsection">
+        <details class="accordion card" open>
+          <summary class="accordion__summary">
+            <span>{plan.ecosystemMapping.priorityEntitiesTitle}</span>
+            <span class="badge badge--accent">
+              {plan.ecosystemMapping.priorityEntities.length} entidades públicas
+            </span>
+          </summary>
+          <p class="subsection-note accordion__note">{plan.ecosystemMapping.priorityEntitiesNote}</p>
+          <div class="table-wrap table-wrap--embedded">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Segmento</th>
+                  <th scope="col">Organização / Fonte pública</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Por que priorizar</th>
+                  <th scope="col">Referência</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plan.ecosystemMapping.priorityEntities.map((ent) => (
+                  <tr>
+                    <td><span class="badge">{ent.segment}</span></td>
+                    <td>
+                      <strong>{ent.entity}</strong>
+                      <div class="muted-small">{ent.type}</div>
+                    </td>
+                    <td><span class="badge badge--warn">{ent.status}</span></td>
+                    <td>{ent.relevance}</td>
+                    <td>
+                      {ent.sourceUrl ? (
+                        <a href={ent.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          Fonte ↗
+                        </a>
+                      ) : (
+                        <span class="muted-small">Base pública</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Eventos científicos e anais públicos -->
+      <div class="subsection">
+        <details class="accordion card">
+          <summary class="accordion__summary">
+            <span>{plan.ecosystemMapping.eventsTitle}</span>
+            <span class="badge">{plan.ecosystemMapping.publicEvents.length} registros de eventos</span>
+          </summary>
+          <p class="subsection-note accordion__note">{plan.ecosystemMapping.eventsNote}</p>
+          <div class="table-wrap table-wrap--embedded">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Evento</th>
+                  <th scope="col">Ano</th>
+                  <th scope="col">Organizador / Local</th>
+                  <th scope="col">Anais e aderência à PILAR-2b</th>
+                  <th scope="col">Link público</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plan.ecosystemMapping.publicEvents.map((ev) => (
+                  <tr>
+                    <td><strong>{ev.event}</strong></td>
+                    <td>{ev.year}</td>
+                    <td>{ev.organizer}</td>
+                    <td>
+                      <div><strong>{ev.proceedings}</strong></div>
+                      <div class="muted-small">{ev.relevance}</div>
+                    </td>
+                    <td>
+                      {ev.link ? (
+                        <a href={ev.link} target="_blank" rel="noopener noreferrer">
+                          Acessar ↗
+                        </a>
+                      ) : (
+                        <span class="muted-small">Interno CP2b</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 5: Série de Boletins 2027 & III BBC Brazil -->
+  <section id="boletins-bbc" class="section section--alt anchor-section" aria-labelledby="boletins-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="badge badge--warn">Seção 5 · Equipe de Comunicação & Boletins 2027</span>
+          <h2 id="boletins-titulo" class="audience-title">{plan.commsTeamSection.title}</h2>
+          <p>{plan.commsTeamSection.subtitle}</p>
+        </div>
+        <div class="section-head__actions">
+          <a class="btn btn--dark btn--sm" href={withBase('/boletins/')}>
+            Abrir página Boletins →
+          </a>
+          <a class="btn btn--outline btn--sm" href={withBase('/boletins/modelo-exemplo/')}>
+            Ver modelo [EXEMPLO]
+          </a>
+        </div>
+      </div>
+
+      <!-- Regras: Abstract primeiro + Padrão cartográfico -->
+      <div class="grid grid--2">
+        <article class="card card--accent-top">
+          <h3 class="subcard-title">Fluxo integrado ao III BBC Brazil</h3>
+          <p class="subcard-body"><RichText text={plan.commsTeamSection.abstractFirstRule} /></p>
+        </article>
+        <article class="card card--warn-top">
+          <h3 class="subcard-title">Padrão cartográfico e de figuras</h3>
+          <p class="subcard-body"><RichText text={plan.commsTeamSection.figureStandard} /></p>
+        </article>
+      </div>
+
       <!-- Formato do boletim de 1 página -->
-      <div class="card bulletin-card">
+      <div class="subsection card bulletin-card">
         <div class="bulletin-card__header">
           <h3>{plan.commsTeamSection.bulletinFormat.title}</h3>
           <span class="badge badge--warn">Formato sugerido · Em validação</span>
@@ -89,14 +664,15 @@ const plan = getCommunicationPlanContent(locale);
         </ol>
       </div>
 
-      <!-- Fluxo editorial -->
+      <!-- Fluxo editorial (ciclo de 4 semanas) -->
       <div class="subsection">
         <h3>{plan.commsTeamSection.editorialWorkflow.title}</h3>
+        <p class="subsection-note">{plan.commsTeamSection.editorialWorkflow.cycleNote}</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th scope="col">Etapa</th>
+                <th scope="col">Etapa / Janela</th>
                 <th scope="col">Responsável sugerido</th>
                 <th scope="col">Atribuição</th>
               </tr>
@@ -114,73 +690,423 @@ const plan = getCommunicationPlanContent(locale);
         </div>
       </div>
 
-      <!-- Canais sugeridos -->
-      <div class="subsection card">
-        <h3>{plan.commsTeamSection.channels.title}</h3>
-        <ul class="channels-list">
-          {plan.commsTeamSection.channels.items.map((item) => (
-            <li>
-              {item.url ? (
-                <a href={item.url} target="_blank" rel="noopener noreferrer">
-                  <strong>{item.label}</strong> ↗
-                </a>
-              ) : (
-                <strong><RichText text={item.label} /></strong>
-              )}
-              {item.note && (
-                <span>
-                  {' '}— <RichText text={item.note} />
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Cronograma preliminar 2027 -->
+      <!-- Grade sincronizada dos 12 boletins de 2027 -->
       <div class="subsection">
-        <h3>{plan.commsTeamSection.schedule2027.title}</h3>
-        <p class="schedule-note">{plan.commsTeamSection.schedule2027.note}</p>
+        <div class="ranking-head">
+          <div>
+            <h3>Grade preliminar dos 12 boletins de 2027 (sincronizada com /boletins/)</h3>
+            <p class="subsection-note">
+              Todos os 12 boletins permanecem em preparação e utilizam exclusivamente bases públicas.
+              A ordem prioriza dados já prontos na PILAR-2b no 1º semestre.
+            </p>
+          </div>
+          <span class="badge badge--warn">12 em preparação · 0 publicados</span>
+        </div>
 
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th scope="col">Período previsto</th>
-                <th scope="col">Ação proposta</th>
+                <th scope="col">Mês</th>
+                <th scope="col">Nº</th>
+                <th scope="col">Tema / Título provisório</th>
+                <th scope="col">Fontes públicas previstas</th>
                 <th scope="col">Status</th>
               </tr>
             </thead>
             <tbody>
-              {plan.commsTeamSection.schedule2027.milestones.map((m) => (
+              {bulletins.calendar2027.map((item) => (
                 <tr>
-                  <td><strong><RichText text={m.period} /></strong></td>
-                  <td><RichText text={m.action} /></td>
-                  <td><span class="badge badge--warn">{m.status}</span></td>
+                  <td><strong>{item.mes}</strong></td>
+                  <td><span class="rank-num">{item.numero}</span></td>
+                  <td>
+                    <strong><RichText text={item.titulo} /></strong>
+                    <div class="muted-small"><RichText text={item.origem} /></div>
+                  </td>
+                  <td><RichText text={item.fonteDados} /></td>
+                  <td><span class="badge badge--warn">Em preparação</span></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
+
+      <!-- Marcos e prazos do III BBC Brazil + Pendências -->
+      <div class="subsection grid grid--2-asym">
+        <div>
+          <h3>{plan.commsTeamSection.bbcMilestonesTitle}</h3>
+          <p class="subsection-note">{plan.commsTeamSection.bbcMilestonesNote}</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Marco</th>
+                  <th scope="col">Responsável</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plan.commsTeamSection.bbcMilestones.map((m) => (
+                  <tr>
+                    <td><strong><RichText text={m.date} /></strong></td>
+                    <td><RichText text={m.milestone} /></td>
+                    <td><RichText text={m.owner} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <article class="card card--warn-top">
+          <h3 class="subcard-title">{plan.commsTeamSection.seriesPendingsTitle}</h3>
+          <ul class="clean-list clean-list--warn">
+            {plan.commsTeamSection.seriesPendings.map((item) => (
+              <li><RichText text={item} /></li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 6: Kit de Divulgação Um a Um e Modelos Copiáveis -->
+  <section id="kit-divulgacao" class="section anchor-section" aria-labelledby="kit-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="badge badge--accent">Seção 6 · Divulgação Um a Um</span>
+          <h2 id="kit-titulo" class="audience-title">{plan.outreachKit.title}</h2>
+          <p>{plan.outreachKit.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="callout callout--accent" role="note">
+        <h3>Boas práticas de abordagem individual</h3>
+        <p>{plan.outreachKit.responsibleRules}</p>
+      </div>
+
+      <!-- Matriz quando usar cada formato -->
+      <div class="subsection">
+        <h3>{plan.outreachKit.matrixTitle}</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Situação</th>
+                <th scope="col">Formato recomendado</th>
+                <th scope="col">Por quê funciona</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.outreachKit.formatMatrix.map((row) => (
+                <tr>
+                  <td><strong>{row.situation}</strong></td>
+                  <td>{row.format}</td>
+                  <td>{row.why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 Modelos copiáveis -->
+      <div class="subsection">
+        <h3>{plan.outreachKit.templatesTitle}</h3>
+        <div class="templates-stack">
+          {plan.outreachKit.templates.map((tpl, idx) => (
+            <details class="accordion card template-card" open={idx === 0}>
+              <summary class="accordion__summary">
+                <span>{tpl.label}</span>
+                <span class="badge badge--accent">{tpl.audience}</span>
+              </summary>
+              <div class="template-content">
+                <div class="template-header">
+                  <p class="template-subject">
+                    <strong>Assunto:</strong> {tpl.subject}
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn--outline btn--sm copy-tpl-btn"
+                    data-copy-text={`Assunto: ${tpl.subject}\n\n${tpl.body.trim()}`}
+                  >
+                    Copiar modelo
+                  </button>
+                </div>
+                <pre class="template-body">{tpl.body.trim()}</pre>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <!-- Roteiro do vídeo de 1 minuto -->
+      <div class="subsection">
+        <h3>{plan.outreachKit.videoScriptTitle}</h3>
+        <p class="subsection-note">{plan.outreachKit.videoTips}</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Tempo</th>
+                <th scope="col">Imagem na tela</th>
+                <th scope="col">Narração / Legenda</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.outreachKit.videoBeats.map((beat) => (
+                <tr>
+                  <td><span class="badge badge--accent">{beat.time}</span></td>
+                  <td>{beat.visual}</td>
+                  <td><em>{beat.narration}</em></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Guia de 1 página + Medição de retorno + Itens não verificados -->
+      <div class="subsection grid grid--2">
+        <article class="card">
+          <h3 class="subcard-title">{plan.outreachKit.onePagerTitle}</h3>
+          <ul class="clean-list clean-list--accent">
+            {plan.outreachKit.onePagerItems.map((item) => (
+              <li><RichText text={item} /></li>
+            ))}
+          </ul>
+        </article>
+
+        <div class="stack-col">
+          <article class="card">
+            <h3 class="subcard-title">{plan.outreachKit.measurementTitle}</h3>
+            <ul class="clean-list clean-list--accent">
+              {plan.outreachKit.measurementItems.map((item) => (
+                <li><RichText text={item} /></li>
+              ))}
+            </ul>
+          </article>
+
+          <article class="card card--warn-top">
+            <h3 class="subcard-title">{plan.outreachKit.unverifiedTitle}</h3>
+            <ul class="clean-list clean-list--warn">
+              {plan.outreachKit.unverifiedItems.map((item) => (
+                <li><RichText text={item} /></li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  // Filtro interativo por fase no ranking de 15 canais
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-phase-filter]'));
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#channel-ranking-table tbody tr'));
+  const counterEl = document.getElementById('ranking-counter');
+
+  function applyPhaseFilter(phase: string) {
+    let visible = 0;
+    for (const row of rows) {
+      const match = phase === 'all' || row.dataset.phase === phase;
+      row.hidden = !match;
+      if (match) visible += 1;
+    }
+    for (const btn of filterButtons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.phaseFilter === phase));
+    }
+    if (counterEl) {
+      counterEl.textContent = `Mostrando ${visible} de ${rows.length}`;
+    }
+  }
+
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      applyPhaseFilter(btn.dataset.phaseFilter || 'all');
+    });
+  }
+
+  // Botões "Copiar modelo" nos templates de divulgação um a um
+  const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.copy-tpl-btn'));
+  for (const btn of copyButtons) {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText || '';
+      const original = btn.textContent || 'Copiar modelo';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copiado ✓';
+      } catch {
+        btn.textContent = 'Selecione manualmente';
+      }
+      window.setTimeout(() => {
+        btn.textContent = original;
+      }, 2200);
+    });
+  }
+</script>
+
 <style>
-  .audience-jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+  .anchor-section {
+    scroll-margin-top: calc(var(--head-h) + 1rem);
   }
 
   .audience-title {
-    margin-top: 0.6rem !important;
+    margin-top: 0.55rem !important;
   }
 
+  .section-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  /* Bloco executivo inicial */
+  .exec-card {
+    margin-top: 1.5rem;
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+  }
+
+  .exec-card__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 860px) {
+    .exec-card__top {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .exec-oneliner {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .central-quote {
+    margin: 0;
+    padding: 1.15rem 1.3rem;
+    background: var(--night);
+    color: var(--ink-inverse);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .central-quote__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-border);
+  }
+
+  .central-quote__text {
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    line-height: 1.28;
+    color: #ffffff;
+  }
+
+  .hook-strip {
+    margin-top: 1.25rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .hook-strip p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.94rem;
+  }
+
+  .pillars-grid {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+  }
+
+  .pillar-item {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+
+  .pillar-num {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+    margin-bottom: 0.25rem;
+  }
+
+  .pillar-item h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .pillar-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+
+  .plan-ledger {
+    margin-top: 1.75rem;
+  }
+
+  /* Sub-navegação de atalho */
+  .plan-subnav {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .subnav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.48rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .subnav-pill:hover {
+    border-color: var(--night);
+    background: var(--night);
+    color: var(--ink-inverse);
+  }
+
+  /* Cards, listas e subtítulos */
   .subcard-title {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.55rem;
     font-size: 1.1rem;
     color: var(--ink);
   }
@@ -188,8 +1114,382 @@ const plan = getCommunicationPlanContent(locale);
   .subcard-body {
     margin: 0;
     color: var(--ink-2);
+    font-size: 0.94rem;
   }
 
+  .card--accent-top {
+    border-top: 4px solid var(--accent);
+  }
+
+  .card--warn-top {
+    border-top: 4px solid var(--warn-border);
+  }
+
+  .card-head-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-head-inline .subcard-title {
+    margin-bottom: 0;
+  }
+
+  .subsection {
+    margin-top: 2.25rem;
+  }
+
+  .subsection > h3,
+  .ranking-head h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.22rem;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .subsection-note {
+    margin: 0 0 1rem;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  .col-actor {
+    width: 24%;
+    min-width: 185px;
+  }
+
+  .clean-list {
+    margin: 0.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+
+  .clean-list li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .clean-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.58rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .clean-list--accent li::before {
+    background: var(--accent);
+  }
+
+  .clean-list--warn li::before {
+    background: var(--warn-border);
+  }
+
+  /* 15 ações numeradas */
+  .action-list {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .action-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+    align-items: start;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .step-badge--accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-strong);
+  }
+
+  /* Kit de lançamento */
+  .kit-card__num {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+    margin-bottom: 0.3rem;
+  }
+
+  .kit-card h4 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .kit-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--ink-2);
+  }
+
+  .caution-box {
+    margin-top: 1.25rem;
+  }
+
+  .caution-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  /* Canais oficiais do CP2b */
+  .official-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .official-card {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .official-card--link {
+    transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .official-card--link:hover {
+    border-color: var(--ink);
+    background: var(--paper);
+    transform: translateY(-1px);
+    color: inherit;
+  }
+
+  .official-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ext-arrow {
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+
+  .official-card h4 {
+    margin: 0.15rem 0 0;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  .official-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+
+  /* Cooperativas */
+  .coop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .coop-item {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem;
+  }
+
+  .coop-item h4 {
+    margin: 0 0 0.35rem;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .coop-item p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--ink-2);
+  }
+
+  /* Ranking de 15 canais */
+  .ranking-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .rank-num {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+
+  .effort-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .inst-title {
+    margin: 0.65rem 0 0.4rem;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  /* Accordions (<details>) */
+  .accordion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .accordion {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .accordion__summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.05rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    transition: background-color 0.15s ease;
+  }
+
+  .accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion__summary:hover {
+    background: var(--paper-2);
+  }
+
+  .accordion[open] .accordion__summary {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+
+  .accordion__note {
+    padding: 0.9rem 1.25rem 0;
+    margin-bottom: 0.85rem;
+  }
+
+  .idea-list {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .idea-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem;
+    align-items: start;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  /* Tabela de segmentos + barras proporcionais */
+  .table-wrap--embedded {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .num-col {
+    text-align: right !important;
+    white-space: nowrap;
+  }
+
+  .col-bar {
+    min-width: 145px;
+    width: 24%;
+  }
+
+  .seg-bar-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--sand);
+    overflow: hidden;
+    margin-top: 0.35rem;
+  }
+
+  .seg-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .total-row td {
+    background: var(--paper-2);
+    border-top: 2px solid var(--line);
+  }
+
+  .muted-small {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  .data-table .badge {
+    white-space: nowrap;
+  }
+
+  /* Boletins card */
   .bulletin-card {
     border-top: 4px solid var(--warn-border);
   }
@@ -205,13 +1505,14 @@ const plan = getCommunicationPlanContent(locale);
 
   .bulletin-card__header h3 {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--ink);
   }
 
   .bulletin-card__desc {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.2rem;
     color: var(--ink-2);
+    font-size: 0.93rem;
   }
 
   .bulletin-grid {
@@ -219,8 +1520,8 @@ const plan = getCommunicationPlanContent(locale);
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+    gap: 0.85rem;
   }
 
   .bulletin-part {
@@ -232,36 +1533,69 @@ const plan = getCommunicationPlanContent(locale);
 
   .bulletin-part h4 {
     margin: 0 0 0.35rem;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     color: var(--ink);
   }
 
   .bulletin-part p {
     margin: 0;
-    font-size: 0.87rem;
+    font-size: 0.86rem;
     color: var(--ink-2);
   }
 
-  .subsection {
-    margin-top: 2.25rem;
+  .grid--2-asym {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
   }
 
-  .subsection h3 {
-    margin: 0 0 0.75rem;
-    font-size: 1.2rem;
+  @media (max-width: 920px) {
+    .grid--2-asym {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Templates copiáveis */
+  .templates-stack {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .template-content {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .template-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .template-subject {
+    margin: 0;
+    font-size: 0.92rem;
     color: var(--ink);
   }
 
-  .schedule-note {
-    margin: 0 0 1rem;
-    color: var(--ink-2);
+  .template-body {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
-  .channels-list {
-    margin: 0;
-    padding-left: 1.25rem;
+  .stack-col {
     display: grid;
-    gap: 0.5rem;
-    color: var(--ink-2);
+    gap: 1.25rem;
+    align-content: start;
   }
 </style>

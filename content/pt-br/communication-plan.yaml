@@ -1,103 +1,910 @@
-# Página "Plano de comunicação"
+# ============================================================================
+# Página "Plano de comunicação" — Portal do Eixo 1 (CP2b)
+# ============================================================================
 # ATENÇÃO: PROPOSTA EM VALIDAÇÃO junto à diretoria e à equipe de comunicação do CP2b.
 # Tom obrigatório: proposta conjunta — nunca decisão tomada.
+# Política de dados: apenas bases públicas (PILAR-2b, REDU V3, ANP, ANEEL, IBGE, SNIS, MapBiomas).
+# Política LGPD: nenhum nome pessoal ou e-mail de terceiros é publicado nesta página;
+# a base consolidada de contatos do setor aparece apenas em contagens agregadas e entidades públicas.
 
 pageTitle: "Plano de comunicação"
-pageDescription: "Proposta em validação do Eixo 1 para divulgação conjunta dos dados públicos, da PILAR-2b e dos 12 boletins de 2027, direcionada à diretoria e à equipe de comunicação do CP2b."
+pageDescription: "Proposta completa em validação do Eixo 1 para divulgação conjunta da PILAR-2b, dos dados públicos (REDU V3) e da série de 12 boletins de 2027, direcionada à diretoria e à equipe de comunicação do CP2b."
 statusBadge: "PROPOSTA EM VALIDAÇÃO"
 
 governanceAlert:
   title: "Proposta conjunta em validação — construída com a equipe de comunicação do CP2b"
   paragraphs:
-    - "Esta página apresenta uma proposta preliminar do Eixo 1 para discussão com a diretoria e com a equipe de comunicação do CP2b. Nenhum boletim, identidade visual ou calendário listado aqui está aprovado ou publicado."
-    - "O Eixo 1 trabalha em parceria direta com a equipe de comunicação do CP2b e não passa por cima de seu fluxo editorial, identidade visual ou calendário institucional. O portal permanece com deploy desligado até a validação conjunta."
+    - "Esta página consolida a proposta preliminar do Eixo 1 para discussão conjunta com a Diretoria e com a Equipe de Comunicação do CP2b. Nenhum boletim, release, identidade visual ou calendário listado aqui está aprovado ou publicado."
+    - "O Eixo 1 atua em parceria direta com a comunicação institucional do CP2b e do NIPE/UNICAMP e não substitui seu fluxo editorial, identidade visual ou agenda de publicações. O repositório permanece privado e com deploy desligado até a validação conjunta."
 
-intro: "Para facilitar a avaliação, a proposta está dividida em duas visões complementares: uma síntese executiva para a Diretoria do CP2b e uma proposta operacional de pauta, formatos e calendário para a Equipe de Comunicação do CP2b."
+intro: "Plano completo para dar visibilidade recorrente à plataforma PILAR-2b e às bases abertas do Eixo 1 ao longo de 2027 — combinando síntese executiva para a Diretoria, plano de lançamento em 15 ações, ranking de canais, mapeamento agregado do ecossistema, série de 12 boletins ligada ao III BBC Brazil e kit de divulgação um a um."
+
+executiveSummary:
+  oneLiner: "Anúncio interno no workshop anual do CP2b (10/12/2026), lançamento de imprensa na 2ª quinzena de janeiro de 2027 (Agência FAPESP e Jornal da Unicamp na mesma data), página de dados estruturados no estilo MapBiomas e 12 boletins mensais de uma página escritos por alunos do CP2b. Em fevereiro entram o setor (distribuidoras, cooperativas, prefeituras) e a volta às aulas; de março em diante, a rotina segue com coordenação no Brasil."
+  centralMessage: "Onde está o biometano de São Paulo e quanto dele é viável, município a município, com dados abertos."
+  numericHookLabel: "Gancho numérico conferido (para pauta e boletim)"
+  numericHook: "Apenas ~1,2% do potencial logístico (N4) de biometano de São Paulo está realizado hoje — 73,50 milhões m³ produzidos em 12 meses (ANP Dados Abertos, nov./2025 a out./2026, extração em 23/11/2026) frente a 6,158 bilhões Nm³/ano de biometano equivalente (5,972 bi Nm³ CH₄/ano no cenário med da PILAR-2b / CP2b v5.1)."
+  whatWeCommunicate:
+    - pillar: "A plataforma PILAR-2b"
+      detail: "Software livre (GPL-3.0, registro no INPI, titularidade UNICAMP) do CP2b/NIPE que estima biomassa residual e potencial de biogás, biometano e bioenergia para os 645 municípios paulistas, com expansão nacional em curso."
+    - pillar: "Os dados abertos (REDU V3)"
+      detail: "Downloads estruturados por município e por substrato (CSV, GeoPackage/GeoJSON), com dicionário de parâmetros, licença clara e guia de citação no padrão MapBiomas — utilizáveis sem precisar abrir o mapa."
+    - pillar: "Os 12 boletins mensais (2027)"
+      detail: "Uma pergunta do setor, um mapa ou figura com CSV público e quatro parágrafos curtos, escritos por alunos do CP2b com revisão técnica do Eixo 1, DOI numa comunidade CP2b no Zenodo (CC BY) e divulgação mensal com a Comunicação."
+  ledger:
+    - label: "Ações iniciais"
+      value: "15"
+      note: "7 em dez./2026 (pré-recesso) + 8 em jan./2027"
+    - label: "Série de boletins"
+      value: "12 / 2027"
+      note: "Todos em preparação; mar.–dez. ligados ao III BBC Brazil"
+    - label: "Canais ranqueados"
+      value: "15"
+      note: "7 prioritários em jan., 5 em fev.–mar. e 3 oportunistas"
+    - label: "Ecossistema mapeado"
+      value: "152 orgs"
+      note: "431 registros em 11 segmentos (base interna; exibição agregada LGPD)"
+    - label: "Canais oficiais CP2b"
+      value: "5 ativos"
+      note: "Site, LinkedIn, Instagram, YouTube e Spotify"
 
 boardSection:
   title: "Visão para a Diretoria do CP2b"
-  subtitle: "Objetivo estratégico, aderência à missão do centro, decisões necessárias e estimativa de esforço."
+  subtitle: "Objetivo estratégico, aderência à missão do centro, aprovações necessárias, responsabilidades, indicadores e riscos."
   blocks:
     - heading: "Objetivo da proposta"
-      content: "Dar visibilidade periódica e acessível às bases públicas do Eixo 1 (REDU V3) e à plataforma PILAR-2b ao longo de 2027, por meio de 12 boletins mensais de uma página arquivados com DOI numa comunidade CP2b no Zenodo (licença CC BY)."
+      content: "Dar visibilidade contínua e rastreável às bases públicas do Eixo 1 (REDU V3) e à plataforma PILAR-2b em 2027, transformando dados abertos em pauta mensal recorrente para imprensa científica, setor de gás e bioenergia, prefeituras, cooperativas e demais eixos do CP2b."
     - heading: "Ligação com a missão do CP2b"
-      content: "[A CONFIRMAR: explicitar a conexão direta com os objetivos de difusão científica, transferência de conhecimento e indicadores de impacto do CP2b/FAPESP]."
+      content: "Conecta a pesquisa financiada pela FAPESP (CP2b / NIPE / UNICAMP) diretamente à difusão científica, transferência de conhecimento e suporte à decisão pública e setorial em São Paulo, gerando evidências documentadas de impacto (DOIs, downloads, matérias e reuniões) para os relatórios científicos. [A CONFIRMAR: alinhamento formal com metas de difusão da coordenação do CP2b]"
     - heading: "O que precisa de validação e aprovação"
-      content: "Alinhamento conjunto sobre: (1) fluxo editorial em duas etapas — revisão e aprovação técnica por Lucas Nakamura Cerejo e Prof. Rubens Lamparelli, seguida do envio da URL do boletim para a agenda da Equipe de Comunicação do CP2b publicar no mês correspondente; (2) criação e curadoria de uma comunidade CP2b no Zenodo para emitir os DOIs (CC BY) dos boletins; (3) atualização do Boletim 02 com o indicador de ~1,2% do potencial N4 de biometano de SP; e (4) identidade visual oficial e autorização para ativar o GitHub Pages."
+      content: "Alinhamento conjunto sobre cinco pontos: (1) fluxo editorial em duas etapas — revisão e aprovação técnica por Lucas Nakamura Cerejo e Prof. Rubens Lamparelli, seguida do envio da URL do boletim para a agenda da Equipe de Comunicação do CP2b publicar no mês; (2) criação e curadoria de uma comunidade CP2b no Zenodo para emitir os DOIs (licença CC BY) dos boletins; (3) atualização do Boletim 02 com o indicador conferido de ~1,2% do potencial N4 de biometano de SP; (4) identidade visual oficial e uso de marca/menção ao registro INPI (com Comunicação da Unicamp e INOVA); e (5) autorização para ativar o GitHub Pages."
     - heading: "Estimativa de custo em tempo e pessoas"
-      content: "[A CONFIRMAR: detalhar horas/mês estimadas para alunos autores, revisão técnica do Eixo 1, diagramação/revisão pela equipe de comunicação do CP2b e confirmar ausência de custo financeiro adicional de hospedagem no GitHub Pages/Zenodo]."
+      content: "Infraestrutura sem custo adicional de hospedagem (GitHub Pages + Zenodo + REDU UNICAMP). O esforço concentra-se no rodízio mensal de alunos autores (3 a 4 semanas por edição), revisão técnica do Eixo 1 e diagramação/agenda editorial pela Equipe de Comunicação do CP2b. [A CONFIRMAR: horas/mês por papel e custeio de inscrições do III BBC Brazil]"
+  responsibilitiesTitle: "Quem faz o quê (proposta de papéis)"
+  responsibilities:
+    - actor: "Lucas Nakamura Cerejo (Eixo 1)"
+      role: "Gestão do plano, curadoria dos dados públicos e da PILAR-2b, produção de mapas-base, revisão técnica dos boletins e porta-voz técnico."
+    - actor: "Prof. Rubens Lamparelli (Coordenação do Eixo 1)"
+      role: "Revisão científica e aprovação técnica dos boletins, co-porta-voz e titularidade da rotina dos boletins durante o período da BEPE no exterior."
+    - actor: "Alunos e pesquisadores do CP2b"
+      role: "Submissão dos abstracts ao III BBC Brazil e autoria dos boletins mensais em rodízio (texto adaptado + CSV de suporte)."
+    - actor: "Equipe de Comunicação do CP2b"
+      role: "Validação editorial e de linguagem, adequação à identidade visual oficial, encaixe na agenda mensal e publicação nos canais oficiais (site, redes, newsletter/mailing)."
+    - actor: "Coordenação do CP2b e do NIPE/UNICAMP"
+      role: "Aval institucional, aprovação de uso de marca (em articulação com a INOVA e a SEC/Unicamp) e ponte com o Jornal da Unicamp e a FAPESP."
+  indicatorsTitle: "Indicadores mensais de acompanhamento"
+  indicators:
+    - "Visitas à plataforma PILAR-2b, páginas acessadas e downloads de dados abertos (requer analytics configurado antes do lançamento)."
+    - "Matérias publicadas na imprensa científica, de agro e de energia e número de veículos alcançados."
+    - "Inscritos na lista de divulgação (com consentimento LGPD) e taxa de abertura dos boletins."
+    - "Reuniões técnicas e apresentações realizadas com distribuidoras de gás, prefeituras, órgãos estaduais e cooperativas."
+    - "Citações dos dados (DOI do REDU V3 e comunidade CP2b no Zenodo), reuso em dissertações/teses e submissões derivadas."
+  risksTitle: "Decisões pendentes e riscos a mitigar"
+  risks:
+    - "Continuidade editorial: definir com o Prof. Rubens e a Comunicação se os boletins da PILAR-2b dão continuidade à série 'Subsídios ao Planejamento Energético e à Sustentabilidade' e como se integram ao Boletim Informativo CP2b."
+    - "Período da BEPE em Leipzig (a partir de março/2027): concentrar dados, press kit e reuniões setoriais em jan.–fev./2027 e confirmar o responsável local pela rotina mensal antes da viagem."
+    - "Boletim 02 (~1,2% vs. 3,3%): consolidar com o Prof. Rubens a nota metodológica de atualização da série ANP (nov./2025 a out./2026) antes de qualquer envio à imprensa."
+    - "Painel da ANP na plataforma: garantir que a série da ANP exibida na PILAR-2b esteja sincronizada com o dado mais recente antes do lançamento (evitar divergência em checagem jornalística)."
+    - "Ineditismo no Journal of Biomass & Bioenergy (JBB / III BBC Brazil): checar no guia de autores se um boletim com DOI no Zenodo antes do artigo conta como publicação prévia; até lá, manter o boletim como texto curto de divulgação."
+    - "Marca, INPI e analytics: confirmar orientações da Comunicação da Unicamp e da INOVA sobre uso de marca/INPI e colocar o analytics no ar antes da divulgação."
+
+launchPlan:
+  title: "Primeiras 15 ações, kit de lançamento e cronograma"
+  subtitle: "Sequência operacional sugerida entre dezembro de 2026 e dezembro de 2027, respeitando o recesso de janeiro e a agenda do CP2b."
+  decemberTitle: "Dezembro/2026 — antes do recesso (ações 1 a 7)"
+  decemberActions:
+    - number: 1
+      text: "Validar o plano com o Prof. Rubens, a diretoria e a equipe de comunicação do CP2b, definindo o encaixe com a série de boletins existente."
+    - number: 2
+      text: "Apresentar a plataforma e a proposta da série no workshop anual do CP2b (10/12/2026) e convidar alunos/grupos autores."
+    - number: 3
+      text: "Atualizar a série pública da ANP no painel da PILAR-2b e conferir todos os números que irão no press kit (~1,2% no acumulado 12 meses)."
+    - number: 4
+      text: "Consultar a comunicação do NIPE/CP2b sobre o canal formal de pauta do Jornal da Unicamp e o calendário da redação em janeiro."
+    - number: 5
+      text: "Confirmar o depósito público REDU V3 (CP2b v5.1), estruturar a comunidade CP2b no Zenodo e finalizar a página Dados do portal."
+    - number: 6
+      text: "Ativar o analytics da plataforma PILAR-2b e do portal para registrar acessos e downloads desde o primeiro dia."
+    - number: 7
+      text: "Finalizar os rascunhos técnicos dos Boletins 01 (ciclo do biogás) e 02 (atualização do aproveitamento em SP) para validação."
+  januaryTitle: "Janeiro/2027 — lançamento (ações 8 a 15)"
+  januaryActions:
+    - number: 8
+      text: "Enviar pauta conjunta à Agência FAPESP e ao Jornal da Unicamp (via comunicação institucional), mirando publicação coordenada na 2ª quinzena."
+    - number: 9
+      text: "Publicar (após validação) a página Boletins, o Boletim 01 e a nota de lançamento nos canais oficiais do CP2b e do NIPE."
+    - number: 10
+      text: "Gravar três vídeos curtos: o que é a PILAR-2b (1 min), como baixar os dados abertos e como abrir as camadas no QGIS."
+    - number: 11
+      text: "Cadastrar o CP2b como instituição de ciência e tecnologia (ICT) no programa Conecta Biometano SP (SEMIL)."
+    - number: 12
+      text: "Enviar release com mapa e número conferido (~1,2%) à imprensa especializada de agro e energia."
+    - number: 13
+      text: "Abrir lista de divulgação dos boletins com formulário de inscrição, consentimento explícito e descadastro (LGPD)."
+    - number: 14
+      text: "Agendar o webinar de lançamento para o início de fevereiro/2027 (convidando ABiogás e CIBiogás como possíveis coanfitriões)."
+    - number: 15
+      text: "Gerar fichas municipais de uma página e preparar o roteiro de envio para prefeituras, consórcios e cooperativas."
+  launchKitTitle: "Kit de lançamento (6 entregas prontas antes do contato com a imprensa)"
+  launchKitSubtitle: "Pré-requisitos sugeridos para garantir consistência de números, citação e acesso no momento da publicação."
+  launchKit:
+    - number: "01"
+      title: "Espelho institucional (CP2b + NIPE)"
+      detail: "Página da PILAR-2b alinhada entre CP2b e NIPE/UNICAMP, com vídeo curto de 1 minuto e guia introdutório."
+    - number: "02"
+      title: "Página Dados (padrão MapBiomas)"
+      detail: "Tabela de downloads públicos (CSV, GeoPackage/GeoJSON), dicionário de parâmetros, licença, versão (REDU V3) e botão 'como citar'."
+    - number: "03"
+      title: "Página Boletins + 2 primeiras edições"
+      detail: "Calendário 2027 no portal, comunidade CP2b no Zenodo configurada e Boletins 01 e 02 revisados e validados."
+    - number: "04"
+      title: "Press kit institucional"
+      detail: "Release de 1 página, 3 mapas em alta resolução (300 dpi), ficha técnica (fontes e limites), porta-vozes (Lucas e Rubens) e crédito FAPESP."
+    - number: "05"
+      title: "Ficha municipal de 1 página"
+      detail: "Síntese automática 'o que a PILAR-2b mostra sobre o seu município' (biomassa, potencial N4 e proximidade à rede) para prefeituras e cooperativas."
+    - number: "06"
+      title: "Auditoria numérica ANP × PILAR-2b"
+      detail: "Série ANP atualizada na plataforma e indicador único (~1,2%, nov./2025–out./2026) checado antes de qualquer release."
+  phasesTitle: "Cronograma por fases (dez./2026 a dez./2027)"
+  phasesNote: "Todas as datas são sugestões preliminares abertas para ajuste na reunião conjunta com a Diretoria e a Equipe de Comunicação do CP2b."
+  phases:
+    - period: "Dezembro/2026"
+      focus: "Preparação e anúncio interno"
+      deliverables: "Validação conjunta do plano (ações 1 a 7); apresentação no workshop anual do CP2b (10/12) e na Reunião Estratégica (14/12); convite aos grupos do III BBC Brazil até 18/12."
+      status: "Em validação"
+    - period: "Janeiro/2027 · 1ª quinzena"
+      focus: "Montagem e fechamento do kit"
+      deliverables: "Páginas Dados e Boletins revisadas, 3 vídeos curtos, lista LGPD pronta, pauta enviada à Agência FAPESP e ao Jornal da Unicamp."
+      status: "Em validação"
+    - period: "Janeiro/2027 · 2ª quinzena"
+      focus: "Lançamento de imprensa"
+      deliverables: "Publicação coordenada (Agência FAPESP + Jornal da Unicamp); release para agro e energia; estreia do Boletim 01; sequência de mapas no LinkedIn."
+      status: "Em validação"
+    - period: "Fevereiro/2027"
+      focus: "Setor, governo e volta às aulas"
+      deliverables: "Boletim 02 (~1,2% atualizado); webinar de lançamento; reuniões com distribuidoras, ABiogás, CIBiogás, SEMIL e OCESP; envio de fichas municipais; rascunhos de abstracts III BBC Brazil (15/02)."
+      status: "Em validação"
+    - period: "Março a junho/2027"
+      focus: "Rotina mensal e III BBC Brazil"
+      deliverables: "Boletins 03 a 06; submissão dos abstracts (31/03), artigos JBB (31/05) e pôsteres (30/06); oficina 'PILAR-2b no QGIS'; webinar com prefeituras; feiras do 1º semestre."
+      status: "Em validação"
+    - period: "Julho a dezembro/2027"
+      focus: "Consolidação e síntese anual"
+      deliverables: "Boletins 07 a 12; acompanhamento de artigos de dados (Data in Brief) e software; relatório anual 'Biometano em São Paulo 2027'; balanço dos indicadores."
+      status: "Em validação"
+  calendarCautionsTitle: "Dois cuidados críticos com o calendário"
+  calendarCautions:
+    - "Recesso de janeiro: janeiro costuma ser lento em redações, universidades, prefeituras e cooperativas. Por isso, a imprensa entra na 2ª quinzena de janeiro e a mobilização de alunos, prefeituras e cooperativas concentra-se a partir de fevereiro."
+    - "BEPE em Leipzig (a partir de março/2027): se a viagem começar em março, tudo que depende diretamente do pesquisador (atualização de bases, press kit, porta-voz inicial e reuniões setoriais) precisa ficar pronto em jan.–fev., com a continuidade dos boletins assegurada pela coordenação no Brasil."
+
+audiencesAndChannels:
+  title: "Públicos-alvo, canais oficiais e ranking de comunidades"
+  subtitle: "Onde falar, com qual formato e em qual fase — priorizando custo-benefício editorial e os canais oficiais do CP2b."
+  officialChannelsTitle: "Canais oficiais do CP2b (sujeitos à validação e agenda da Comunicação)"
+  officialChannelsNote: "O Portal do Eixo 1 gera a URL estável e o arquivo de dados; a divulgação oficial segue a agenda e o padrão editorial da Equipe de Comunicação do CP2b."
+  officialChannels:
+    - label: "Site oficial do CP2b"
+      kind: "Institucional"
+      url: "https://cp2b.unicamp.br/"
+      note: "Notícias, página institucional da PILAR-2b e vitrine principal do centro."
+    - label: "LinkedIn do CP2b"
+      kind: "Setor & B2B"
+      url: "https://www.linkedin.com/company/centro-paulista-de-estudos-em-biog%C3%A1s-e-bioprodutos-cp2b/posts/?feedView=all"
+      note: "Canal nº 1 de custo-benefício para empresas, distribuidoras, governo e consultorias (PDF do boletim no post)."
+    - label: "Instagram (@centro_biogas_cp2b)"
+      kind: "Divulgação visual"
+      url: "https://www.instagram.com/centro_biogas_cp2b/"
+      note: "Carrosséis curtos a partir do mapa e dos 3 números principais de cada boletim."
+    - label: "YouTube (@CP2B_Biogás)"
+      kind: "Vídeos & tutoriais"
+      url: "https://www.youtube.com/@CP2B_Biog%C3%A1s"
+      note: "Vídeo de 1 minuto da PILAR-2b, guia de download e tutorial 'abrir no QGIS' (busca de longo prazo)."
+    - label: "Spotify (Podcast do CP2b)"
+      kind: "Áudio / entrevistas"
+      url: "https://open.spotify.com/show/4TiFNi6N2BZiokWvGpaZnb"
+      note: "Possível pauta em episódios temáticos ligados aos boletins e à plataforma."
+    - label: "Portal do Eixo 1 + Comunidade CP2b no Zenodo"
+      kind: "Dados & DOI (CC BY)"
+      url: null
+      note: "URL enviada mensalmente à Comunicação; depósito permanente com DOI e CSV baixável."
+    - label: "Newsletter / mailing institucional CP2b e NIPE"
+      kind: "Lista consentida"
+      url: null
+      note: "[A CONFIRMAR: integração com o Boletim Informativo CP2b e formulário LGPD com descadastro]."
+  audiencesTitle: "9 públicos-alvo e estratégia de entrada"
+  audiences:
+    - audience: "Imprensa científica"
+      interest: "Pesquisa financiada pela FAPESP com resultado aplicado e dados abertos (Agência FAPESP, Jornal da Unicamp, Revista Pesquisa FAPESP)."
+      approach: "Envio coordenado de pauta à Agência FAPESP e à SEC/Unicamp na mesma data (2ª quinzena de jan.); reportagem maior na Pesquisa FAPESP na expansão nacional."
+    - audience: "Imprensa de agro e energia"
+      interest: "Potencial regional, gargalos logísticos e mandato do biometano (NovaCana, Canal Rural, Notícias Agrícolas, eixos/epbr, Brasil Agro, CIBiogás)."
+      approach: "Release de lançamento com número conferido (~1,2%) e mapa; depois, um boletim mensal como pauta recorrente."
+    - audience: "Setor de gás e energia"
+      interest: "Oferta firme próxima à rede de gás, projeção regional e regulação (Comgás, Necta, concessionária da região Sul de SP [A CONFIRMAR nome], produtores, ARSESP, ABiogás, CIBiogás)."
+      approach: "E-mail institucional com ficha técnica, convite ao webinar de fevereiro e reuniões técnicas com as áreas de biometano."
+    - audience: "Governo estadual"
+      interest: "Planejamento estadual do biometano e suporte a ICTs (SEMIL, InvestSP, Secretaria de Agricultura)."
+      approach: "Cadastro do CP2b como ICT no Conecta Biometano SP (SEMIL) e apresentação técnica da plataforma."
+    - audience: "Prefeituras e consórcios"
+      interest: "Diagnóstico municipal, RSU orgânico, lodo de ETE e planejamento local."
+      approach: "Ficha municipal de 1 página e webinar temático, entrando por consórcios intermunicipais e associações de municípios."
+    - audience: "Cooperativas agroindustriais"
+      interest: "Valorização energética e renda com resíduos dos cooperados (cana, citros, leite, aves, suínos, hortifrúti)."
+      approach: "OCESP (Sistema OCB/SP) como porta de entrada institucional + fichas regionais por cadeia de resíduo."
+    - audience: "Alunos e pós-graduação"
+      interest: "Dados prontos para IC, TCC, dissertações e oportunidade de publicar boletins com DOI."
+      approach: "Divulgação nas secretarias do PSE/FEM e PIPG em Bioenergia (USP/Unicamp/Unesp) e oficina prática 'PILAR-2b no QGIS'."
+    - audience: "Comunidade geo e software livre"
+      interest: "Pipeline aberto, camadas geoespaciais replicáveis e código GPL-3.0 (OSGeo, MapLibre, QGIS Brasil, FOSS4G, GeoInfo)."
+      approach: "Tutorial aberto no QGIS, nota técnica ao MundoGEO e continuidade da presença no FOSS4G (já apresentada no FOSS4G Europe 2026)."
+    - audience: "Comunidade científica"
+      interest: "Método auditável, dados versionados (REDU V3) e software citável."
+      approach: "Artigo de dados no Data in Brief (em preparação), artigo na ESD (em revisão) e futura submissão de software (JOSS ou SoftwareX)."
+  cooperativesTitle: "Cooperativas em SP por tipo de resíduo (exemplos públicos)"
+  cooperativesNote: "Exemplos levantados em fontes públicas — não constituem contatos validados. Confirmar áreas de energia/sustentabilidade e priorizar a OCESP (Sistema OCB/SP) como porta institucional."
+  cooperatives:
+    - chain: "Porta de entrada comum (OCESP)"
+      examples: "Sistema OCB/SP, que possui agenda com a Secretaria de Agricultura para o cooperativismo paulista — solicitar espaço em evento ou boletim."
+    - chain: "Fornecedores de cana"
+      examples: "Coplacana (Piracicaba) e Copercana (Sertãozinho) — resíduos: palha, vinhaça e torta de filtro (biometano para frota e renda extra)."
+    - chain: "Insumos e citros"
+      examples: "Coopercitrus (Bebedouro) — resíduos: bagaço de laranja e resíduos agroindustriais."
+    - chain: "Leite, aves e suínos"
+      examples: "Cooperativas de laticínios do Vale do Paraíba e interior (dejeto bovino) e integrações de aves/suínos (cama de frango e dejetos)."
+    - chain: "Hortifrúti, flores e reciclagem"
+      examples: "Região de Holambra (restos vegetais — [A CONFIRMAR]) e cooperativas de catadores/reciclagem ligadas a prefeituras (fração orgânica de RSU)."
+  rankingTitle: "Ranking de custo-benefício: 15 canais e comunidades"
+  rankingNote: "Levantamento realizado em 02/12/2026 (sem contatos pessoais). Itens #1 a #7 entram em janeiro (baixo custo, alto retorno com tomadores de decisão); #8 a #12 entram em fev.–mar. com tutoriais e versão em inglês; #13 a #15 são oportunistas."
+  channelRanking:
+    - rank: 1
+      channel: "LinkedIn (CP2b, NIPE e perfis dos pesquisadores)"
+      phase: "jan"
+      phaseLabel: "Fase 1 · Jan"
+      fit: "Onde estão empresas, distribuidoras, governo e consultorias de biometano."
+      format: "Boletim em PDF de 1 página no próprio post + texto curto (link dentro do PDF ou nos comentários)."
+      effort: "Baixo"
+    - rank: 2
+      channel: "Newsletters do setor (eixos / Diálogos da Transição)"
+      phase: "jan"
+      phaseLabel: "Fase 1 · Jan"
+      fit: "Leitor especializado diretamente no mercado de gás natural e bioenergia."
+      format: "Pauta objetiva com número conferido (~1,2%) e mapa; possibilidade de exclusividade em boletins-chave."
+      effort: "Baixo"
+    - rank: 3
+      channel: "ABiogás e CIBiogás (newsletter, blog e redes)"
+      phase: "jan"
+      phaseLabel: "Fase 1 · Jan"
+      fit: "Associação e centro de referência nacional do setor de biogás."
+      format: "Repost dos boletins mensais e convite como coanfitriões do webinar de lançamento."
+      effort: "Baixo a médio"
+    - rank: 4
+      channel: "IEA Bioenergy Task 37 (biogás)"
+      phase: "jan"
+      phaseLabel: "Fase 1 · Jan"
+      fit: "Brasil é país membro no triênio 2025–2027; newsletter quase mensal."
+      format: "Encaminhar via representante brasileiro na Task [A CONFIRMAR quem é] como nota ou insumo de relatório nacional."
+      effort: "Baixo"
+    - rank: 5
+      channel: "World Biogas Association (WBA)"
+      phase: "jan"
+      phaseLabel: "Fase 1 · Jan"
+      fit: "Assinou memorando com a SEMIL (jun./2025) para o programa #MakingBiogasHappen em SP."
+      format: "Oferecer a PILAR-2b como base aberta de referência via SEMIL e enviar nota ao resumo mensal [A CONFIRMAR critério]."
+      effort: "Médio"
+    - rank: 6
+      channel: "Fórum openmod (modelagem energética aberta)"
+      phase: "jan"
+      phaseLabel: "Fase 1 · Jan"
+      fit: "Comunidade internacional que adota e cita datasets abertos de energia."
+      format: "E-mail curto em inglês anunciando o depósito aberto, licença e DOI."
+      effort: "Baixo"
+    - rank: 7
+      channel: "Data Is Plural (newsletter semanal de datasets)"
+      phase: "jan"
+      phaseLabel: "Fase 1 · Jan"
+      fit: "Critérios exatos: dados abertos, documentados, download em massa, licença clara e URL própria."
+      format: "Sugestão em inglês pelo formulário oficial indicado no FAQ da newsletter."
+      effort: "Muito baixo"
+    - rank: 8
+      channel: "QGIS Brasil, MundoGEO e comunidade OSGeo"
+      phase: "fev_mar"
+      phaseLabel: "Fase 2 · Fev–Mar"
+      fit: "Usuários técnicos que baixam, inspecionam e reutilizam camadas geoespaciais."
+      format: "Tutorial 'abrir a PILAR-2b no QGIS' e nota técnica para o portal MundoGEO."
+      effort: "Baixo a médio"
+    - rank: 9
+      channel: "Bluesky"
+      phase: "fev_mar"
+      phaseLabel: "Fase 2 · Fev–Mar"
+      fit: "Forte migração da comunidade científica internacional e brasileira."
+      format: "Reaproveitar o 'Mapa da semana' em português e inglês."
+      effort: "Baixo"
+    - rank: 10
+      channel: "Reddit (r/gis, r/QGIS, r/dataisbeautiful, r/MapPorn, r/AnaerobicDigestion)"
+      phase: "fev_mar"
+      phaseLabel: "Fase 2 · Fev–Mar"
+      fit: "Grande alcance orgânico para visualização cartográfica e dados abertos."
+      format: "2 a 3 posts pontuais no ano: mapa estático em inglês [OC], fonte e software explícitos."
+      effort: "Médio"
+    - rank: 11
+      channel: "Instagram (CP2b, NIPE e Unicamp)"
+      phase: "fev_mar"
+      phaseLabel: "Fase 2 · Fev–Mar"
+      fit: "Estudantes, pós-graduação e público ampliado."
+      format: "Carrossel com o mapa principal e três números-chave (alinhado ao design da Comunicação)."
+      effort: "Médio"
+    - rank: 12
+      channel: "YouTube (@CP2B_Biogás)"
+      phase: "fev_mar"
+      phaseLabel: "Fase 2 · Fev–Mar"
+      fit: "Descoberta de longo prazo para buscas por 'biometano São Paulo' e 'QGIS'."
+      format: "Os 3 vídeos curtos iniciais + 1 tutorial completo de 10 minutos."
+      effort: "Médio a alto"
+    - rank: 13
+      channel: "WhatsApp e Telegram"
+      phase: "oportunista"
+      phaseLabel: "Oportunista"
+      fit: "Alto uso diário por prefeituras, cooperativas e técnicos rurais."
+      format: "Canal institucional próprio do CP2b (ou entrada em grupos setoriais somente por convite dos administradores)."
+      effort: "Baixo (canal próprio)"
+    - rank: 14
+      channel: "Facebook"
+      phase: "oportunista"
+      phaseLabel: "Oportunista"
+      fit: "Alcance restrito a produtores rurais e páginas municipais."
+      format: "Compartilhamento via páginas parceiras (OCESP, cooperativas e prefeituras), sem operar perfil próprio."
+      effort: "Médio"
+    - rank: 15
+      channel: "ResearchGate e Google Acadêmico"
+      phase: "oportunista"
+      phaseLabel: "Oportunista"
+      fit: "Indexação e acompanhamento de citações acadêmicas."
+      format: "Vincular DOI do REDU V3, comunidade Zenodo e artigos (Data in Brief / ESD) assim que publicados."
+      effort: "Muito baixo"
+  internationalTitle: "Institutos e redes internacionais/nacionais para prospectar"
+  internationalInstitutes:
+    - phaseTag: "Fev–Mar"
+      name: "Global Methane Initiative (Subcomitê de Biogás)"
+      detail: "Brasil é país parceiro; apresentar a plataforma numa reunião do subcomitê [A CONFIRMAR calendário]."
+    - phaseTag: "Fev–Mar"
+      name: "Clean Air Task Force (CATF) & RMI (WasteMAP)"
+      detail: "Plataforma aberta de metano de resíduos (com relatório sobre o Brasil de nov./2025) — referência cruzada com o boletim urbano."
+    - phaseTag: "Fev–Mar"
+      name: "Embrapa Suínos e Aves"
+      detail: "Referência em biogás na pecuária; articulação temática com as pautas de resíduos pecuários."
+    - phaseTag: "Fev–Mar"
+      name: "European Biogas Association (EBA) & GIE"
+      detail: "Publicam anualmente o mapa europeu de plantas de biometano — modelo de referência para produto anual e menção cruzada."
+    - phaseTag: "Depois"
+      name: "Comitê de Biogás de Mato Grosso do Sul"
+      detail: "Referência de governança estadual (agência reguladora + ABiogás + distribuidora) para replicação metodológica fora de SP."
+    - phaseTag: "Depois"
+      name: "Fórum Sul Brasileiro de Biogás e Biometano & MundoGEO Connect"
+      detail: "Submeter palestra técnica ou participação institucional em 2027 [A CONFIRMAR datas]."
+  ideaBankTitle: "Banco de ideias por frente (organizado por fase)"
+  ideaBankNote: "Expanda cada frente para consultar ações complementares mapeadas em 9 áreas de atuação, marcadas por janela de início (Jan, Fev–Mar ou Depois)."
+  ideaTracks:
+    - track: "1. Imprensa e mídia"
+      items:
+        - when: "Jan"
+          idea: "Pauta coordenada na Agência FAPESP e no Jornal da Unicamp na mesma data."
+        - when: "Jan"
+          idea: "Release para imprensa de agro e energia com oferta de mapa ou recorte exclusivo a um veículo."
+        - when: "Fev–Mar"
+          idea: "Entrevista ou quadro na Rádio e TV Unicamp (Secretaria Executiva de Comunicação)."
+        - when: "Fev–Mar"
+          idea: "Artigo de opinião ('SP usa uma fração do seu biometano') no Jornal da Unicamp, The Conversation Brasil ou jornais de circulação nacional."
+        - when: "Fev–Mar"
+          idea: "Emissoras regionais de Campinas e Ribeirão Preto (polos sucroenergéticos)."
+        - when: "Depois"
+          idea: "Reportagem aprofundada na Revista Pesquisa FAPESP (na expansão nacional) e entrevistas em podcasts de energia/agro."
+    - track: "2. Conteúdo próprio"
+      items:
+        - when: "Jan"
+          idea: "Série 'Mapa da semana' no LinkedIn do CP2b e do NIPE: 1 mapa e 3 linhas derivadas dos boletins."
+        - when: "Jan"
+          idea: "3 vídeos curtos (YouTube e reels) + assinatura de e-mail e slide padrão com QR code da PILAR-2b para membros do CP2b."
+        - when: "Fev–Mar"
+          idea: "Carrosséis regionais no Instagram e versão em inglês da página e boletins-chave (DBFZ, Birmingham, FOSS4G)."
+        - when: "Depois"
+          idea: "Story map por região administrativa e relatório anual 'Biometano em São Paulo 2027' consolidando os 12 boletins."
+    - track: "3. Ensino e comunidade acadêmica"
+      items:
+        - when: "Fev–Mar"
+          idea: "Oficina prática de 2 horas 'PILAR-2b no QGIS' no início do semestre (PSE/FEM, Bioenergia, FEAGRI e IG)."
+        - when: "Fev–Mar"
+          idea: "Aula convidada em disciplinas do PSE e do PIPG em Bioenergia + lista de 10 perguntas abertas para IC e TCC."
+        - when: "Depois"
+          idea: "Desafio de dados com reconhecimento simbólico (melhores trabalhos viram boletim), módulo nos cursos do CP2b e exercícios didáticos abertos."
+    - track: "4. Dados abertos e software"
+      items:
+        - when: "Jan"
+          idea: "DOI no Zenodo, README completo no GitHub, guia 'como citar' e metadados schema.org na página Dados (indexação no Google Dataset Search)."
+        - when: "Fev–Mar"
+          idea: "Avaliar inclusão em catálogos abertos (dados.gov.br e Base dos Dados) e divulgar em OSGeo, MapLibre e QGIS Brasil."
+        - when: "Depois"
+          idea: "Artigo de software (JOSS ou SoftwareX) além do Data in Brief; avaliar viabilidade de API pública documentada ou plugin QGIS."
+    - track: "5. Setor energético e empresas"
+      items:
+        - when: "Fev–Mar"
+          idea: "Webinar de lançamento com ABiogás e CIBiogás como coanfitriões + reuniões técnicas com as distribuidoras de gás de SP."
+        - when: "Fev–Mar"
+          idea: "Apresentar a plataforma à EPE e ao MME no contexto do planejamento integrado de infraestrutura de gás e biometano."
+        - when: "Depois"
+          idea: "Presença em feiras (Agrishow, Fenasucro & Agrocana, Fórum do Biogás [A CONFIRMAR datas 2027]), contribuições a consultas públicas (ARSESP, ANP, MME) e apresentações a grupos sucroenergéticos."
+    - track: "6. Governo e municípios"
+      items:
+        - when: "Fev–Mar"
+          idea: "Articulação com SEMIL, Conecta Biometano SP e Secretaria de Agricultura + webinar para secretarias municipais."
+        - when: "Fev–Mar"
+          idea: "Geração automática das fichas dos 645 municípios e distribuição via consórcios e associações de municípios."
+        - when: "Depois"
+          idea: "Diálogo técnico com CETESB/gestores de resíduos e apresentação técnica em comissões da ALESP ligadas a energia e agro [A CONFIRMAR]."
+    - track: "7. Cooperativas"
+      items:
+        - when: "Fev–Mar"
+          idea: "Entrada institucional pela OCESP + fichas regionais segmentadas por resíduo (cana, citros, leite, aves e suínos)."
+        - when: "Depois"
+          idea: "Duas cooperativas piloto com visita técnica e publicação de estudo de caso em formato de boletim."
+    - track: "8. Internacional"
+      items:
+        - when: "Fev–Mar"
+          idea: "Menção cruzada com DBFZ e World Biogas Atlas + disponibilidade de materiais em inglês."
+        - when: "Depois"
+          idea: "Colaboração com Birmingham, FOSS4G 2027 e associações internacionais de biogás."
+    - track: "9. Institucional e prestação de contas"
+      items:
+        - when: "Jan"
+          idea: "Espelho da página no NIPE, destaque na home do CP2b e pedido de replicação nas redes da Unicamp e da FAPESP."
+        - when: "Depois"
+          idea: "Mapear prêmios de inovação e software livre; registrar sistematicamente todas as ações de difusão para o relatório científico da FAPESP."
+
+ecosystemMapping:
+  title: "Ecossistema mapeado (dados agregados) e eventos públicos"
+  subtitle: "Panorama quantitativo da base de prospecção consolidada pelo Eixo 1 (em 02/12/2026), associações prioritárias e anais de congressos públicos."
+  lgpdNotice: "Proteção de dados (LGPD): a planilha consolidada de contatos do setor permanece estritamente interna e de acesso restrito. Este portal exibe exclusivamente contagens agregadas por segmento, instituições públicas/associações de interesse setorial e eventos científicos com anais públicos — sem nenhum nome pessoal ou endereço de e-mail."
+  totals:
+    organizations: 152
+    institutionalRows: 97
+    peopleRows: 334
+    emailHistory: 148
+    totalRows: 431
+  segmentsTitle: "Distribuição agregada da base consolidada por segmento (431 registros · 152 organizações)"
+  segments:
+    - segment: "Academia e pesquisa"
+      organizations: 21
+      institutionalRows: 5
+      peopleRows: 208
+      emailHistory: 55
+      totalRows: 213
+    - segment: "Comercial e fornecedores"
+      organizations: 47
+      institutionalRows: 28
+      peopleRows: 25
+      emailHistory: 5
+      totalRows: 53
+    - segment: "Governo e órgãos públicos"
+      organizations: 8
+      institutionalRows: 1
+      peopleRows: 36
+      emailHistory: 35
+      totalRows: 37
+    - segment: "Biogás e biometano"
+      organizations: 19
+      institutionalRows: 17
+      peopleRows: 11
+      emailHistory: 12
+      totalRows: 28
+    - segment: "Saneamento e resíduos"
+      organizations: 17
+      institutionalRows: 14
+      peopleRows: 9
+      emailHistory: 3
+      totalRows: 23
+    - segment: "Sucroalcooleiro e bioenergia"
+      organizations: 13
+      institutionalRows: 13
+      peopleRows: 3
+      emailHistory: 11
+      totalRows: 16
+    - segment: "Investidores e fomento"
+      organizations: 6
+      institutionalRows: 5
+      peopleRows: 9
+      emailHistory: 9
+      totalRows: 14
+    - segment: "Distribuidoras de gás"
+      organizations: 6
+      institutionalRows: 5
+      peopleRows: 7
+      emailHistory: 7
+      totalRows: 12
+    - segment: "Energia, óleo e gás"
+      organizations: 3
+      institutionalRows: 1
+      peopleRows: 11
+      emailHistory: 10
+      totalRows: 12
+    - segment: "Bioprodutos"
+      organizations: 8
+      institutionalRows: 8
+      peopleRows: 0
+      emailHistory: 1
+      totalRows: 8
+    - segment: "Cooperativas"
+      organizations: 2
+      institutionalRows: 0
+      peopleRows: 3
+      emailHistory: 0
+      totalRows: 3
+    - segment: "Não classificado / sem organização"
+      organizations: 2
+      institutionalRows: 0
+      peopleRows: 12
+      emailHistory: 0
+      totalRows: 12
+  priorityEntitiesTitle: "Entidades, associações e fontes públicas prioritárias para articulação"
+  priorityEntitiesNote: "Recorte de organizações públicas e associações setoriais identificadas no levantamento de lacunas (02/12/2026) para direcionar o kit institucional."
+  priorityEntities:
+    - segment: "Sucroalcooleiro e bioenergia"
+      entity: "UNICA (União da Indústria de Cana-de-açúcar e Bioenergia)"
+      type: "Associação"
+      status: "Mapeada (ampliar contato)"
+      relevance: "Representa usinas paulistas e publicou nota conjunta sobre o marco regulatório do biometano."
+      sourceUrl: "https://www.novacana.com/noticias/unica-bioenergia-brasil-destacam-avanco-regulatorio-mercado-biometano-100925"
+    - segment: "Sucroalcooleiro e bioenergia"
+      entity: "Bioenergia Brasil"
+      type: "Associação"
+      status: "Lacuna a prospectar"
+      relevance: "Entidade representativa do setor sucroenergético atuante na agenda do biometano."
+      sourceUrl: "https://www.novacana.com/noticias/unica-bioenergia-brasil-destacam-avanco-regulatorio-mercado-biometano-100925"
+    - segment: "Sucroalcooleiro e bioenergia"
+      entity: "ORPLANA (Organização de Plantadores de Cana da Região Centro-Sul)"
+      type: "Associação de fornecedores"
+      status: "Lacuna a prospectar"
+      relevance: "Reúne associações de fornecedores de cana e é signatária do Protocolo Etanol Mais Verde."
+      sourceUrl: "https://semil.sp.gov.br/sma/etanolverde/"
+    - segment: "Sucroalcooleiro e bioenergia"
+      entity: "Protocolo Etanol Mais Verde (SEMIL, SAA e CETESB)"
+      type: "Lista pública"
+      status: "Fonte pública aberta"
+      relevance: "Publica lista oficial de usinas e associações de fornecedores signatárias em SP por região."
+      sourceUrl: "https://semil.sp.gov.br/sma/etanolverde/"
+    - segment: "Sucroalcooleiro e bioenergia"
+      entity: "CTC (Centro de Tecnologia Canavieira)"
+      type: "Centro de pesquisa"
+      status: "Lacuna a prospectar"
+      relevance: "Pesquisa aplicada da cana em Piracicaba — ponte técnica entre academia e usinas."
+      sourceUrl: "https://www.noticiasagricolas.com.br/noticia/419174"
+    - segment: "Sucroalcooleiro e bioenergia"
+      entity: "Usinas e cooperativas com projetos de biometano (ex.: Copersucar, São Martinho, Cocal, Raízen)"
+      type: "Produtores / usinas"
+      status: "Mapeadas na base interna"
+      relevance: "Operadores de referência em biometano de vinhaça e projetos de descarbonização de frotas em SP."
+      sourceUrl: "https://semil.sp.gov.br/2025/12/biometano-avanca-no-interior-de-sp-e-ganha-espaco-na-estrategia-de-transicao-energetica/"
+    - segment: "Comercial e fornecedores"
+      entity: "CEISE Br e APLA (Sertãozinho e Piracicaba)"
+      type: "Associações de fornecedores"
+      status: "Lacuna a prospectar"
+      relevance: "Reúnem fabricantes e prestadores de serviço das usinas — segmento comercial com menor histórico de contato."
+      sourceUrl: "https://www.revistacultivar.com.br/noticias/apla-e-ceise-br-inauguram-escritorio-em-sertaozinho-sp"
+    - segment: "Distribuidoras de gás"
+      entity: "Distribuidoras paulistas (Comgás, Necta Gás Natural e concessionária Sul)"
+      type: "Distribuidoras"
+      status: "Mapeadas (reunião técnica)"
+      relevance: "Injeção de biometano na rede de distribuição paulista e planejamento de oferta firme."
+      sourceUrl: "https://semil.sp.gov.br/2025/12/biometano-avanca-no-interior-de-sp-e-ganha-espaco-na-estrategia-de-transicao-energetica/"
+    - segment: "Saneamento e resíduos"
+      entity: "Orizon VR / Ecoparque de Paulínia e operadoras de RSU"
+      type: "Saneamento / biometano"
+      status: "Mapeada (ampliar contato)"
+      relevance: "Produção de biometano de resíduos sólidos urbanos em escala comercial no Estado de SP."
+      sourceUrl: "https://semil.sp.gov.br/2025/12/biometano-avanca-no-interior-de-sp-e-ganha-espaco-na-estrategia-de-transicao-energetica/"
+    - segment: "Biogás e biometano"
+      entity: "CBESB (Centro Brasil-Suécia para Eficiência das Soluções do Biogás)"
+      type: "Associação"
+      status: "Lacuna a prospectar"
+      relevance: "Registra aproximação institucional com o CP2b em 2026 e possui diretoria regional em SP."
+      sourceUrl: "https://cbesbiogas.softaliza.com.br/wp-content/uploads/2026/04/1776099859969.pdf"
+    - segment: "Governo"
+      entity: "SEMIL (Subsecretaria de Energia e Mineração / Conecta Biometano SP)"
+      type: "Órgão público"
+      status: "Contato ativo"
+      relevance: "Conduz a agenda estadual de biometano e serve de canal institucional para municípios."
+      sourceUrl: "https://semil.sp.gov.br/2025/12/biometano-avanca-no-interior-de-sp-e-ganha-espaco-na-estrategia-de-transicao-energetica/"
+  eventsTitle: "Eventos científicos e anais públicos mapeados (14 eventos)"
+  eventsNote: "Base de referência para identificar temas afins à PILAR-2b e orientar a divulgação um a um para grupos de pesquisa."
+  publicEvents:
+    - event: "XIV Congresso Brasileiro de Planejamento Energético (CBPE)"
+      year: "2024"
+      organizer: "SBPE (Itajubá-MG)"
+      proceedings: "Anais completos em PDF"
+      link: "https://drive.google.com/file/d/17DT1S3cKgMifmkGgESn-w07k3DRF_Bzp/view?usp=sharing"
+      relevance: "10 trabalhos ligados a biogás, biometano, lei do gás e bioeletricidade."
+    - event: "V Simpósio em Bioenergia"
+      year: "2025"
+      organizer: "PPG Bioenergia / UEM (Maringá-PR)"
+      proceedings: "Anais completos em PDF"
+      link: "https://ppb.uem.br/repositorio/anais.pdf"
+      relevance: "15 trabalhos sobre vinhaça, refino de biometano e biogás em pequena escala."
+    - event: "XV Latin American Workshop and Symposium on Anaerobic Digestion (DAAL)"
+      year: "2025"
+      organizer: "UFC, Embrapa Agroindústria Tropical e IWA (Fortaleza-CE)"
+      proceedings: "Página oficial de anais (acompanhar publicação)"
+      link: "https://www.even3.com.br/anais/workshop-simposio-digestao-anaerobia/"
+      relevance: "Maior encontro de digestão anaeróbia da América Latina."
+    - event: "BBEST & IEA Bioenergy Conference"
+      year: "2024"
+      organizer: "FAPESP e IEA Bioenergy (São Paulo-SP)"
+      proceedings: "Resumo oficial dos destaques"
+      link: "https://www.ieabioenergy.com/blog/publications/bbest-iea-bioenergy-2024-conference-highlights/"
+      relevance: "Comunidade nacional e internacional de bioenergia."
+    - event: "63º Congresso da SOBER"
+      year: "2025"
+      organizer: "SOBER (Passo Fundo-RS)"
+      proceedings: "Artigo no repositório Alice/Embrapa"
+      link: "https://www.alice.cnptia.embrapa.br/handle/doc/1178460?locale=en"
+      relevance: "Mapeamento do potencial metanogênico de resíduos agroindustriais (Embrapa Agroenergia)."
+    - event: "FOSS4G Europe"
+      year: "2026"
+      organizer: "OSGeo"
+      proceedings: "Programa com resumo da palestra da PILAR-2b"
+      link: "https://talks.osgeo.org/foss4g-europe-2026/talk/VJT8JW/"
+      relevance: "Comunidade internacional de geotecnologia livre onde a PILAR-2b já foi apresentada."
+    - event: "Fóruns Permanentes Unicamp: A Transição Energética e os ODS"
+      year: "2023"
+      organizer: "Unicamp (Campinas-SP)"
+      proceedings: "Anais completos em PDF"
+      link: "https://cpten.unicamp.br/wp-content/uploads/2024/03/Anais2023-FP-docfinal_compressed.pdf"
+      relevance: "Planejamento energético e transição energética na Unicamp."
+    - event: "VII Encontro de Pesquisa e Inovação da Embrapa Agroenergia"
+      year: "2023"
+      organizer: "Embrapa Agroenergia (Brasília-DF)"
+      proceedings: "Artigo no repositório Alice/Embrapa"
+      link: "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1158431/1/Producao-de-biogas-a-partir-de-bagaco.pdf"
+      relevance: "Estudos sobre biogás a partir de bagaço de cana."
+    - event: "VII CoBICET (Congresso Brasileiro Interdisciplinar em Ciência e Tecnologia)"
+      year: "2026"
+      organizer: "Online (Even3)"
+      proceedings: "Artigo em PDF na Even3"
+      link: "https://static.even3.com/anais/1614273.pdf"
+      relevance: "Rotas tecnológicas para biometano (UFMS)."
+    - event: "XIII SEMPAD (Seminário de Pesquisa em Administração)"
+      year: "2025"
+      organizer: "UNIFACS (Even3)"
+      proceedings: "Artigo em PDF na Even3"
+      link: "https://static.even3.com/anais/1372391.pdf"
+      relevance: "Governança da inovação no setor de biogás (UTFPR)."
+    - event: "I Fórum Paulista do Biogás e Bioprodutos"
+      year: "2026"
+      organizer: "CP2b / Unicamp (Campinas-SP)"
+      proceedings: "43 resumos aprovados (registro interno CP2b)"
+      link: null
+      relevance: "Núcleo principal da comunidade paulista de pesquisa em biogás."
+    - event: "Workshop Anual do CP2b"
+      year: "2025"
+      organizer: "CP2b / Unicamp (Campinas-SP)"
+      proceedings: "54 pesquisas mapeadas (registro interno CP2b)"
+      link: null
+      relevance: "Pesquisadores e linhas de pesquisa dos eixos do CP2b."
+    - event: "13º Fórum do Biogás"
+      year: "2026"
+      organizer: "ABiogás (São Paulo-SP)"
+      proceedings: "Evento de mercado (sem anais públicos)"
+      link: null
+      relevance: "Principal encontro nacional de mercado, regulação e investimentos em biogás."
+    - event: "Fórum Sul Brasileiro de Biogás e Biometano"
+      year: "2026"
+      organizer: "CIBiogás (Foz do Iguaçu-PR)"
+      proceedings: "Evento técnico e de mercado (sem anais públicos)"
+      link: "https://canalsolar.com.br/evento/foz-iguacu-forum-biogas-biometano/"
+      relevance: "Forte ecossistema de biogás agropecuário e articulação institucional."
 
 commsTeamSection:
-  title: "Visão para a Equipe de Comunicação do CP2b"
-  subtitle: "Sugestão inicial de formato, pauta (incluindo adaptações do III BBC Brazil), fluxo editorial e calendário 2027 — aberta a ajustes conjuntos."
+  title: "Série de Boletins 2027 e integração com o III BBC Brazil"
+  subtitle: "Proposta operacional para a Equipe de Comunicação do CP2b: formato de uma página, padrão cartográfico, fluxo editorial de 4 semanas e calendário articulado aos abstracts do III BBC Brazil."
+  abstractFirstRule: "Regra 'Abstract primeiro → Boletim depois' (março a dezembro/2027): cada grupo submete um abstract ao III BBC Brazil (em inglês, até 250 palavras, 3 a 6 palavras-chave, sem figura/tabela/referência, prazo 31/03/2027) e, após a submissão, adapta o conteúdo para o portal em português com um mapa ou figura com CSV público. Todas as 12 edições utilizam exclusivamente bases públicas (PILAR-2b / CP2b v5.1, REDU V3, ANP Dados Abertos, ANEEL, IBGE, SNIS, CETESB e MapBiomas)."
+  figureStandard: "Padrão técnico das figuras e mapas: projeção SIRGAS 2000 (EPSG:4674) com limites dos 645 municípios paulistas; camadas exportadas separadamente em PNG transparente 300 dpi + arquivo .pgw e legenda à parte; valores absolutos sempre em círculos proporcionais (nunca coroplético), reservando coroplético apenas para intensidade (por km² ou habitante) ou índices de 0 a 1; cenário (mín., méd. ou máx.), unidade e CSV público obrigatórios."
   bulletinFormat:
-    title: "Formato sugerido: Boletins de uma página (1 mapa ou figura + 4 parágrafos)"
-    description: "Peça mensal curta, baseada exclusivamente em dados públicos (PILAR-2b, REDU V3, ANP Dados Abertos, IBGE, SNIS e MapBiomas), com figura/mapa acompanhado de CSV baixável."
+    title: "Formato sugerido: Boletins de uma página (1 mapa ou figura + 4 parágrafos / ~450 palavras)"
+    description: "Peça mensal curta, legível em celular e pronta para publicação na página Boletins, PDF de uma página no LinkedIn e depósito com DOI na comunidade CP2b no Zenodo (licença CC BY)."
     elements:
-      - part: "1 mapa ou figura principal"
-        detail: "Mapas em SIRGAS 2000 (EPSG:4674) com camadas exportadas separadamente em PNG transparente 300 dpi (.pgw) e legenda à parte para composição final, sempre com CSV público anexo."
+      - part: "Título em forma de pergunta + 1 mapa/figura"
+        detail: "Pergunta concreta do setor acompanhada de mapa SIRGAS 2000 (300 dpi + .pgw) ou gráfico limpo com arquivo CSV público baixável."
       - part: "Parágrafo 1 — Contexto e pergunta"
-        detail: "Qual pergunta do setor está sendo respondida e por que ela importa para o ecossistema de biogás e bioprodutos."
+        detail: "Qual pergunta do setor está sendo respondida e por que ela importa agora para o ecossistema paulista."
       - part: "Parágrafo 2 — O que os dados mostram"
-        detail: "Leitura objetiva dos resultados principais em linguagem acessível, sem jargão desnecessário."
-      - part: "Parágrafo 3 — Metodologia e limites"
-        detail: "Fonte pública dos dados, período de referência, licença e limites de interpretação (por exemplo, revisões retroativas da ANP)."
+        detail: "Leitura direta do mapa ou gráfico com dois ou três números-chave conferidos, em linguagem clara."
+      - part: "Parágrafo 3 — Significado e limites"
+        detail: "O que o resultado implica para usinas, prefeituras ou cooperativas, explicitando fonte pública, período e limites metodológicos."
       - part: "Parágrafo 4 — Acesso, citação e DOI"
-        detail: "Link para explorar a PILAR-2b, baixar o CSV e citar o boletim via DOI permanente na comunidade CP2b no Zenodo (CC BY)."
-
+        detail: "Link para explorar a PILAR-2b, baixar o CSV e citar via DOI permanente na comunidade CP2b no Zenodo (licença CC BY)."
   editorialWorkflow:
-    title: "Fluxo editorial sugerido (em validação conjunta)"
+    title: "Fluxo editorial sugerido (ciclo de 4 semanas por edição)"
+    cycleNote: "Cada boletim começa quatro semanas antes da data combinada com a Comunicação, garantindo revisão técnica do Eixo 1 antes do envio da URL para a agenda mensal."
     roles:
-      - stage: "1. Pauta e seleção de abstracts"
-        responsible: "Eixo 1 + Equipe de Comunicação do CP2b"
-        description: "Definição conjunta do calendário 2027: janeiro (ciclo do biogás), fevereiro (atualização Boletim 02) e março a dezembro (adaptações de abstracts submetidos ao III BBC Brazil)."
-      - stage: "2. Redação inicial e figura/CSV"
-        responsible: "Alunos do CP2b [A CONFIRMAR: lista de autores por mês]"
-        description: "Produção do rascunho de 4 parágrafos curtos, tabela CSV de suporte e figura/camadas de mapa."
-      - stage: "3. Revisão e aprovação técnica do Eixo 1"
-        responsible: "Lucas Nakamura Cerejo e Prof. Rubens Lamparelli (Coordenação do Eixo 1)"
-        description: "Conferência numérica, rastreabilidade de fontes públicas, aprovação técnica final pelo Eixo 1 e depósito na comunidade CP2b no Zenodo (DOI sob licença CC BY)."
-      - stage: "4. Envio da URL para a agenda da Comunicação e divulgação mensal"
-        responsible: "Equipe de Comunicação do CP2b [A CONFIRMAR: responsáveis]"
-        description: "Recebimento da URL do boletim aprovado para entrar na agenda mensal da Comunicação, adequação editorial/visual ao padrão do CP2b e publicação nos canais oficiais do mês."
+      - stage: "Semana 1 (4 semanas antes) · Redação e figura/CSV"
+        responsible: "Grupo autor (alunos e pesquisadores do CP2b) [A CONFIRMAR por mês]"
+        description: "Texto adaptado em português (~450 palavras), tabela CSV pública e figura/camadas de mapa prontas (PNG 300 dpi + .pgw)."
+      - stage: "Semana 2 (3 semanas antes) · Revisão e aprovação técnica"
+        responsible: "Lucas Nakamura Cerejo e Prof. Rubens Lamparelli (Eixo 1)"
+        description: "Conferência numérica com a versão pública da PILAR-2b / REDU V3, checagem de limites metodológicos e aprovação técnica final do Eixo 1."
+      - stage: "Semana 3 (2 semanas antes) · Validação editorial e visual"
+        responsible: "Equipe de Comunicação do CP2b [A CONFIRMAR responsáveis]"
+        description: "Revisão de linguagem, adequação ao padrão visual oficial do CP2b e preparo das peças de redes sociais (PDF LinkedIn / carrossel)."
+      - stage: "Semana 4 (data combinada) · Publicação e DOI"
+        responsible: "Eixo 1 (URL + Zenodo) + Equipe de Comunicação (agenda mensal)"
+        description: "Publicação no portal, envio da URL para a agenda mensal da Comunicação e emissão do DOI na comunidade CP2b no Zenodo (observando as regras de ineditismo do JBB)."
+  bbcMilestonesTitle: "Marcos e prazos — Série 2027 e III BBC Brazil"
+  bbcMilestonesNote: "Os prazos do III BBC Brazil são fixos; as datas internas são uma proposta sujeita a ajuste conjunto."
+  bbcMilestones:
+    - date: "14/12/2026"
+      milestone: "Reunião Estratégica do CP2b: apresentação da série e alinhamento inicial com a gestão/comunicação."
+      owner: "Eixo 1 + Gestão CP2b"
+    - date: "Até 18/12/2026"
+      milestone: "Convite aos grupos autores e confirmação de submissões e custeio de inscrições."
+      owner: "Eixo 1 [A CONFIRMAR]"
+    - date: "Dez./2026 a jan./2027"
+      milestone: "Validação formal do plano detalhado com a Equipe de Comunicação do CP2b."
+      owner: "Eixo 1 + Comunicação CP2b"
+    - date: "Janeiro/2027"
+      milestone: "Publicação do Boletim 01 (Ecossistema do biogás), após validação da Comunicação."
+      owner: "Eixo 1 + Comunicação CP2b"
+    - date: "15/02/2027"
+      milestone: "Entrega do primeiro rascunho em inglês de todos os abstracts do III BBC Brazil."
+      owner: "Grupos autores"
+    - date: "Fevereiro/2027"
+      milestone: "Publicação do Boletim 02 (atualização do indicador de ~1,2% de aproveitamento em SP)."
+      owner: "Coordenação Eixo 1 + Comunicação"
+    - date: "01/03/2027"
+      milestone: "Devolutiva da revisão técnica (Lucas e Rubens) sobre os abstracts em inglês."
+      owner: "Lucas Nakamura Cerejo e Prof. Rubens Lamparelli"
+    - date: "20/03/2027"
+      milestone: "Submissão antecipada do abstract do Boletim 03 [A CONFIRMAR], viabilizando a edição de março."
+      owner: "Eixo 1"
+    - date: "31/03/2027 (23h59 BRT)"
+      milestone: "Prazo final oficial de submissão dos abstracts do III BBC Brazil."
+      owner: "Grupos autores"
+    - date: "31/05/2027 (23h59 BRT)"
+      milestone: "Prazo de submissão de artigos completos para a edição especial do JBB (opcional por grupo)."
+      owner: "Grupos que submeterem artigo"
+    - date: "30/06/2027 (23h59 BRT)"
+      milestone: "Prazo de entrega do arquivo final dos pôsteres do III BBC Brazil."
+      owner: "Grupos autores"
+    - date: "[A CONFIRMAR]"
+      milestone: "Data e local oficial de realização do III BBC Brazil."
+      owner: "Organização do evento"
+  seriesPendingsTitle: "Pendências operacionais da série de boletins e III BBC Brazil"
+  seriesPendings:
+    - "Inscrições no III BBC Brazil: cada inscrição dá direito a 1 abstract e 1 artigo; confirmar valor e fonte de custeio por grupo [A CONFIRMAR]."
+    - "Ineditismo na edição especial do JBB (Biomass & Bioenergy): verificar no guia de autores se boletim com DOI prévio no Zenodo caracteriza publicação prévia; enquanto pendente, preservar o resultado inédito para o artigo."
+    - "Regra de uso de IA no evento: o III BBC Brazil permite IA apenas para revisão linguística e exige declaração padronizada ao final do abstract/artigo — orientar todos os grupos."
+    - "Codigestão (Boletim 08): confirmar eventual embargo até publicação do artigo correspondente e atualização do recorte para a versão CP2b v5.1."
+    - "REDU V3: confirmar o DOI definitivo da versão CP2b v5.1 para citação padronizada em todos os 12 boletins."
+    - "Boletim 02: alinhar com o Prof. Rubens a apresentação conjunta do número atualizado (~1,2% em 12 meses ANP) e da reconciliação com a edição anterior."
+    - "Bases públicas complementares: definir fontes públicas abertas para os temas de segundo semestre (digestato/biochar, e-metano e recorte ACV)."
+    - "Apresentação de pôsteres e data do evento: confirmar apresentador inscrito por grupo e registrar data/local oficiais do III BBC Brazil assim que anunciados [A CONFIRMAR]."
 
-  channels:
-    title: "Canais oficiais do CP2b (sujeitos à validação e agenda da Comunicação)"
-    items:
-      - label: "Site oficial do CP2b (cp2b.unicamp.br)"
-        url: "https://cp2b.unicamp.br/"
-        note: "Publicação institucional / notícias (mediante agenda da Comunicação)"
-      - label: "LinkedIn do CP2b"
-        url: "https://www.linkedin.com/company/centro-paulista-de-estudos-em-biog%C3%A1s-e-bioprodutos-cp2b/posts/?feedView=all"
-        note: "Divulgação dos boletins para parceiros, setor e diretoria"
-      - label: "Instagram (@centro_biogas_cp2b)"
-        url: "https://www.instagram.com/centro_biogas_cp2b/"
-        note: "Peças curtas de divulgação a partir do mapa e da pergunta do mês"
-      - label: "YouTube (@CP2B_Biogás)"
-        url: "https://www.youtube.com/@CP2B_Biog%C3%A1s"
-        note: "Possível apoio em vídeos curtos explicativos (sujeito à validação da Comunicação)"
-      - label: "Spotify (Podcast do CP2b)"
-        url: "https://open.spotify.com/show/4TiFNi6N2BZiokWvGpaZnb"
-        note: "Possível pauta em episódios temáticos (sujeito à validação da Comunicação)"
-      - label: "[A CONFIRMAR: newsletter ou mailing institucional do CP2b e NIPE/UNICAMP]"
-        url: null
-      - label: "Portal do Eixo 1 + Comunidade CP2b no Zenodo (licença CC BY)"
-        url: null
-        note: "URL do boletim enviada mensalmente para a agenda da Comunicação e arquivamento permanente com DOI"
+outreachKit:
+  title: "Kit de divulgação um a um e modelos prontos"
+  subtitle: "Guia prático para apresentar a PILAR-2b a imprensa, pesquisadores, associações e contatos institucionais com personalização e respeito à LGPD."
+  responsibleRules: "Regras de abordagem responsável (anti-spam / LGPD): sempre enviar um e-mail personalizado por vez a partir de endereço institucional, citando nominalmente o trabalho ou contexto da organização; fazer no máximo 1 lembrete após 10 a 15 dias; incluir sempre uma linha clara informando que não haverá novo contato caso não haja interesse."
+  matrixTitle: "Quando usar cada formato de abordagem"
+  formatMatrix:
+    - situation: "Autor de trabalho científico afim (primeiro contato)"
+      format: "E-mail curto citando o trabalho + link do vídeo de 1 minuto"
+      why: "A citação específica demonstra interesse genuíno (não é envio em massa) e o vídeo explica a plataforma em 60 segundos."
+    - situation: "Instituição ou associação (UNICA, ORPLANA, CEISE Br, ABiogás, SEMIL, OCESP)"
+      format: "E-mail institucional + guia de 1 página em PDF"
+      why: "Quem recebe encaminha internamente com facilidade; o guia de uma página circula sozinho."
+    - situation: "Contato que já conhece a equipe (Fórum, Workshop, Comitê de Mercado)"
+      format: "Mensagem curta e direta pedindo 10 minutos de teste e retorno"
+      why: "Já existe vínculo prévio; dispensa apresentação institucional longa."
+    - situation: "Grupo de pesquisa ou disciplina de pós-graduação"
+      format: "Convite para demonstração online de 20 minutos"
+      why: "Gera feedback técnico qualificado e forma vários usuários simultaneamente."
+    - situation: "Redes sociais e newsletter institucional"
+      format: "Vídeo de 1 minuto (ou corte vertical de 30 s) + link"
+      why: "Alcance amplo sem enviar e-mails não solicitados."
+  templatesTitle: "4 modelos de mensagem e pauta (prontos para adaptar e copiar)"
+  templates:
+    - id: "pauta-imprensa"
+      label: "1. E-mail de pauta para imprensa (Agência FAPESP, Jornal da Unicamp, agro/energia)"
+      audience: "Imprensa científica e especializada"
+      subject: "Plataforma aberta da Unicamp mapeia o potencial de biometano dos 645 municípios paulistas"
+      body: |
+        Olá,
 
-  schedule2027:
-    title: "Proposta preliminar de cronograma — 2027 (em validação)"
-    note: "Todas as datas abaixo são sugestões abertas para ajuste na reunião conjunta com a equipe de comunicação do CP2b."
-    milestones:
-      - period: "Antes do lançamento [A CONFIRMAR: data]"
-        action: "Reunião conjunta com diretoria e equipe de comunicação para validar identidade visual do portal, fluxo editorial dos boletins e ativação do GitHub Pages."
-        status: "Em validação"
-      - period: "Janeiro/2027"
-        action: "Boletim 01 — Ecossistema do biogás: o ciclo do resíduo ao uso final (estreia do formato de uma página)."
-        status: "Em validação"
-      - period: "Fevereiro/2027"
-        action: "Boletim 02 — Atualização do boletim existente com o indicador de aproveitamento de ~1,2% do potencial N4 de biometano de SP (PILAR-2b / CP2b v5.1, cenário med: 6,158 bi Nm³/ano; ANP Dados Abertos, acumulado nov./2025 a out./2026, extração em 23/11/2026), com DOI na comunidade CP2b no Zenodo."
-        status: "Em validação"
-      - period: "Março a dezembro/2027"
-        action: "Boletins 03 a 12 — Série mensal adaptada de abstracts submetidos ao III BBC Brazil, escrita por alunos do CP2b."
-        status: "Em validação"
+        O CP2b/NIPE da Unicamp, com apoio da FAPESP, lançou a PILAR-2b, uma plataforma aberta que estima, município a município, quanto biogás e biometano São Paulo poderia produzir a partir de resíduos da cana, da pecuária e das cidades. Todos os dados podem ser baixados livremente.
+
+        Um primeiro resultado: apenas ~1,2% do potencial logístico (N4) de biometano de São Paulo está realizado hoje (73,50 milhões m³ em 12 meses na ANP, nov./2025 a out./2026, frente a 6,158 bilhões Nm³/ano estimados na PILAR-2b / CP2b v5.1).
+
+        Envio em anexo um mapa em alta resolução e a ficha técnica, e ficamos à disposição para entrevista.
+
+        Atenciosamente,
+        Lucas Nakamura Cerejo (CP2b / NIPE / UNICAMP)
+    - id: "autores-trabalhos"
+      label: "2. E-mail um a um para autores de trabalhos científicos"
+      audience: "Pesquisadores mapeados em anais públicos"
+      subject: "Seu trabalho sobre [tema] e uma ferramenta aberta de potencial de biogás em SP"
+      body: |
+        Olá, [nome],
+
+        Li seu trabalho "[título]", apresentado no [evento, ano], e achei que ele conversa diretamente com a PILAR-2b, plataforma aberta do CP2b/Unicamp que estima o potencial de biogás e biometano por município em São Paulo, a partir de resíduos agropecuários, urbanos e da cana.
+
+        [Uma frase conectando o estudo à plataforma — ex.: "Os dados de PBM de palha e bagaço que você mediu ajudam a dialogar diretamente com os parâmetros que usamos."]
+
+        Você toparia explorar a plataforma por 10 minutos e nos dizer o que faltou ou o que chamou atenção? O link é [link da plataforma] e há um vídeo de 1 minuto em [link do vídeo].
+
+        Obrigado,
+        Lucas Nakamura Cerejo (CP2b / NIPE / UNICAMP)
+
+        (Se não for do seu interesse, é só ignorar; não volto a escrever.)
+    - id: "instituicoes-associacoes"
+      label: "3. E-mail para instituições, associações e órgãos públicos"
+      audience: "UNICA, ORPLANA, OCESP, CEISE Br, ABiogás, SEMIL, prefeituras"
+      subject: "PILAR-2b: potencial de biogás por município em SP, aberto para [nome da instituição]"
+      body: |
+        Olá, equipe da [instituição],
+
+        O CP2b/Unicamp lançou a PILAR-2b, plataforma aberta que mostra o potencial de biogás e biometano de cada município paulista, por tipo de resíduo, com mapas e dados abertos para download.
+
+        Acreditamos que ela pode ser útil para [associados / usinas / municípios / fornecedores] da [instituição], por exemplo para [uso concreto: identificar regiões com vinhaça e palha disponíveis].
+
+        Anexo um guia de uma página e deixo o link: [link da plataforma]. Podemos fazer uma demonstração técnica de 20 minutos para a equipe, se fizer sentido.
+
+        Atenciosamente,
+        Lucas Nakamura Cerejo (CP2b / NIPE / UNICAMP)
+    - id: "contatos-proximos"
+      label: "4. Mensagem direta para contatos que já conhecem a equipe"
+      audience: "Participantes de Fórum, Workshop e Comitê de Mercado"
+      subject: "Pode testar a PILAR-2b e nos dar um retorno?"
+      body: |
+        Oi, [nome], tudo bem?
+
+        A plataforma que comentamos no [Fórum Paulista / Workshop CP2b] está no ar: [link da plataforma]. Queria muito sua opinião, principalmente sobre [ponto ligado ao trabalho da pessoa].
+
+        Se puder, me responda com duas ou três impressões: o que foi útil, o que faltou e o que não ficou claro.
+
+        Abraço,
+        Lucas
+  videoScriptTitle: "Roteiro do vídeo de apresentação (1 minuto)"
+  videoTips: "Gravar a tela com narração clara e legendas em português (grande parte do público assiste sem som); gerar versão horizontal (16:9) para e-mail/YouTube e corte vertical de 30 s (9:16) para redes sociais."
+  videoBeats:
+    - time: "0 a 8 s"
+      visual: "Mapa de São Paulo colorido por potencial N4"
+      narration: "\"Quanto biogás São Paulo poderia produzir, e onde?\""
+    - time: "8 a 20 s"
+      visual: "Clique em um município, abertura do painel municipal"
+      narration: "\"A PILAR-2b responde isso para cada um dos 645 municípios, a partir dos resíduos que já existem ali.\""
+    - time: "20 a 35 s"
+      visual: "Troca de camadas: cana e vinhaça, pecuária, resíduos urbanos"
+      narration: "\"Você filtra por tipo de resíduo e vê de onde vem o potencial.\""
+    - time: "35 a 48 s"
+      visual: "Comparação entre regiões e download dos dados em CSV/GeoPackage"
+      narration: "\"Compare regiões e baixe os dados para seu estudo, projeto ou plano municipal.\""
+    - time: "48 a 60 s"
+      visual: "Assinatura institucional CP2b/Unicamp e link + QR code"
+      narration: "\"É aberta e gratuita. Teste e nos diga o que melhorar: [link].\""
+  onePagerTitle: "Estrutura do guia de 1 página em PDF"
+  onePagerItems:
+    - "1. Título e frase-síntese: 'Potencial de biogás e biometano por município em São Paulo.'"
+    - "2. Para quem é: pesquisadores, usinas e fornecedores de cana, distribuidoras de gás, gestores municipais e investidores."
+    - "3. O que dá para fazer: 4 ações com ícone (ver o mapa, filtrar por resíduo, comparar regiões e baixar os dados)."
+    - "4. Imagem do mapa em alta resolução com um município em destaque."
+    - "5. Origem dos dados e metodologia em duas linhas, com link para a nota técnica e o REDU V3."
+    - "6. Como enviar feedback: link para formulário curto de 3 perguntas."
+    - "7. Link e QR code da plataforma + logos oficiais CP2b, Unicamp e FAPESP (após validação da Comunicação)."
+  measurementTitle: "Como medir o retorno da divulgação"
+  measurementItems:
+    - "Formulário enxuto de feedback (3 perguntas): o que foi útil, o que faltou e para que você usaria."
+    - "Links rastreáveis por canal (parâmetros UTM para e-mail, LinkedIn, Instagram, imprensa e eventos)."
+    - "Registro interno de interações (data do contato e retorno qualitativo) mantido apenas na planilha privada do Eixo 1."
+  unverifiedTitle: "Itens ainda pendentes de checagem antes do lançamento"
+  unverifiedItems:
+    - "Nome atual da concessionária de gás canalizado da região Sul de São Paulo [A CONFIRMAR]."
+    - "Validação das áreas de energia/sustentabilidade nas cooperativas citadas como exemplo público [A CONFIRMAR]."
+    - "Canal formal de envio de pauta do Jornal da Unicamp (confirmar com a comunicação do NIPE/CP2b) [A CONFIRMAR]."
+    - "Datas oficiais de 2027 do III BBC Brazil, Fórum do Biogás, GeoInfo, Agrishow, Fenasucro e FOSS4G [A CONFIRMAR]."
+    - "Representante brasileiro na IEA Bioenergy Task 37 e critério editorial do boletim mensal da WBA [A CONFIRMAR]."
