@@ -1,0 +1,37 @@
+# Bloco Equipe e contato (renderizado no Início e resumido no rodapé)
+
+sectionTitle: "Equipe e contato"
+intro: "Coordenação, pesquisadores e canais de contato do Eixo 1 do CP2b (NIPE/UNICAMP)."
+
+coordination:
+  - name: "Prof. Rubens Lamparelli"
+    role: "Coordenador do Eixo 1"
+    affiliation: "NIPE/UNICAMP · CP2b"
+    focus: "Coordenação científica e institucional do Eixo 1 no CP2b. [A CONFIRMAR: titulação completa e área de atuação resumida]."
+    profileUrl: null
+    profileNote: "[A CONFIRMAR: link Lattes / ORCID / página institucional]"
+
+members:
+  - name: "Lucas Nakamura Cerejo"
+    role: "Pesquisador do Eixo 1 · Pós-doutorando FAPESP"
+    affiliation: "NIPE/UNICAMP · CP2b"
+    focus: "[A CONFIRMAR: resumo da atuação no Eixo 1, manutenção da PILAR-2b, depósito REDU V3 e Portal do Eixo 1]."
+    profileUrl: null
+    profileNote: "[A CONFIRMAR: link Lattes / ORCID / GitHub]"
+  - name: "[A CONFIRMAR: demais pesquisadores, alunos e colaboradores do Eixo 1]"
+    role: "[A CONFIRMAR: função / vínculo]"
+    affiliation: "[A CONFIRMAR: unidade / instituição]"
+    focus: "[A CONFIRMAR: duplicar este bloco para cada integrante autorizado a constar publicamente no portal]"
+    profileUrl: null
+    profileNote: "[A CONFIRMAR: link Lattes / ORCID]"
+
+contactChannels:
+  - label: "E-mail institucional"
+    value: "[A CONFIRMAR: e-mail de contato do Eixo 1]"
+    href: null
+  - label: "Localização"
+    value: "NIPE/UNICAMP — [A CONFIRMAR: endereço completo / Campinas-SP]"
+    href: null
+  - label: "Repositório do Portal"
+    value: "https://github.com/aikiesan/Portal_Eixo_1_CP2b"
+    href: "https://github.com/aikiesan/Portal_Eixo_1_CP2b"

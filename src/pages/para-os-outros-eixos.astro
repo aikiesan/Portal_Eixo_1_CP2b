@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RichText from '../components/RichText.astro';
+import { getOtherAxesContent } from '../lib/content';
+import { withBase } from '../lib/urls';
+
+const locale = 'pt-br';
+const data = getOtherAxesContent(locale);
+---
+
+<BaseLayout title={data.pageTitle} description={data.pageDescription} locale={locale}>
+  <PageHeader
+    eyebrow="Integração entre eixos do CP2b"
+    title="Para os"
+    titleSerif="outros eixos"
+    description={data.intro}
+  />
+
+  <section class="section" aria-labelledby="como-usar-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Fluxo de uso</p>
+          <h2 id="como-usar-titulo">{data.howToUse.title}</h2>
+        </div>
+      </div>
+
+      <ol class="steps-grid">
+        {data.howToUse.steps.map((step) => (
+          <li class="card step-card">
+            <span class="step-card__num">{step.number}</span>
+            <h3 class="step-card__title">{step.title}</h3>
+            <p class="step-card__desc"><RichText text={step.description} /></p>
+            {step.href && (
+              <a class="step-card__link" href={withBase(step.href)}>
+                {step.linkLabel || 'Acessar'} →
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="perguntas-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Aplicações</p>
+          <h2 id="perguntas-titulo">{data.questionsSection.title}</h2>
+          <p><RichText text={data.questionsSection.note} /></p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Eixo / público</th>
+              <th scope="col">Exemplo de pergunta</th>
+              <th scope="col">Onde consultar</th>
+              <th scope="col">Saída esperada</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.questionsSection.examples.map((item) => (
+              <tr>
+                <td><RichText text={item.axisAudience} /></td>
+                <td><strong><RichText text={item.question} /></strong></td>
+                <td><RichText text={item.resource} /></td>
+                <td><RichText text={item.outputHint} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="apoio-titulo">
+    <div class="wrap">
+      <div class="card support-box">
+        <p class="eyebrow">Atendimento técnico</p>
+        <h2 id="apoio-titulo">{data.supportSection.title}</h2>
+        <p>{data.supportSection.description}</p>
+        <ul>
+          {data.supportSection.checklist.map((item) => (
+            <li><RichText text={item} /></li>
+          ))}
+        </ul>
+        <div class="support-box__contact">
+          <strong>Canal de solicitação:</strong> <RichText text={data.supportSection.contactText} />
+        </div>
+        <a class="btn btn--dark" href={withBase('/#equipe')}>
+          Ver equipe e canais de contato →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .steps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .step-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-card__num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--accent-strong);
+    margin-bottom: 0.7rem;
+  }
+
+  .step-card__title {
+    margin: 0 0 0.45rem;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+
+  .step-card__desc {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    flex-grow: 1;
+  }
+
+  .step-card__link {
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+
+  .step-card__link:hover {
+    text-decoration: underline;
+  }
+
+  .support-box h2 {
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+
+  .support-box ul {
+    margin: 0.75rem 0 1.25rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--ink-2);
+  }
+
+  .support-box__contact {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    margin-bottom: 1.25rem;
+  }
+</style>

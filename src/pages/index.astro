@@ -1,0 +1,447 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RichText from '../components/RichText.astro';
+import { getHomeContent, getSiteContent, getTeamContent } from '../lib/content';
+import { withBase } from '../lib/urls';
+
+const locale = 'pt-br';
+const site = getSiteContent(locale);
+const home = getHomeContent(locale);
+const team = getTeamContent(locale);
+---
+
+<BaseLayout title={site.portalName} description={home.pageDescription} locale={locale}>
+  <!-- Hero escuro estilo data_BEPE -->
+  <section class="hero" id="topo" aria-label="Abertura">
+    <div class="wrap hero-body">
+      <p class="hero-eyebrow">{home.hero.eyebrow}</p>
+      <h1 class="hero-title">
+        {home.hero.titlePrefix} <span class="serif">{home.hero.titleAccent}</span>
+      </h1>
+      <p class="hero-kicker">{home.hero.kicker}</p>
+      <p class="hero-lead"><RichText text={home.hero.lead} /></p>
+      <div class="hero-actions">
+        <a class="btn btn--accent" href={withBase(home.hero.primaryCta.href)}>
+          {home.hero.primaryCta.label} →
+        </a>
+        <a class="btn btn--ghost-light" href={withBase(home.hero.secondaryCta.href)}>
+          {home.hero.secondaryCta.label}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement + Ledger (assinatura data_BEPE) -->
+  <section class="section" aria-label="Síntese e indicadores públicos">
+    <div class="wrap">
+      <div class="statement-grid">
+        <p class="eyebrow">{home.statement.label}</p>
+        <p class="statement-big"><RichText text={home.statement.text} /></p>
+      </div>
+
+      <dl class="ledger">
+        {home.ledger.map((item) => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd>
+              {item.value}
+              <span class="ledger__note">{item.note}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="statement-source"><RichText text={home.statement.sourceNote} /></p>
+    </div>
+  </section>
+
+  <!-- Hub de acesso rápido numerado (estilo cards do data_BEPE) -->
+  <section class="section section--alt" aria-labelledby="acesso-rapido-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Navegação do portal</p>
+          <h2 id="acesso-rapido-titulo">
+            Cinco caminhos, <span class="serif">uma mesma base pública</span>
+          </h2>
+          <p>{home.quickLinksIntro}</p>
+        </div>
+      </div>
+
+      <div class="grid grid--3">
+        {home.quickLinks.map((item) => (
+          <a class="card card--interactive hub-card" href={withBase(item.href)}>
+            <div class="hub-card__top">
+              <span class="hub-card__num">{item.number}</span>
+              <span
+                class:list={[
+                  'badge',
+                  item.tag === 'Em validação' || item.tag === 'Em preparação'
+                    ? 'badge--warn'
+                    : 'badge--accent',
+                ]}
+              >
+                {item.tag}
+              </span>
+            </div>
+            <h3 class="hub-card__title">{item.title}</h3>
+            <p class="hub-card__desc"><RichText text={item.description} /></p>
+            <span class="hub-card__arrow" aria-hidden="true">Acessar →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Resumo: O que fizemos em 2026 -->
+  <section class="section" id="o-que-fizemos" aria-labelledby="entregas-2026-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Síntese anual · 2026</p>
+          <h2 id="entregas-2026-titulo">
+            O que fizemos <span class="serif">em 2026</span>
+          </h2>
+          <p><RichText text={home.highlights2026.intro} /></p>
+        </div>
+      </div>
+
+      <ol class="timeline-list">
+        {home.highlights2026.items.map((item) => (
+          <li class="card timeline-row">
+            <div class="timeline-row__date">
+              <span class="timeline-date"><RichText text={item.dateLabel} /></span>
+              <span class="badge badge--accent">{item.label}</span>
+            </div>
+            <div class="timeline-row__body">
+              <h3>{item.title}</h3>
+              <p><RichText text={item.summary} /></p>
+            </div>
+            <div class="timeline-row__action">
+              {item.href && (
+                <a class="btn btn--outline btn--sm" href={withBase(item.href)}>
+                  Ver seção →
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sobre o Eixo 1 e Missão -->
+  <section class="section section--alt" aria-labelledby="sobre-eixo-titulo">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">Institucional</p>
+        <h2 id="sobre-eixo-titulo" class="block-title">{home.aboutAxis.title}</h2>
+        {home.aboutAxis.paragraphs.map((p) => (
+          <p class="about-p"><RichText text={p} /></p>
+        ))}
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Papel no centro</p>
+        <h3 class="mission-title">{home.aboutAxis.missionTitle}</h3>
+        <ul class="mission-list">
+          {home.aboutAxis.missionItems.map((item) => (
+            <li><RichText text={item} /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloco Equipe e contato integrado ao Início -->
+  <section class="section" id="equipe" aria-labelledby="equipe-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Pessoas e contato</p>
+          <h2 id="equipe-titulo">
+            Equipe <span class="serif">e contato</span>
+          </h2>
+          <p><RichText text={team.intro} /></p>
+        </div>
+      </div>
+
+      <div class="grid grid--3">
+        {team.coordination.map((person) => (
+          <article class="card person-card">
+            <span class="badge badge--accent">{person.role}</span>
+            <h3><RichText text={person.name} /></h3>
+            <p class="person-affil">{person.affiliation}</p>
+            <p class="person-focus"><RichText text={person.focus} /></p>
+            <p class="person-link">
+              {person.profileUrl ? (
+                <a href={person.profileUrl} target="_blank" rel="noopener noreferrer">
+                  Perfil acadêmico ↗
+                </a>
+              ) : (
+                person.profileNote && <RichText text={person.profileNote} />
+              )}
+            </p>
+          </article>
+        ))}
+
+        {team.members.map((person) => (
+          <article class="card person-card">
+            <span class="badge"><RichText text={person.role} /></span>
+            <h3><RichText text={person.name} /></h3>
+            <p class="person-affil"><RichText text={person.affiliation} /></p>
+            <p class="person-focus"><RichText text={person.focus} /></p>
+            <p class="person-link">
+              {person.profileUrl ? (
+                <a href={person.profileUrl} target="_blank" rel="noopener noreferrer">
+                  Perfil acadêmico ↗
+                </a>
+              ) : (
+                person.profileNote && <RichText text={person.profileNote} />
+              )}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <dl class="meta-grid contact-strip">
+        {team.contactChannels.map((ch) => (
+          <div class="meta-item">
+            <dt>{ch.label}</dt>
+            <dd>
+              {ch.href ? (
+                <a href={ch.href} target="_blank" rel="noopener noreferrer">
+                  {ch.value}
+                </a>
+              ) : (
+                <RichText text={ch.value} />
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--night);
+    color: var(--ink-inverse);
+    padding-top: calc(var(--head-h) + 4rem);
+    padding-bottom: 4rem;
+    border-bottom: 1px solid #2b2723;
+  }
+
+  .hero-body {
+    max-width: 56rem;
+    margin-inline: 0;
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: #ffffff;
+  }
+
+  .hero-title .serif {
+    color: var(--sand);
+  }
+
+  .hero-kicker {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+    font-weight: 500;
+    color: var(--ink-inverse);
+  }
+
+  .hero-lead {
+    margin: 0 0 2rem;
+    font-size: 1.02rem;
+    color: var(--muted-inverse);
+    max-width: 48rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .statement-grid {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.28fr) minmax(0, 1fr);
+    gap: 1rem 2rem;
+    align-items: baseline;
+    margin-bottom: 2.5rem;
+  }
+
+  .statement-big {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .statement-source {
+    margin: 1rem 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .hub-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .hub-card__num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.45rem;
+    line-height: 1;
+    color: var(--muted);
+  }
+
+  .hub-card__title {
+    margin: 0 0 0.45rem;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .hub-card__desc {
+    margin: 0 0 1.1rem;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    flex-grow: 1;
+  }
+
+  .hub-card__arrow {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.35fr) minmax(0, 1fr) auto;
+    gap: 0.85rem 1.5rem;
+    align-items: center;
+  }
+
+  .timeline-row__date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .timeline-date {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .timeline-row__body h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+
+  .timeline-row__body p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .block-title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    color: var(--ink);
+  }
+
+  .about-p {
+    margin: 0 0 1rem;
+    color: var(--ink-2);
+  }
+
+  .mission-title {
+    margin: 0 0 0.85rem;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .mission-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.6rem;
+    color: var(--ink-2);
+  }
+
+  .person-card h3 {
+    margin: 0.7rem 0 0.2rem;
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+
+  .person-affil {
+    margin: 0 0 0.6rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .person-focus {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .person-link {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .contact-strip {
+    margin-top: 1.5rem;
+    background: var(--paper);
+  }
+
+  @media (max-width: 820px) {
+    .statement-grid,
+    .timeline-row,
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

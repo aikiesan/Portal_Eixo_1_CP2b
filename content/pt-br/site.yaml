@@ -1,0 +1,50 @@
+# Configurações globais do Portal do Eixo 1 (CP2b)
+# Menu consolidado em 6 páginas; Equipe integrada ao Início e ao rodapé.
+
+portalName: "Portal do Eixo 1 — CP2b"
+portalWordmark: "eixo 1 · cp2b"
+tagline: "Dados públicos, plataforma PILAR-2b, boletins e síntese de 2026 do Eixo 1 do CP2b (NIPE/UNICAMP)."
+centerName: "Centro Paulista de Estudos em Biogás e Bioprodutos"
+centerAcronym: "CP2b"
+axisName: "Eixo 1 — [A CONFIRMAR: título oficial completo do Eixo 1 no CP2b]"
+institution: "NIPE/UNICAMP"
+repositoryUrl: "https://github.com/aikiesan/Portal_Eixo_1_CP2b"
+statusLabel: "Versão em validação interna"
+statusNotice: "Deploy desligado (somente manual). Itens marcados com [A CONFIRMAR] ou [EXEMPLO] aguardam validação da diretoria e da equipe de comunicação do CP2b."
+identityNote: "Identidade visual provisória (sistema data_BEPE com acento isolado em src/styles/tokens.css), sem logo oficial do CP2b nesta etapa."
+englishEnabled: false
+
+navigation:
+  - label: "Início"
+    href: "/"
+    description: "Visão geral do Eixo 1, resumo de 2026, indicadores públicos e equipe"
+  - label: "Dados e downloads"
+    href: "/dados/"
+    description: "Catálogo público (REDU V3, PILAR-2b, ANP, IBGE, SNIS, MapBiomas) e cascata N1–N4"
+  - label: "Ferramentas"
+    href: "/ferramentas/"
+    description: "Plataforma PILAR-2b e ferramentas públicas do Eixo 1"
+  - label: "Boletins"
+    href: "/boletins/"
+    description: "Calendário 2027 (em preparação) e modelo demonstrativo [EXEMPLO]"
+  - label: "Para os outros eixos"
+    href: "/para-os-outros-eixos/"
+    description: "Como usar os dados públicos e a PILAR-2b nos demais eixos do CP2b"
+  - label: "Plano de comunicação"
+    href: "/plano-de-comunicacao/"
+    description: "Proposta em validação com a diretoria e a equipe de comunicação do CP2b"
+
+footer:
+  acknowledgment: "Eixo 1 do Centro Paulista de Estudos em Biogás e Bioprodutos (CP2b) · NIPE/UNICAMP · Apoio FAPESP ([A CONFIRMAR: número do processo FAPESP do CP2b e texto padrão de agradecimento institucional])."
+  contactLine: "Coordenação: Prof. Rubens Lamparelli · Pesquisador responsável pelo portal: Lucas Nakamura Cerejo (pós-doutorando FAPESP — NIPE/UNICAMP) · Contato: [A CONFIRMAR: e-mail institucional]."
+  links:
+    - label: "Site oficial do CP2b"
+      url: null
+      note: "[A CONFIRMAR: URL oficial do CP2b]"
+    - label: "Repositório REDU — UNICAMP (V3)"
+      url: null
+      note: "[A CONFIRMAR: URL e DOI do depósito REDU V3]"
+    - label: "ANP — Dados Abertos de Biometano"
+      url: "https://www.gov.br/anp/pt-br/assuntos/producao-e-fornecimento-de-biocombustiveis/biometano"
+    - label: "Repositório deste portal no GitHub"
+      url: "https://github.com/aikiesan/Portal_Eixo_1_CP2b"

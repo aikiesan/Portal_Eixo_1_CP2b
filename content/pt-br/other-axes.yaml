@@ -1,0 +1,61 @@
+# Página "Para os outros eixos"
+# Guia prático para integração entre o Eixo 1 e os demais eixos do CP2b (somente bases públicas).
+
+pageTitle: "Para os outros eixos"
+pageDescription: "Como os demais eixos do CP2b podem usar as bases públicas, a plataforma PILAR-2b e acionar o Eixo 1 para apoio técnico."
+intro: "Um dos papéis centrais do Eixo 1 é fornecer bases públicas organizadas e ferramentas abertas que acelerem o trabalho dos demais eixos do CP2b. Esta página reúne o passo a passo de uso, exemplos de perguntas atendidas e como solicitar apoio."
+
+howToUse:
+  title: "Como usar os dados públicos e a PILAR-2b em 4 passos"
+  steps:
+    - number: "01"
+      title: "Verifique a base adequada em Dados e downloads"
+      description: "Consulte recorte espacial, período de referência, formatos, fonte e licença (REDU V3, PILAR-2b, ANP Dados Abertos, IBGE, SNIS, MapBiomas) antes de iniciar a análise."
+      href: "/dados/"
+      linkLabel: "Ir para Dados e downloads"
+    - number: "02"
+      title: "Explore espacialmente na PILAR-2b"
+      description: "Use a plataforma PILAR-2b para inspecionar a distribuição municipal do potencial de biogás e biometano (níveis N1 a N4) antes de baixar tabelas."
+      href: "/ferramentas/"
+      linkLabel: "Abrir ficha da PILAR-2b"
+    - number: "03"
+      title: "Cite corretamente a base e a ferramenta"
+      description: "Utilize os modelos de citação disponíveis no catálogo (REDU V3, Data in Brief quando publicado, PILAR-2b e boletins com DOI Zenodo) em relatórios, teses e artigos do CP2b."
+      href: "/dados/"
+      linkLabel: "Ver modelos de citação"
+    - number: "04"
+      title: "Solicite alinhamento ou recorte específico"
+      description: "Se o seu eixo precisar de esclarecimento metodológico sobre os níveis N1–N4 ou de apoio para recortes territoriais, fale diretamente com a equipe do Eixo 1."
+      href: "/#equipe"
+      linkLabel: "Ver equipe e contato"
+
+questionsSection:
+  title: "Exemplos de perguntas que nossas bases públicas ajudam a responder"
+  note: "[A CONFIRMAR: revisar os exemplos abaixo com os coordenadores/pesquisadores dos demais eixos do CP2b e associar cada pergunta aos nomes oficiais dos respectivos eixos.]"
+  examples:
+    - axisAudience: "[A CONFIRMAR: eixo ou linha de pesquisa relacionada]"
+      question: "Qual é a diferença entre potencial teórico (N1) e potencial logístico (N4) em determinada região ou município de São Paulo?"
+      resource: "Plataforma PILAR-2b e base REDU V3 (CP2b v5.1)"
+      outputHint: "Tabela municipal por nível N1–N4 e mapa em SIRGAS 2000 (EPSG:4674)."
+    - axisAudience: "[A CONFIRMAR: eixo ou linha de pesquisa relacionada]"
+      question: "Quanto do potencial N4 de biometano de SP já corresponde à produção realizada reportada oficialmente pela ANP?"
+      resource: "PILAR-2b (CP2b v5.1, cenário med) + ANP Dados Abertos"
+      outputHint: "Indicador de referência (~1,2% no acumulado nov./2025–out./2026; extração ANP de 23/11/2026)."
+    - axisAudience: "[A CONFIRMAR: eixo ou linha de pesquisa relacionada]"
+      question: "Quais fontes primárias oficiais (IBGE, SNIS, MapBiomas), premissas metodológicas e licenças sustentam o inventário?"
+      resource: "Catálogo de Dados (REDU V3), LEIAME.md e Artigo de dados (Data in Brief)"
+      outputHint: "Metadados padronizados, dicionário de variáveis e citação completa."
+    - axisAudience: "[A CONFIRMAR: eixo ou linha de pesquisa relacionada]"
+      question: "[A CONFIRMAR: adicionar 2 a 3 perguntas reais formuladas pelos outros eixos do CP2b]"
+      resource: "[A CONFIRMAR: base pública ou ferramenta correspondente]"
+      outputHint: "[A CONFIRMAR: formato de entrega esperado]"
+
+supportSection:
+  title: "Como solicitar apoio ou recortes ao Eixo 1"
+  description: "Para agilizar o atendimento a demandas dos demais eixos do CP2b, envie uma mensagem informando:"
+  checklist:
+    - "Qual eixo do CP2b e qual pesquisa/produto utilizará os dados."
+    - "Qual recorte espacial (município, região ou estado) e temporal é necessário."
+    - "Se a demanda é exploratória (visualização na PILAR-2b) ou analítica (tabelas CSV / camadas SIRGAS 2000)."
+    - "Prazo desejado e eventuais dúvidas sobre a metodologia N1–N4."
+  contactText: "[A CONFIRMAR: e-mail ou formulário interno para solicitações dos outros eixos do CP2b]"

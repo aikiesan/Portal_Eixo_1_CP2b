@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RichText from '../components/RichText.astro';
+import { getToolsContent } from '../lib/content';
+import { t } from '../i18n/ui';
+
+const locale = 'pt-br';
+const data = getToolsContent(locale);
+---
+
+<BaseLayout title={data.pageTitle} description={data.pageDescription} locale={locale}>
+  <PageHeader
+    eyebrow="Software e plataformas públicas"
+    title="Ferramentas"
+    titleSerif="abertas"
+    description={data.intro}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="callout callout--accent" role="note">
+        <p><RichText text={data.publicPolicyNote} /></p>
+      </div>
+
+      <div class="tool-list">
+        {data.tools.map((tool) => (
+          <article class="card tool-card">
+            <div class="tool-card__head">
+              <div>
+                <div class="tool-card__badges">
+                  <span class="badge badge--accent">{tool.category}</span>
+                  <span class="badge badge--ok">{tool.license}</span>
+                  <span class="badge"><RichText text={tool.status} /></span>
+                </div>
+                <h2 class="tool-card__name">{tool.name}</h2>
+                <p class="tool-card__tagline"><RichText text={tool.tagline} /></p>
+              </div>
+
+              <div>
+                {tool.platformUrl ? (
+                  <a
+                    class="btn btn--dark"
+                    href={tool.platformUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Abrir {tool.name} ↗
+                  </a>
+                ) : (
+                  <span class="badge badge--warn">{t(locale, 'linkPending')}</span>
+                )}
+              </div>
+            </div>
+
+            <p class="tool-card__desc"><RichText text={tool.description} /></p>
+
+            <dl class="meta-grid">
+              <div class="meta-item">
+                <dt>{t(locale, 'toolRegistration')}</dt>
+                <dd><RichText text={tool.registration} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'toolLicense')}</dt>
+                <dd><RichText text={tool.license} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'toolAccess')}</dt>
+                <dd>
+                  {tool.platformUrl ? (
+                    <a href={tool.platformUrl} target="_blank" rel="noopener noreferrer">
+                      {tool.platformUrl}
+                    </a>
+                  ) : (
+                    <RichText text={tool.platformNote} />
+                  )}
+                </dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'toolRepository')}</dt>
+                <dd>
+                  {tool.repositoryUrl ? (
+                    <a href={tool.repositoryUrl} target="_blank" rel="noopener noreferrer">
+                      {tool.repositoryUrl}
+                    </a>
+                  ) : (
+                    <RichText text={tool.repositoryNote} />
+                  )}
+                </dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'toolDocs')}</dt>
+                <dd>
+                  {tool.documentationUrl ? (
+                    <a href={tool.documentationUrl} target="_blank" rel="noopener noreferrer">
+                      {tool.documentationUrl}
+                    </a>
+                  ) : (
+                    <RichText text={tool.documentationNote} />
+                  )}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="grid grid--2 tool-card__lists">
+              <div>
+                <h3>Principais recursos</h3>
+                <ul>
+                  {tool.capabilities.map((cap) => (
+                    <li><RichText text={cap} /></li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>{t(locale, 'toolDataSources')}</h3>
+                <ul>
+                  {tool.integratedDatasets.map((ds) => (
+                    <li><RichText text={ds} /></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="citation-box">
+              <div class="citation-box__header">
+                <span class="citation-box__label">{t(locale, 'toolCitation')}</span>
+              </div>
+              <p class="citation-box__text"><RichText text={tool.howToCite} /></p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="future-note"><RichText text={data.futureToolsNote} /></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tool-list {
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .tool-card {
+    border-top: 4px solid var(--accent);
+  }
+
+  .tool-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .tool-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .tool-card__name {
+    margin: 0 0 0.25rem;
+    font-size: 1.75rem;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .tool-card__tagline {
+    margin: 0;
+    font-size: 1.02rem;
+    color: var(--ink-2);
+  }
+
+  .tool-card__desc {
+    margin: 1rem 0 0;
+    color: var(--ink-2);
+  }
+
+  .tool-card__lists h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  .tool-card__lists ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+
+  .future-note {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

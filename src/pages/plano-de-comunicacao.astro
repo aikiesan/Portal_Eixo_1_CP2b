@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RichText from '../components/RichText.astro';
+import { getCommunicationPlanContent } from '../lib/content';
+
+const locale = 'pt-br';
+const plan = getCommunicationPlanContent(locale);
+---
+
+<BaseLayout title={plan.pageTitle} description={plan.pageDescription} locale={locale}>
+  <PageHeader
+    eyebrow="Proposta conjunta · Ciclo 2027"
+    title="Plano de"
+    titleSerif="comunicação"
+    description={plan.intro}
+    badgeText={plan.statusBadge}
+    badgeVariant="warn"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="callout callout--warn" role="alert">
+        <h2>{plan.governanceAlert.title}</h2>
+        {plan.governanceAlert.paragraphs.map((paragraph) => (
+          <p><RichText text={paragraph} /></p>
+        ))}
+      </div>
+
+      <nav class="audience-jump" aria-label="Atalhos por público desta proposta">
+        <a class="btn btn--outline" href="#visao-diretoria">
+          1. Visão para a Diretoria do CP2b ↓
+        </a>
+        <a class="btn btn--outline" href="#visao-comunicacao">
+          2. Visão para a Equipe de Comunicação do CP2b ↓
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Bloco 1: Diretoria do CP2b -->
+  <section id="visao-diretoria" class="section section--alt" aria-labelledby="diretoria-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="badge badge--accent">Público 1 · Diretoria do CP2b</span>
+          <h2 id="diretoria-titulo" class="audience-title">{plan.boardSection.title}</h2>
+          <p>{plan.boardSection.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        {plan.boardSection.blocks.map((block) => (
+          <article class="card">
+            <h3 class="subcard-title">{block.heading}</h3>
+            <p class="subcard-body"><RichText text={block.content} /></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloco 2: Equipe de Comunicação do CP2b -->
+  <section id="visao-comunicacao" class="section" aria-labelledby="comunicacao-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="badge badge--warn">Público 2 · Equipe de Comunicação (em validação conjunta)</span>
+          <h2 id="comunicacao-titulo" class="audience-title">{plan.commsTeamSection.title}</h2>
+          <p>{plan.commsTeamSection.subtitle}</p>
+        </div>
+      </div>
+
+      <!-- Formato do boletim de 1 página -->
+      <div class="card bulletin-card">
+        <div class="bulletin-card__header">
+          <h3>{plan.commsTeamSection.bulletinFormat.title}</h3>
+          <span class="badge badge--warn">Formato sugerido · Em validação</span>
+        </div>
+        <p class="bulletin-card__desc">{plan.commsTeamSection.bulletinFormat.description}</p>
+
+        <ol class="bulletin-grid">
+          {plan.commsTeamSection.bulletinFormat.elements.map((el) => (
+            <li class="bulletin-part">
+              <h4>{el.part}</h4>
+              <p><RichText text={el.detail} /></p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <!-- Fluxo editorial -->
+      <div class="subsection">
+        <h3>{plan.commsTeamSection.editorialWorkflow.title}</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Etapa</th>
+                <th scope="col">Responsável sugerido</th>
+                <th scope="col">Atribuição</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.commsTeamSection.editorialWorkflow.roles.map((role) => (
+                <tr>
+                  <td><strong>{role.stage}</strong></td>
+                  <td><RichText text={role.responsible} /></td>
+                  <td><RichText text={role.description} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Canais sugeridos -->
+      <div class="subsection card">
+        <h3>{plan.commsTeamSection.channels.title}</h3>
+        <ul class="channels-list">
+          {plan.commsTeamSection.channels.items.map((item) => (
+            <li><RichText text={item} /></li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Cronograma preliminar 2027 -->
+      <div class="subsection">
+        <h3>{plan.commsTeamSection.schedule2027.title}</h3>
+        <p class="schedule-note">{plan.commsTeamSection.schedule2027.note}</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Período previsto</th>
+                <th scope="col">Ação proposta</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.commsTeamSection.schedule2027.milestones.map((m) => (
+                <tr>
+                  <td><strong><RichText text={m.period} /></strong></td>
+                  <td><RichText text={m.action} /></td>
+                  <td><span class="badge badge--warn">{m.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .audience-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .audience-title {
+    margin-top: 0.6rem !important;
+  }
+
+  .subcard-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .subcard-body {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .bulletin-card {
+    border-top: 4px solid var(--warn-border);
+  }
+
+  .bulletin-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .bulletin-card__header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  .bulletin-card__desc {
+    margin: 0 0 1.25rem;
+    color: var(--ink-2);
+  }
+
+  .bulletin-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .bulletin-part {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem;
+  }
+
+  .bulletin-part h4 {
+    margin: 0 0 0.35rem;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .bulletin-part p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--ink-2);
+  }
+
+  .subsection {
+    margin-top: 2.25rem;
+  }
+
+  .subsection h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  .schedule-note {
+    margin: 0 0 1rem;
+    color: var(--ink-2);
+  }
+
+  .channels-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--ink-2);
+  }
+</style>
