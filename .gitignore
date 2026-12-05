@@ -1,0 +1,15 @@
+# Dependências e build
+node_modules/
+dist/
+.astro/
+
+# Logs e ambiente
+npm-debug.log*
+.env
+.env.*
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

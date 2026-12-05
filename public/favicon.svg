@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Portal do Eixo 1">
+  <rect width="32" height="32" rx="8" fill="#171513" />
+  <path d="M7 23 C12 12 20 9 25 9" fill="none" stroke="#ebe8e2" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="24.5" cy="9.2" r="3" fill="#16897f" />
+</svg>
