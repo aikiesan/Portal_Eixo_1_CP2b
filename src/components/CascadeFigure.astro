@@ -1,0 +1,272 @@
+---
+import type { DatasetsContent } from '../lib/content';
+import { withBase } from '../lib/urls';
+import RichText from './RichText.astro';
+
+interface Props {
+  figure: DatasetsContent['cascadeFigure'];
+}
+
+const { figure } = Astro.props;
+const maxScale = Math.max(...figure.stages.map((s) => s.maxBi), 45);
+const fmtBr = (n: number) => n.toFixed(2).replace('.', ',');
+---
+
+<figure class="card fig-card" aria-labelledby="fig01-titulo">
+  <div class="fig-card__head">
+    <div>
+      <p class="eyebrow">{figure.eyebrow}</p>
+      <h3 id="fig01-titulo" class="fig-card__title">{figure.title}</h3>
+      <p class="fig-card__sub"><RichText text={figure.subtitle} /></p>
+    </div>
+    <span class="badge badge--accent">SP · 645 municípios</span>
+  </div>
+
+  <div class="cascade" role="list" aria-label="Cascata de potencial de biogás N1 a N4 em São Paulo">
+    {figure.stages.map((stage) => {
+      const medPct = (stage.medBi / maxScale) * 100;
+      const minPct = (stage.minBi / maxScale) * 100;
+      const maxPct = (stage.maxBi / maxScale) * 100;
+      const isN4 = stage.code === 'N4';
+      return (
+        <div class:list={['cascade-row', { 'is-highlight': isN4 }]} role="listitem">
+          <div class="cascade-row__meta">
+            <span class="cascade-code">{stage.code}</span>
+            <div>
+              <strong class="cascade-label">{stage.label}</strong>
+              <span class="cascade-detail">{stage.detail}</span>
+            </div>
+          </div>
+
+          <div class="cascade-bar-wrap">
+            <div class="cascade-track" aria-hidden="true">
+              <div
+                class="cascade-range"
+                style={`left: ${minPct.toFixed(2)}%; width: ${Math.max(0.5, maxPct - minPct).toFixed(2)}%;`}
+                title={`Faixa min–max: ${fmtBr(stage.minBi)} a ${fmtBr(stage.maxBi)} bi Nm³ CH₄/ano`}
+              ></div>
+              <div
+                class:list={['cascade-fill', { 'is-n4': isN4 }]}
+                style={`width: ${medPct.toFixed(2)}%;`}
+              ></div>
+            </div>
+            <div class="cascade-values">
+              <strong class="cascade-med">{fmtBr(stage.medBi)} bi Nm³ CH₄/ano</strong>
+              <span class="cascade-range-txt">
+                ({stage.pctOfN1} de N1 · faixa {fmtBr(stage.minBi)}–{fmtBr(stage.maxBi)} bi)
+                {stage.biomethaneMedBi && (
+                  <> · <strong>{fmtBr(stage.biomethaneMedBi)} bi Nm³ biometano eq/ano</strong></>
+                )}
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="cascade-legend" aria-label="Legenda da figura">
+    <span><i class="swatch swatch--med"></i> Cenário central (med) — N1 a N3</span>
+    <span><i class="swatch swatch--n4"></i> Cenário central (med) — N4 (referência)</span>
+    <span><i class="swatch swatch--range"></i> Faixa min–max (cenários extremos)</span>
+  </div>
+
+  <p class="fig-note"><RichText text={figure.note} /></p>
+
+  <figcaption class="fig-src">
+    <span><RichText text={figure.sourceLine} /></span>
+    <span class="fig-src__links">
+      <a class="csv-link" href={withBase(figure.csvPath)} download>
+        Números (CSV) ↓
+      </a>
+      <a class="csv-link" href={withBase(figure.readmePath)} target="_blank" rel="noopener noreferrer">
+        Dicionário (LEIAME.md)
+      </a>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .fig-card {
+    margin: 0;
+  }
+
+  .fig-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .fig-card__title {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .fig-card__sub {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    max-width: 46rem;
+  }
+
+  .cascade {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .cascade-row {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.9fr) minmax(0, 1.7fr);
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+
+  .cascade-row.is-highlight {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .cascade-row__meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .cascade-code {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 8px;
+    background: var(--night);
+    color: var(--ink-inverse);
+    font-weight: 700;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+
+  .cascade-row.is-highlight .cascade-code {
+    background: var(--accent-strong);
+  }
+
+  .cascade-label {
+    display: block;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .cascade-detail {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    line-height: 1.35;
+  }
+
+  .cascade-track {
+    position: relative;
+    height: 18px;
+    background: var(--sand);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.45rem;
+  }
+
+  .cascade-range {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    background: rgba(23, 21, 19, 0.16);
+    border-radius: 999px;
+  }
+
+  .cascade-fill {
+    position: relative;
+    height: 100%;
+    background: var(--ink);
+    border-radius: 999px;
+  }
+
+  .cascade-fill.is-n4 {
+    background: var(--accent);
+  }
+
+  .cascade-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .cascade-med {
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .cascade-range-txt {
+    color: var(--ink-2);
+    font-size: 0.82rem;
+  }
+
+  .cascade-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.35rem;
+    margin-top: 1.15rem;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+
+  .cascade-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .swatch--med {
+    background: var(--ink);
+  }
+
+  .swatch--n4 {
+    background: var(--accent);
+  }
+
+  .swatch--range {
+    background: rgba(23, 21, 19, 0.22);
+  }
+
+  .fig-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+
+  .fig-src__links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  @media (max-width: 760px) {
+    .cascade-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

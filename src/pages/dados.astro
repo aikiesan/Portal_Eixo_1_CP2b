@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CascadeFigure from '../components/CascadeFigure.astro';
+import RichText from '../components/RichText.astro';
+import { getDatasetsContent } from '../lib/content';
+import { t } from '../i18n/ui';
+
+const locale = 'pt-br';
+const data = getDatasetsContent(locale);
+---
+
+<BaseLayout title={data.pageTitle} description={data.pageDescription} locale={locale}>
+  <PageHeader
+    eyebrow="Catálogo público · Padrão data_BEPE"
+    title="Dados e"
+    titleSerif="downloads"
+    description={data.intro}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="callout callout--accent" role="note">
+        <p><RichText text={data.policyNotice} /></p>
+        <p><RichText text={data.anpNote} /></p>
+      </div>
+
+      <div class="figure-block">
+        <CascadeFigure figure={data.cascadeFigure} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="arquitetura-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Organização</p>
+          <h2 id="arquitetura-titulo">{data.architecture.title}</h2>
+          <p><RichText text={data.architecture.description} /></p>
+        </div>
+      </div>
+
+      <ol class="flow-grid">
+        {data.architecture.stages.map((stage) => (
+          <li class="card flow-card">
+            <span class="flow-card__step">{stage.step}</span>
+            <h3 class="flow-card__title">{stage.title}</h3>
+            <p class="flow-card__detail"><RichText text={stage.detail} /></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="catalogo-bases-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <p class="eyebrow">Inventário aberto</p>
+          <h2 id="catalogo-bases-titulo">Bases públicas catalogadas</h2>
+          <p>Filtre por tipo/status ou busque por fonte, recorte, formato ou licença.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label={t(locale, 'filterByStatus')}>
+          <button type="button" class="filter-pill" data-status="all" aria-pressed="true">
+            {t(locale, 'filterAll')}
+          </button>
+          <button type="button" class="filter-pill" data-status="disponivel" aria-pressed="false">
+            REDU V3 / Eixo 1
+          </button>
+          <button type="button" class="filter-pill" data-status="em_preparacao" aria-pressed="false">
+            Em preparação
+          </button>
+          <button type="button" class="filter-pill" data-status="fonte_externa" aria-pressed="false">
+            Fontes oficiais
+          </button>
+        </div>
+
+        <label class="search-wrap">
+          <span class="sr-only">{t(locale, 'searchDatasetsLabel')}</span>
+          <input
+            type="search"
+            id="dataset-search"
+            class="search-input"
+            placeholder={t(locale, 'searchDatasetsPlaceholder')}
+          />
+        </label>
+      </div>
+
+      <div class="dataset-list" id="dataset-list">
+        {data.datasets.map((dataset) => (
+          <article
+            class="card dataset-card"
+            data-status={dataset.status}
+            data-search={`${dataset.title} ${dataset.category} ${dataset.source} ${dataset.spatialScope} ${dataset.formats.join(' ')} ${dataset.license}`.toLowerCase()}
+          >
+            <div class="dataset-card__head">
+              <div>
+                <div class="dataset-card__badges">
+                  <span class="badge badge--accent"><RichText text={dataset.category} /></span>
+                  <span
+                    class:list={[
+                      'badge',
+                      dataset.status === 'em_preparacao' ? 'badge--warn' : 'badge--ok',
+                    ]}
+                  >
+                    <RichText text={dataset.statusLabel} />
+                  </span>
+                </div>
+                <h3 class="dataset-card__title"><RichText text={dataset.title} /></h3>
+              </div>
+
+              <div>
+                {dataset.downloadUrl ? (
+                  <a
+                    class="btn btn--dark btn--sm"
+                    href={dataset.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t(locale, 'datasetDownload')} ↗
+                  </a>
+                ) : (
+                  <span class="badge badge--warn">{t(locale, 'linkPending')}</span>
+                )}
+              </div>
+            </div>
+
+            <p class="dataset-card__summary"><RichText text={dataset.summary} /></p>
+
+            <dl class="meta-grid">
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetSource')}</dt>
+                <dd><RichText text={dataset.source} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetSpatialScope')}</dt>
+                <dd><RichText text={dataset.spatialScope} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetTemporalScope')}</dt>
+                <dd><RichText text={dataset.temporalScope} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetYear')}</dt>
+                <dd><RichText text={dataset.year} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetFormats')}</dt>
+                <dd><RichText text={dataset.formats.join(' · ')} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetLicense')}</dt>
+                <dd><RichText text={dataset.license} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetDoi')}</dt>
+                <dd><RichText text={dataset.doi} /></dd>
+              </div>
+              <div class="meta-item">
+                <dt>{t(locale, 'datasetDownload')}</dt>
+                <dd><RichText text={dataset.downloadNote} /></dd>
+              </div>
+            </dl>
+
+            {dataset.connectsTo.length > 0 && (
+              <div class="dataset-card__connections">
+                <strong>Conexões no portal:</strong>
+                <ul>
+                  {dataset.connectsTo.map((connection) => (
+                    <li><RichText text={connection} /></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div class="citation-box">
+              <div class="citation-box__header">
+                <span class="citation-box__label">{t(locale, 'datasetCitation')}</span>
+                <button
+                  type="button"
+                  class="btn btn--outline btn--sm copy-btn"
+                  data-copy={dataset.howToCite}
+                  data-default-label={t(locale, 'copyCitation')}
+                  data-copied-label={t(locale, 'copiedCitation')}
+                >
+                  {t(locale, 'copyCitation')}
+                </button>
+              </div>
+              <p class="citation-box__text"><RichText text={dataset.howToCite} /></p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="dataset-empty" class="empty-state" hidden>{t(locale, 'noResults')}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const statusButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-pill'));
+  const searchInput = document.getElementById('dataset-search') as HTMLInputElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.dataset-card'));
+  const emptyMsg = document.getElementById('dataset-empty');
+
+  let activeStatus = 'all';
+
+  const applyFilters = () => {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const statusOk = activeStatus === 'all' || card.dataset.status === activeStatus;
+      const textOk = !query || (card.dataset.search || '').includes(query);
+      const show = statusOk && textOk;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (emptyMsg) {
+      emptyMsg.hidden = visible > 0;
+    }
+  };
+
+  statusButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStatus = btn.dataset.status || 'all';
+      statusButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || '';
+      if (!text || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = btn.dataset.copiedLabel || 'Citação copiada';
+        window.setTimeout(() => {
+          btn.textContent = btn.dataset.defaultLabel || 'Copiar citação';
+        }, 2000);
+      } catch {
+        // Sem fallback de erro visível
+      }
+    });
+  });
+</script>
+
+<style>
+  .figure-block {
+    margin-top: 1.75rem;
+  }
+
+  .flow-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 1rem;
+  }
+
+  .flow-card {
+    border-top: 3px solid var(--accent);
+  }
+
+  .flow-card__step {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-strong);
+    margin-bottom: 0.45rem;
+  }
+
+  .flow-card__title {
+    margin: 0 0 0.45rem;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .flow-card__detail {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .search-wrap {
+    flex: 1 1 260px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .dataset-list {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .dataset-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .dataset-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .dataset-card__title {
+    margin: 0;
+    font-size: 1.28rem;
+    color: var(--ink);
+  }
+
+  .dataset-card__summary {
+    margin: 0.8rem 0 0;
+    color: var(--ink-2);
+  }
+
+  .dataset-card__connections {
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .dataset-card__connections ul {
+    margin: 0.35rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+  }
+</style>

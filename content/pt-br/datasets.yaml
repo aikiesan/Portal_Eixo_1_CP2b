@@ -1,0 +1,158 @@
+# Catálogo público de bases de dados — página "Dados e downloads"
+#
+# REGRAS IMPORTANTES (validadas automaticamente no build):
+# 1. Somente dados públicos: PILAR-2b, REDU V3, ANP Dados Abertos, IBGE, SNIS, MapBiomas.
+# 2. Toda base precisa declarar `source` (fonte) e `license` (licença).
+#
+# Status permitidos: disponivel | em_preparacao | fonte_externa
+
+pageTitle: "Dados e downloads"
+pageDescription: "Catálogo público das bases de dados utilizadas e produzidas pelo Eixo 1 do CP2b: fontes, recortes, formatos, licenças, downloads e citações."
+intro: "Este catálogo reúne exclusivamente bases públicas — produzidas pelo Eixo 1 (PILAR-2b e REDU V3) ou fontes oficiais abertas (ANP Dados Abertos, IBGE, SNIS e MapBiomas) — com metadados padronizados e CSVs baixáveis por figura."
+policyNotice: "Política de dados abertos: todas as entradas abaixo referem-se apenas a bases públicas com fonte e licença declaradas. Nenhuma base privada ou interna é distribuída neste portal."
+anpNote: "Sobre a série mensal da ANP: o indicador de aproveitamento de referência (~1,2% do potencial N4 de biometano de SP, acumulado nov./2025 a out./2026, extração ANP em 23/11/2026) está documentado no texto; gráficos da série mensal da ANP serão adicionados em uma etapa posterior porque a ANP realiza revisões retroativas nos registros."
+
+cascadeFigure:
+  eyebrow: "Figura 01 · Cascata metodológica"
+  title: "Do potencial teórico (N1) ao potencial logístico (N4) em São Paulo"
+  subtitle: "Soma agregada dos 645 municípios de São Paulo em 17 substratos (PILAR-2b / CP2b v5.1, 24/09/2026). A redução acumulada de N1 para N4 no cenário central (med) é de 74,7%."
+  csvPath: "/data/figuras/fig01_cascata_n1_n4_sp.csv"
+  readmePath: "/data/LEIAME.md"
+  sourceLine: "Fonte: PILAR-2b / CP2b v5.1 (24/09/2026; bases primárias IBGE PAM/PPM 2024, UNICA 2020/21 e SNIS 2022)."
+  note: "Nota: o nível N3 já desconta 0,229 bilhão Nm³ CH₄/ano de uso existente de biogás. Em biometano equivalente (fator 1,03125 sobre CH₄), o potencial N4 central soma 6,16 bilhões Nm³/ano (6,158 bi)."
+  stages:
+    - code: "N1"
+      label: "Potencial teórico"
+      detail: "Toda a biomassa residual gerada nos 645 municípios (17 substratos)"
+      medBi: 23.6426
+      minBi: 11.6098
+      maxBi: 42.9974
+      pctOfN1: "100,0%"
+      biomethaneMedBi: null
+    - code: "N2"
+      label: "Potencial técnico"
+      detail: "Após fatores de coleta e recuperação física"
+      medBi: 15.2076
+      minBi: 6.6360
+      maxBi: 29.8343
+      pctOfN1: "64,3%"
+      biomethaneMedBi: null
+    - code: "N3"
+      label: "Potencial disponível"
+      detail: "Após usos concorrentes e desconto do uso existente (U)"
+      medBi: 7.0019
+      minBi: 2.8219
+      maxBi: 16.4106
+      pctOfN1: "29,6%"
+      biomethaneMedBi: 7.2207
+    - code: "N4"
+      label: "Potencial logístico"
+      detail: "Após restrição espacial de escala/distância (FL) e sazonalidade (FS)"
+      medBi: 5.9717
+      minBi: 1.8826
+      maxBi: 15.5769
+      pctOfN1: "25,3%"
+      biomethaneMedBi: 6.1583
+
+architecture:
+  title: "Como os dados públicos se organizam e se conectam"
+  description: "Fluxo reprodutível entre fontes oficiais abertas, curadoria versionada no REDU V3, documentação científica e acesso via PILAR-2b."
+  stages:
+    - step: "1. Fontes oficiais abertas"
+      title: "IBGE, SNIS, MapBiomas e ANP"
+      detail: "Bases públicas primárias de produção agropecuária (PAM/PPM), saneamento (SNIS), cobertura da terra (MapBiomas) e produção de biometano (ANP Dados Abertos)."
+    - step: "2. Curadoria e depósito"
+      title: "Repositório REDU — UNICAMP (V3)"
+      detail: "Consolidação municipal dos 645 municípios de SP na cascata N1–N4 (CP2b v5.1), com dicionário de variáveis, metadados e DOI institucional."
+    - step: "3. Documentação científica"
+      title: "Artigo de dados (Data in Brief)"
+      detail: "Descrição metodológica das equações, fatores de disponibilidade e limites de uso para citação acadêmica (em preparação)."
+    - step: "4. Exploração e boletins"
+      title: "PILAR-2b e Boletins 2027"
+      detail: "Visualização espacial aberta na plataforma PILAR-2b e sínteses temáticas mensais com CSV baixável e DOI no Zenodo."
+
+datasets:
+  - id: "redu-unicamp-v3"
+    title: "Base de dados do Eixo 1 no Repositório REDU — UNICAMP (V3)"
+    category: "Potencial estadual (N1–N4)"
+    status: "disponivel"
+    statusLabel: "[A CONFIRMAR: Disponível no REDU V3 / Em publicação]"
+    summary: "Conjunto municipal de potencial de biogás e biometano do Estado de São Paulo na metodologia CP2b v5.1 (níveis N1 a N4, 17 substratos, cenários min, med e max), com total N4 central de 5,97 bilhões Nm³ CH₄/ano (6,16 bilhões Nm³ de biometano equivalente/ano)."
+    source: "Eixo 1 — CP2b (NIPE/UNICAMP), compilado a partir de IBGE (PAM/PPM 2024), SNIS (2022), MapBiomas e UNICA (2020/21)"
+    spatialScope: "Estado de São Paulo — 645 municípios (SIRGAS 2000 / EPSG:4674)"
+    temporalScope: "Corte metodológico CP2b v5.1 (24/09/2026); fontes primárias 2020–2024"
+    year: "2026"
+    formats:
+      - "CSV"
+      - "[A CONFIRMAR: demais formatos no pacote REDU V3]"
+    license: "[A CONFIRMAR: licença declarada no REDU V3 — ex.: CC BY 4.0]"
+    doi: "[A CONFIRMAR: DOI oficial do REDU V3]"
+    downloadUrl: null
+    downloadNote: "[A CONFIRMAR: link direto para o registro no REDU/UNICAMP (V3)]"
+    howToCite: "[A CONFIRMAR: citação completa da base REDU V3 com autores, ano, título, repositório e DOI]"
+    connectsTo:
+      - "Alimenta a plataforma PILAR-2b"
+      - "Base da Figura 01 (cascata N1–N4) e dos Boletins 2027"
+
+  - id: "data-in-brief-em-preparacao"
+    title: "Artigo de dados — Data in Brief (em preparação)"
+    category: "Documentação científica"
+    status: "em_preparacao"
+    statusLabel: "Em preparação"
+    summary: "Manuscrito de artigo de dados em elaboração para a revista Data in Brief, detalhando a curadoria, a validação e o reuso das bases públicas do Eixo 1."
+    source: "Eixo 1 — CP2b (NIPE/UNICAMP) [A CONFIRMAR: lista completa de autores]"
+    spatialScope: "Estado de São Paulo (645 municípios)"
+    temporalScope: "[A CONFIRMAR: período descrito no manuscrito]"
+    year: "2026 [A CONFIRMAR: ano previsto de publicação]"
+    formats:
+      - "Artigo científico (Data in Brief)"
+      - "Tabelas suplementares"
+    license: "[A CONFIRMAR: licença prevista — ex.: CC BY 4.0]"
+    doi: "[A CONFIRMAR: DOI após aceitação/publicação]"
+    downloadUrl: null
+    downloadNote: "[A CONFIRMAR: link do artigo ou preprint quando público]"
+    howToCite: "[A CONFIRMAR: referência bibliográfica após submissão/aceitação]"
+    connectsTo:
+      - "Documenta metodologicamente a base depositada no REDU V3"
+
+  - id: "anp-biometano-dados-abertos"
+    title: "ANP — Dados Abertos de Produção de Biometano"
+    category: "Produção realizada (fonte oficial)"
+    status: "fonte_externa"
+    statusLabel: "Fonte pública oficial"
+    summary: "Série mensal oficial de produção de biometano e biometano comprimido por unidade da federação e capacidade autorizada por planta. No acumulado de nov./2025 a out./2026 (extração de 23/11/2026), São Paulo registrou 73,50 milhões m³ (~1,2% do potencial N4 de biometano de SP). Sujeita a revisões retroativas pela ANP."
+    source: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    spatialScope: "Brasil e Unidades da Federação (recorte SP)"
+    temporalScope: "SP: jul./2022 a out./2026 (extração de referência: 23/11/2026)"
+    year: "2026"
+    formats:
+      - "CSV (pacote ZIP oficial da ANP)"
+    license: "Dados Abertos Governamentais (gov.br / ANP)"
+    doi: "Não aplicável (base oficial de atualização contínua)"
+    downloadUrl: "https://www.gov.br/anp/pt-br/assuntos/producao-e-fornecimento-de-biocombustiveis/biometano"
+    downloadNote: "Portal oficial da ANP — Dados Abertos de Biometano"
+    howToCite: "ANP — Agência Nacional do Petróleo, Gás Natural e Biocombustíveis. Biometano — Dados Abertos (Produção e Capacidade). Extração de 23/11/2026."
+    connectsTo:
+      - "Referência do indicador de aproveitamento (~1,2% do N4 de biometano de SP)"
+
+  - id: "fontes-primarias-ibge-snis-mapbiomas"
+    title: "Fontes primárias oficiais integradas (IBGE, SNIS e MapBiomas)"
+    category: "Fontes primárias públicas"
+    status: "fonte_externa"
+    statusLabel: "Fontes públicas oficiais"
+    summary: "Conjunto de bases oficiais abertas que alimentam o inventário municipal de resíduos do Eixo 1: Produção Agrícola Municipal (IBGE PAM), Pesquisa da Pecuária Municipal (IBGE PPM), Sistema Nacional de Informações sobre Saneamento (SNIS RS/ES) e MapBiomas Brasil."
+    source: "IBGE (PAM/PPM/Malha SIRGAS 2000), Ministério das Cidades (SNIS) e MapBiomas Brasil"
+    spatialScope: "Municípios de São Paulo (645) e Brasil"
+    temporalScope: "IBGE PAM/PPM até 2024; SNIS até 2022; MapBiomas Coleção 10"
+    year: "2022–2024"
+    formats:
+      - "CSV"
+      - "XLSX"
+      - "Shapefile / GeoPackage (SIRGAS 2000)"
+    license: "Dados públicos (IBGE / SNIS) e CC BY 4.0 (MapBiomas)"
+    doi: "Consulte os identificadores oficiais de cada instituição provedora"
+    downloadUrl: null
+    downloadNote: "[A CONFIRMAR: links diretos curados para SIDRA/IBGE, SNIS e MapBiomas]"
+    howToCite: "IBGE (PAM/PPM 2024); SNIS (2022); MapBiomas Brasil (Coleção 10). Consulte o arquivo public/data/LEIAME.md para o detalhamento completo."
+    connectsTo:
+      - "Base primária da cascata N1–N4 da PILAR-2b e do depósito REDU V3"
