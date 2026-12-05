@@ -333,7 +333,13 @@ const CommunicationPlanSchema = z.object({
     }),
     channels: z.object({
       title: z.string().min(1),
-      items: z.array(z.string().min(1)),
+      items: z.array(
+        z.object({
+          label: z.string().min(1),
+          url: z.string().nullable().optional(),
+          note: z.string().optional(),
+        })
+      ),
     }),
     schedule2027: z.object({
       title: z.string().min(1),

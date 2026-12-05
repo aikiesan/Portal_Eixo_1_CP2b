@@ -62,12 +62,28 @@ commsTeamSection:
         description: "Recebimento da URL do boletim aprovado para entrar na agenda mensal da Comunicação, adequação editorial/visual ao padrão do CP2b e publicação nos canais oficiais do mês."
 
   channels:
-    title: "Canais sugeridos (sujeitos à validação da comunicação)"
+    title: "Canais oficiais do CP2b (sujeitos à validação e agenda da Comunicação)"
     items:
-      - "[A CONFIRMAR: site oficial do CP2b — seção de boletins/notícias]"
-      - "[A CONFIRMAR: redes sociais oficiais do CP2b]"
-      - "[A CONFIRMAR: newsletter ou mailing institucional do CP2b e NIPE/UNICAMP]"
-      - "Página Boletins deste Portal do Eixo 1 (URL enviada para a agenda da Comunicação publicar no mês) + arquivamento permanente com DOI na comunidade CP2b no Zenodo (licença CC BY)"
+      - label: "Site oficial do CP2b (cp2b.unicamp.br)"
+        url: "https://cp2b.unicamp.br/"
+        note: "Publicação institucional / notícias (mediante agenda da Comunicação)"
+      - label: "LinkedIn do CP2b"
+        url: "https://www.linkedin.com/company/centro-paulista-de-estudos-em-biog%C3%A1s-e-bioprodutos-cp2b/posts/?feedView=all"
+        note: "Divulgação dos boletins para parceiros, setor e diretoria"
+      - label: "Instagram (@centro_biogas_cp2b)"
+        url: "https://www.instagram.com/centro_biogas_cp2b/"
+        note: "Peças curtas de divulgação a partir do mapa e da pergunta do mês"
+      - label: "YouTube (@CP2B_Biogás)"
+        url: "https://www.youtube.com/@CP2B_Biog%C3%A1s"
+        note: "Possível apoio em vídeos curtos explicativos (sujeito à validação da Comunicação)"
+      - label: "Spotify (Podcast do CP2b)"
+        url: "https://open.spotify.com/show/4TiFNi6N2BZiokWvGpaZnb"
+        note: "Possível pauta em episódios temáticos (sujeito à validação da Comunicação)"
+      - label: "[A CONFIRMAR: newsletter ou mailing institucional do CP2b e NIPE/UNICAMP]"
+        url: null
+      - label: "Portal do Eixo 1 + Comunidade CP2b no Zenodo (licença CC BY)"
+        url: null
+        note: "URL do boletim enviada mensalmente para a agenda da Comunicação e arquivamento permanente com DOI"
 
   schedule2027:
     title: "Proposta preliminar de cronograma — 2027 (em validação)"

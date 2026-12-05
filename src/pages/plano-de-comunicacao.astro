@@ -119,7 +119,20 @@ const plan = getCommunicationPlanContent(locale);
         <h3>{plan.commsTeamSection.channels.title}</h3>
         <ul class="channels-list">
           {plan.commsTeamSection.channels.items.map((item) => (
-            <li><RichText text={item} /></li>
+            <li>
+              {item.url ? (
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  <strong>{item.label}</strong> ↗
+                </a>
+              ) : (
+                <strong><RichText text={item.label} /></strong>
+              )}
+              {item.note && (
+                <span>
+                  {' '}— <RichText text={item.note} />
+                </span>
+              )}
+            </li>
           ))}
         </ul>
       </div>

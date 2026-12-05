@@ -114,7 +114,6 @@ Quando a diretoria e a equipe de comunicação do CP2b aprovarem a publicação:
 - [ ] `[A CONFIRMAR: título oficial completo do Eixo 1 no CP2b]`
 - [ ] `[A CONFIRMAR: número do processo FAPESP do CP2b e texto padrão de agradecimento institucional]`
 - [ ] `[A CONFIRMAR: e-mail institucional]`
-- [ ] `[A CONFIRMAR: URL oficial do CP2b]`
 - [ ] `[A CONFIRMAR: URL e DOI do depósito REDU V3]`
 
 ### `content/pt-br/home.yaml`

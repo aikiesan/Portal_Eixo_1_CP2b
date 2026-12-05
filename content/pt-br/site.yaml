@@ -39,8 +39,15 @@ footer:
   contactLine: "Coordenação: Prof. Rubens Lamparelli · Pesquisador responsável pelo portal: Lucas Nakamura Cerejo (pós-doutorando FAPESP — NIPE/UNICAMP) · Contato: [A CONFIRMAR: e-mail institucional]."
   links:
     - label: "Site oficial do CP2b"
-      url: null
-      note: "[A CONFIRMAR: URL oficial do CP2b]"
+      url: "https://cp2b.unicamp.br/"
+    - label: "YouTube (@CP2B_Biogás)"
+      url: "https://www.youtube.com/@CP2B_Biog%C3%A1s"
+    - label: "Instagram (@centro_biogas_cp2b)"
+      url: "https://www.instagram.com/centro_biogas_cp2b/"
+    - label: "LinkedIn do CP2b"
+      url: "https://www.linkedin.com/company/centro-paulista-de-estudos-em-biog%C3%A1s-e-bioprodutos-cp2b/posts/?feedView=all"
+    - label: "Spotify (Podcast do CP2b)"
+      url: "https://open.spotify.com/show/4TiFNi6N2BZiokWvGpaZnb"
     - label: "Repositório REDU — UNICAMP (V3)"
       url: null
       note: "[A CONFIRMAR: URL e DOI do depósito REDU V3]"
