@@ -673,6 +673,50 @@ const AcervoSchema = z
   });
 
 export type AcervoContent = z.infer<typeof AcervoSchema>;
+
+const MapaStatusSchema = z.enum(['publicado', 'em_preparacao', 'reservado']);
+
+const MapasSchema = z
+  .object({
+    pageTitle: z.string(),
+    pageDescription: z.string(),
+    headline: z.string(),
+    intro: z.string(),
+    updated: z.string(),
+    atlasUrl: z.string().url(),
+    statuses: z.array(z.object({ id: MapaStatusSchema, label: z.string(), detail: z.string() })).length(3),
+    series: z
+      .array(z.object({ id: z.string(), title: z.string(), summary: z.string().optional() }))
+      .min(1),
+    maps: z
+      .array(
+        z.object({
+          number: z.number().int().positive(),
+          title: z.string(),
+          series: z.string(),
+          status: MapaStatusSchema,
+          subtitle: z.string().optional(),
+          coverage: z.string().optional(),
+          date: z.string().optional(),
+          doi: z.string().optional(),
+          url: z.string().url().optional(),
+        })
+      )
+      .min(1),
+  })
+  .superRefine((doc, ctx) => {
+    const ids = new Set(doc.series.map((s) => s.id));
+    doc.maps.forEach((m, i) => {
+      if (!ids.has(m.series)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['maps', i, 'series'], message: `série desconhecida: ${m.series}` });
+      }
+      if (m.status !== 'publicado' && (m.subtitle || m.url)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['maps', i], message: 'mapa não publicado sai só com título' });
+      }
+    });
+  });
+
+export type MapasContent = z.infer<typeof MapasSchema>;
 export type SiteContent = z.infer<typeof SiteSchema>;
 export type HomeContent = z.infer<typeof HomeSchema>;
 export type DatasetsContent = z.infer<typeof DatasetsSchema>;
@@ -709,3 +753,6 @@ export const getTeamContent = (locale: Locale = DEFAULT_LOCALE) =>
 
 export const getAcervoContent = (locale: Locale = DEFAULT_LOCALE) =>
   loadYamlFile(locale, 'acervo.yaml', AcervoSchema);
+
+export const getMapasContent = (locale: Locale = DEFAULT_LOCALE) =>
+  loadYamlFile(locale, 'mapas.yaml', MapasSchema);

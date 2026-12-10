@@ -676,11 +676,19 @@
 
   .acervo-seg {
     width: 100%;
+    flex-wrap: wrap;
   }
 
   .acervo-seg label {
-    flex: 1;
+    flex: 1 1 auto;
     text-align: center;
+  }
+
+  .acervo-seg span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
   }
 }
 
