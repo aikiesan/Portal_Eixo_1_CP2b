@@ -57,7 +57,7 @@ const hasEmail = !data.request.email.startsWith('[');
     <div class="wrap">
       <div class="acervo-index__head">
         <h2 id="indice-titulo">Temas</h2>
-        <p>Atualizado em {data.updated}. Cada barra mostra quantas bases o tema tem e como se dividem entre aberto, sob pedido e uso interno.</p>
+        <p>Atualizado em {data.updated}. Cada barra mostra quantas bases o tema tem e como se dividem entre fonte pública, organizada pelo grupo e uso interno.</p>
       </div>
 
       <ol class="acervo-index__list">
@@ -139,7 +139,7 @@ const hasEmail = !data.request.email.startsWith('[');
               >
                 <label class="acervo-row__pick">
                   <input type="checkbox" value={item.id} data-title={item.title} data-access={item.access} data-pick />
-                  <span class="sr-only">Incluir no pedido: {item.title}</span>
+                  <span class="sr-only">Marcar para colaboração: {item.title}</span>
                 </label>
 
                 <div class="acervo-row__main">
@@ -174,10 +174,10 @@ const hasEmail = !data.request.email.startsWith('[');
     </div>
   </section>
 
-  <section class="acervo-request" id="pedido" aria-labelledby="pedido-titulo">
+  <section class="acervo-request" id="colaborar" aria-labelledby="colaborar-titulo">
     <div class="wrap acervo-request__grid">
       <div>
-        <h2 id="pedido-titulo" class="acervo-h2">{data.request.title}</h2>
+        <h2 id="colaborar-titulo" class="acervo-h2">{data.request.title}</h2>
         <p>{data.request.text}</p>
         <ol class="acervo-steps">
           {data.request.steps.map((step) => <li>{step}</li>)}
@@ -186,10 +186,10 @@ const hasEmail = !data.request.email.startsWith('[');
       </div>
 
       <div class="acervo-draft">
-        <label for="pedido-texto" class="acervo-draft__label">Seu pedido</label>
-        <textarea id="pedido-texto" rows="12" readonly data-draft>Marque bases na lista acima para montar o pedido.</textarea>
+        <label for="colaborar-texto" class="acervo-draft__label">Sua mensagem</label>
+        <textarea id="colaborar-texto" rows="12" readonly data-draft>Marque bases na lista acima para montar a mensagem.</textarea>
         <div class="acervo-draft__actions">
-          <button type="button" class="btn btn--dark" data-copy disabled>Copiar pedido</button>
+          <button type="button" class="btn btn--dark" data-copy disabled>Copiar mensagem</button>
           {hasEmail && (
             <a class="btn btn--outline" data-mail href={`mailto:${data.request.email}`} aria-disabled="true">Abrir no e-mail</a>
           )}
@@ -206,8 +206,8 @@ const hasEmail = !data.request.email.startsWith('[');
         <h2 id="artigos-titulo" class="acervo-h2">{data.articles.title}</h2>
         <p>{data.articles.text}</p>
         <p class="acervo-articles__links">
-          <a href={withBase('/acervo.json')} download>Baixar acervo.json</a>
-          <a href={withBase('/acervo.csv')} download>Baixar acervo.csv</a>
+          <a href={withBase('/acervo.json')} download>Lista em JSON</a>
+          <a href={withBase('/acervo.csv')} download>Lista em CSV</a>
         </p>
       </div>
       <figure class="acervo-code">
@@ -227,7 +227,7 @@ const hasEmail = !data.request.email.startsWith('[');
   <div class="acervo-tray" data-tray hidden>
     <div class="wrap acervo-tray__inner">
       <p><strong data-tray-n>0</strong> <span data-tray-word>bases marcadas</span></p>
-      <a class="btn btn--accent btn--sm" href="#pedido">Montar o pedido</a>
+      <a class="btn btn--accent btn--sm" href="#colaborar">Montar a mensagem</a>
     </div>
   </div>
 </BaseLayout>
@@ -247,7 +247,7 @@ const hasEmail = !data.request.email.startsWith('[');
   const tray = document.querySelector('[data-tray]');
   const trayN = document.querySelector('[data-tray-n]');
   const trayWord = document.querySelector('[data-tray-word]');
-  const STORE = 'acervo-eixo1-pedido';
+  const STORE = 'acervo-eixo1-colaboracao';
 
   form.hidden = false;
 
@@ -285,24 +285,25 @@ const hasEmail = !data.request.email.startsWith('[');
   form.addEventListener('submit', (e) => e.preventDefault());
   apply();
 
-  // Pedido
+  // Mensagem de colaboração
   const saved = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
   picks.forEach((p) => { p.checked = saved.has(p.value); });
 
   const compose = (chosen) => {
-    if (!chosen.length) return 'Marque bases na lista acima para montar o pedido.';
+    if (!chosen.length) return 'Marque bases na lista acima para montar a mensagem.';
     const lines = chosen.map((p) => {
-      const note = p.dataset.access === 'interno' ? ' (uso interno: proposta de parceria)' : '';
+      const note = p.dataset.access === 'interno' ? ' (uso interno: conversar sobre parceria)' : '';
       return `- ${p.value}: ${p.dataset.title}${note}`;
     });
     return [
-      'Pedido de dados ao Eixo 1 do CP2b',
+      'Interesse em colaboração com o Eixo 1 do CP2b',
       '',
       'Bases:',
       ...lines,
       '',
+      'Pergunta de pesquisa:',
       'Recorte (municípios, região, anos):',
-      'Uso pretendido (artigo, tese, relatório, outro eixo):',
+      'Eixo do CP2b e forma de parceria:',
       'Nome, instituição e contato:',
     ].join('\n');
   };
@@ -317,7 +318,7 @@ const hasEmail = !data.request.email.startsWith('[');
     if (mailLink) {
       mailLink.setAttribute('aria-disabled', String(chosen.length === 0));
       const base = mailLink.getAttribute('href').split('?')[0];
-      mailLink.href = `${base}?subject=${encodeURIComponent('Pedido de dados ao Eixo 1 do CP2b')}&body=${encodeURIComponent(text)}`;
+      mailLink.href = `${base}?subject=${encodeURIComponent('Colaboração com o Eixo 1 do CP2b')}&body=${encodeURIComponent(text)}`;
     }
     tray.hidden = chosen.length === 0;
     document.body.classList.toggle('acervo-has-tray', chosen.length > 0);
@@ -331,7 +332,7 @@ const hasEmail = !data.request.email.startsWith('[');
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(draft.value);
-      statusEl.textContent = 'Pedido copiado. Cole no e-mail ou na mensagem para a equipe.';
+      statusEl.textContent = 'Mensagem copiada. Cole no e-mail para a equipe do Eixo 1.';
     } catch {
       draft.select();
       statusEl.textContent = 'Não foi possível copiar sozinho. O texto ficou selecionado: use Ctrl+C.';

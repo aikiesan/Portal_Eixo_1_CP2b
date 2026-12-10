@@ -1,4 +1,4 @@
-﻿"""Gera content/pt-br/acervo.yaml do portal a partir do inventário conferido.
+"""Gera content/pt-br/acervo.yaml do portal a partir do inventário conferido.
 
 Lista de exclusão explícita e campos em lista branca: nada de caminho local,
 nada de dado pessoal, nenhum cálculo do Data_Biogas.
@@ -101,6 +101,40 @@ TEXT_FIX = {
         "what": "Cadastro curado de 432 unidades em SP com nome, tipo, situação e posição, ligado aos registros da ANP, da ANEEL e da CETESB.",
         "format": "CSV; GeoJSON",
     },
+    # Bases de uso interno: uma frase pública, sem contagem, pasta ou parceiro.
+    "cp2b-potencial-ofertas-usinas-sp": {
+        "title": "Modelo de oferta de biomassa e localização de usinas de biometano (SP)",
+        "what": "Modelo espacial da oferta de resíduos e de locais candidatos a usinas de biometano em SP, com cenários de localização.",
+    },
+    "cp2b-potencial-v51-niveis-fl": {
+        "title": "Potencial CP2b v5.1 por substrato (níveis N1 a N4 e fator logístico)",
+        "what": "Potencial de metano por município, substrato e cenário nos níveis N1 a N4, com o fator logístico FL do método CP2b.",
+    },
+    "ons-sp-capacidade-remanescente": {
+        "title": "Capacidade remanescente de conexão à rede elétrica (SP)",
+        "what": "Capacidade remanescente por barramento em SP, organizada a partir de nota técnica do ONS.",
+    },
+    "abiove-matrizes-transicao-iluc-v27": {
+        "title": "Matrizes de transição de uso da terra por região intermediária (Brasil)",
+        "what": "Transições anuais entre 15 classes de uso da terra nas 133 regiões intermediárias do Brasil, feitas em projeto contratado sobre biocombustíveis.",
+        "source": "NIPE/UNICAMP",
+    },
+    "iluc-nipe-sombra-harvex-milho2": {
+        "title": "Base multifonte de uso da terra com faixas de incerteza (Brasil)",
+        "what": "Áreas por classe e região intermediária reconciliadas entre fontes de satélite e de estatística agrícola, com faixas de incerteza.",
+        "source": "NIPE/UNICAMP a partir de MapBiomas, IBGE PAM, LAPIG, TerraClass e CONAB",
+    },
+    "sicar-car-imoveis-derivado-sp": {
+        "title": "Imóveis rurais de SP com biomassa no entorno",
+        "what": "Imóveis do Cadastro Ambiental Rural em SP com a área de culturas em raios de 10, 30 e 50 km e a distância à infraestrutura de energia.",
+    },
+}
+
+# Identificadores públicos que não carregam nome de projeto interno.
+ID_FIX = {
+    "databogas-unidades-sp-crosswalk": "cp2b-unidades-sp",
+    "abiove-matrizes-transicao-iluc-v27": "iluc-matrizes-transicao-br",
+    "iluc-nipe-sombra-harvex-milho2": "iluc-multifonte-incerteza-br",
 }
 
 
@@ -137,8 +171,9 @@ for r in rows:
         "derived": r["derivado"] == "sim",
     }
     item.update(TEXT_FIX.get(r["id"], {}))
+    item["id"] = ID_FIX.get(r["id"], r["id"])
     lic = clean(r["licenca"])
-    if lic and not lic.lower().startswith(("interno", "restrito", "privado")):
+    if lic and item["access"] != "interno" and not lic.lower().startswith(("interno", "restrito", "privado", "contratual")):
         item["license"] = lic
     items.append(item)
 
@@ -148,17 +183,17 @@ items.sort(key=lambda i: (order[i["category"]], acc_order[i["access"]], i["title
 
 doc = {
     "pageTitle": "Acervo de dados",
-    "pageDescription": "Todas as bases de dados que o Eixo 1 do CP2b reúne sobre biomassa, resíduos, biogás, energia e território, organizadas por tema e prontas para pedido.",
+    "pageDescription": "As bases de dados que o Eixo 1 do CP2b reúne e organiza sobre biomassa, resíduos, biogás, energia e território. A lista é pública; os dados ficam com o grupo.",
     "headline": "Acervo de dados do Eixo 1",
-    "intro": "Tudo o que reunimos sobre biomassa, resíduos, biogás, energia e território. Escolha as bases e peça o recorte.",
+    "intro": "O que reunimos e organizamos sobre biomassa, resíduos, biogás, energia e território. A lista é pública; os arquivos ficam com o grupo.",
     "updated": "10/12/2026",
     "accessLevels": [
-        {"id": "aberto", "label": "Aberto",
-         "detail": "Fonte pública oficial. Indicamos a origem e entregamos o recorte já padronizado."},
-        {"id": "sob_pedido", "label": "Sob pedido",
-         "detail": "Base processada pelo Eixo 1. Enviamos o recorte depois do pedido, com citação."},
+        {"id": "aberto", "label": "Fonte pública",
+         "detail": "A base original é pública. Nós a reunimos e padronizamos."},
+        {"id": "sob_pedido", "label": "Organizada pelo grupo",
+         "detail": "Processada ou calculada pelo Eixo 1. Aberta a colaboração."},
         {"id": "interno", "label": "Uso interno",
-         "detail": "Em artigo ou sob contrato. Não sai do grupo, mas cabe parceria."},
+         "detail": "Em artigo ou sob contrato. Dá para conversar sobre parceria."},
     ],
     "origins": [
         {"id": "pilar-2b", "label": "PILAR-2b", "detail": "Plataforma de potencial de biogás"},
@@ -172,17 +207,17 @@ doc = {
     "items": items,
     "articles": {
         "title": "Ligar artigos às bases",
-        "text": "Cada base tem um identificador fixo e cada tema traz termos de busca em português e inglês. Um registro de artigo cita os identificadores das bases que usou; os termos ligam a literatura ao tema. O acervo inteiro está em JSON e CSV.",
+        "text": "Cada base tem um identificador fixo e cada tema traz termos de busca em português e inglês. Um registro de artigo cita os identificadores das bases que usou; os termos ligam a literatura ao tema. A lista, sem os dados, também está em JSON e CSV.",
     },
     "request": {
-        "title": "Como pedir",
-        "text": "Marque as bases na lista e copie o pedido. Ele já sai com os identificadores.",
+        "title": "Como colaborar",
+        "text": "Marque as bases que interessam e copie a mensagem. Ela já sai com os identificadores, para a conversa começar do ponto certo.",
         "email": "[A CONFIRMAR: e-mail de contato do Eixo 1]",
         "steps": [
             "Marque as bases que interessam.",
-            "Diga o recorte: municípios, região, anos.",
-            "Conte o uso: artigo, tese, relatório ou outro eixo do CP2b.",
-            "Respondemos com o arquivo, o dicionário de variáveis e a citação.",
+            "Conte a pergunta de pesquisa e o recorte: municípios, região, anos.",
+            "Diga de qual eixo do CP2b você é e como imagina a parceria.",
+            "Combinamos juntos o uso, a autoria e a citação.",
         ],
     },
 }
@@ -190,6 +225,7 @@ doc = {
 header = (
     "# Acervo de dados do Eixo 1 — gerado do inventário conferido de 10/12/2026\n"
     "# (INVENTARIO_DADOS_CONFERIDO_2026-12-10.csv). Pode ser editado à mão.\n"
+    "# A página lista as bases; nenhum arquivo de dados é publicado.\n"
     "# Regras: sem caminho local, sem base com dado pessoal, sem cálculo do Data_Biogas.\n"
     "# access: aberto | sob_pedido | interno   origin: pilar-2b | essencial-geo | estudos\n\n"
 )
