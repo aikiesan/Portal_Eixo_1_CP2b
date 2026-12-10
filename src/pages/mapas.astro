@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getMapasContent } from '../lib/content';
+import '../styles/acervo.css';
+import '../styles/mapas.css';
+
+const locale = 'pt-br';
+const data = getMapasContent(locale);
+
+type Status = 'publicado' | 'em_preparacao' | 'reservado';
+const ORDER: Status[] = ['publicado', 'em_preparacao', 'reservado'];
+// Mesmas cores do acervo: no ar = aberto, em preparação = âmbar, reservado = cinza.
+const TONE: Record<Status, string> = { publicado: 'aberto', em_preparacao: 'sob_pedido', reservado: 'interno' };
+const label = Object.fromEntries(data.statuses.map((s) => [s.id, s.label])) as Record<Status, string>;
+
+const total = data.maps.length;
+const countBy = (s: Status) => data.maps.filter((m) => m.status === s).length;
+
+const groups = data.series
+  .map((s) => {
+    const maps = data.maps.filter((m) => m.series === s.id).sort((a, b) => a.number - b.number);
+    const counts = Object.fromEntries(ORDER.map((st) => [st, maps.filter((m) => m.status === st).length])) as Record<Status, number>;
+    return { ...s, maps, counts };
+  })
+  .filter((g) => g.maps.length > 0);
+
+const maxGroup = Math.max(...groups.map((g) => g.maps.length));
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+
+<BaseLayout title={data.pageTitle} description={data.pageDescription} locale={locale}>
+  <section class="acervo-top" aria-labelledby="mapas-titulo">
+    <div class="wrap acervo-top__grid">
+      <div class="acervo-top__copy">
+        <h1 id="mapas-titulo">{data.headline}</h1>
+        <p class="acervo-top__lede">{data.intro}</p>
+        <div class="mapas-actions">
+          <a class="btn btn--dark" href="#lista">Ver os {total} mapas</a>
+          <a class="mapas-atlas" href={data.atlasUrl} rel="noopener">Abrir o atlas</a>
+        </div>
+      </div>
+
+      <dl class="acervo-levels" aria-label="Mapas por situação">
+        {data.statuses.map((s) => (
+          <div class={`acervo-level acervo-level--${TONE[s.id]}`}>
+            <dt>
+              <span class="acervo-level__n">{countBy(s.id)}</span>
+              <span class="acervo-level__label">{s.label}</span>
+            </dt>
+            <dd>{s.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="acervo-index" aria-labelledby="series-titulo">
+    <div class="wrap">
+      <div class="acervo-index__head">
+        <h2 id="series-titulo">Séries</h2>
+        <p>Atualizado em {data.updated}. Cada barra mostra quantos mapas a série tem e quantos já estão publicados, em preparação ou reservados para artigo.</p>
+      </div>
+
+      <ol class="acervo-index__list">
+        {groups.map((g) => (
+          <li>
+            <a class="acervo-index__row" href={`#serie-${g.id}`}>
+              <span class="acervo-index__name">{g.title}</span>
+              <span
+                class="acervo-bar"
+                style={`--bar: ${(g.maps.length / maxGroup).toFixed(3)}`}
+                role="img"
+                aria-label={ORDER.filter((s) => g.counts[s] > 0)
+                  .map((s) => `${g.counts[s]} ${label[s].toLowerCase()}`)
+                  .join(', ')}
+              >
+                {ORDER.filter((s) => g.counts[s] > 0).map((s) => (
+                  <span class={`acervo-bar__seg acervo-bar__seg--${TONE[s]}`} style={`flex-grow: ${g.counts[s]}`}></span>
+                ))}
+              </span>
+              <span class="acervo-index__n">{g.maps.length}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="acervo-list" id="lista" aria-labelledby="lista-titulo">
+    <div class="wrap">
+      <h2 id="lista-titulo" class="sr-only">Todos os mapas</h2>
+
+      <form class="acervo-filter" role="search" aria-label="Filtrar os mapas" data-filter hidden>
+        <label class="acervo-filter__search">
+          <span class="sr-only">Buscar nos mapas</span>
+          <input type="search" name="q" placeholder="Buscar título, série, região ou número" autocomplete="off" />
+        </label>
+
+        <fieldset class="acervo-seg">
+          <legend class="sr-only">Situação</legend>
+          <label><input type="radio" name="situacao" value="" checked /><span>Todos</span></label>
+          {data.statuses.map((s) => (
+            <label><input type="radio" name="situacao" value={s.id} /><span>{s.label}</span></label>
+          ))}
+        </fieldset>
+
+        <p class="acervo-filter__count" aria-live="polite"><span data-count>{total}</span> de {total} mapas</p>
+      </form>
+
+      {groups.map((g) => (
+        <section class="acervo-group" id={`serie-${g.id}`} data-group aria-labelledby={`serie-${g.id}-titulo`}>
+          <header class="acervo-group__head">
+            <h3 id={`serie-${g.id}-titulo`}>{g.title}</h3>
+            {g.summary && <p>{g.summary}</p>}
+          </header>
+
+          <ul class="acervo-rows">
+            {g.maps.map((m) => (
+              <li
+                class="acervo-row mapas-row"
+                data-row
+                data-status={m.status}
+                data-search={[pad(m.number), m.title, m.subtitle, m.coverage, g.title].filter(Boolean).join(' ').toLowerCase()}
+              >
+                <span class="mapas-row__n">{pad(m.number)}</span>
+
+                <div class="acervo-row__main">
+                  <h4 class="acervo-row__title">
+                    {m.url ? <a href={m.url} rel="noopener">{m.title}</a> : m.title}
+                  </h4>
+                  {m.subtitle && <p class="acervo-row__what">{m.subtitle}</p>}
+                </div>
+
+                <dl class="acervo-row__facts">
+                  {m.coverage && <div><dt>Recorte</dt><dd>{m.coverage}</dd></div>}
+                  {m.date && <div><dt>Publicado</dt><dd>{m.date}</dd></div>}
+                  {m.doi && <div><dt>DOI</dt><dd><a href={`https://doi.org/${m.doi}`} rel="noopener">{m.doi}</a></dd></div>}
+                </dl>
+
+                <p class={`acervo-tag acervo-tag--${TONE[m.status]}`}>{label[m.status]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="acervo-empty" data-empty hidden>
+        Nenhum mapa com esses filtros. Limpe a busca ou escolha outra situação.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector('[data-filter]');
+    if (!form) return;
+    const rows = [...document.querySelectorAll('[data-row]')];
+    const groups = [...document.querySelectorAll('[data-group]')];
+    const count = document.querySelector('[data-count]');
+    const empty = document.querySelector('[data-empty]');
+    form.hidden = false;
+
+    const params = new URLSearchParams(location.search);
+    form.q.value = params.get('q') || '';
+    const st = params.get('situacao') || '';
+    const radio = form.querySelector(`input[name="situacao"][value="${CSS.escape(st)}"]`);
+    if (radio) radio.checked = true;
+
+    const apply = () => {
+      const q = form.q.value.trim().toLowerCase();
+      const situacao = form.querySelector('input[name="situacao"]:checked').value;
+      let shown = 0;
+      rows.forEach((row) => {
+        const ok = (!q || row.dataset.search.includes(q)) && (!situacao || row.dataset.status === situacao);
+        row.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      groups.forEach((g) => { g.hidden = !g.querySelector('[data-row]:not([hidden])'); });
+      count.textContent = String(shown);
+      empty.hidden = shown > 0;
+      const next = new URLSearchParams();
+      if (q) next.set('q', q);
+      if (situacao) next.set('situacao', situacao);
+      const qs = next.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname + location.hash);
+    };
+
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    apply();
+  })();
+</script>

@@ -1,0 +1,49 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom (project system data_BEPE, preserved) · extends acervo.css · signature: the plate number in mono, one status bar per series · states: filtered, empty · posture: index-first · contrast: pass · v2.0.0 */
+
+.mapas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.mapas-atlas {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mapas-atlas:hover {
+  color: var(--accent-strong);
+}
+
+.mapas-atlas:focus-visible,
+.mapas-row a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.mapas-row__n {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mapas-row .acervo-row__title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.mapas-row .acervo-row__title a:hover {
+  text-decoration-color: currentColor;
+}
+
+.mapas-row .acervo-row__facts a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}

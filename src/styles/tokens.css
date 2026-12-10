@@ -55,6 +55,14 @@
   --ok-border: #1b7857;
   --ok-text: #0e4a35;
 
+  /* Acervo de dados: níveis de acesso (marcas não textuais com 3:1 sobre o papel) */
+  --access-open: var(--c1);
+  --access-request: var(--warn-border);
+  --access-internal: var(--c5);
+  --access-open-text: var(--ok-text);
+  --access-request-text: var(--warn-text);
+  --access-internal-text: var(--ink-2);
+
   /* Foco de teclado (acessibilidade) */
   --focus: #16897f;
 
