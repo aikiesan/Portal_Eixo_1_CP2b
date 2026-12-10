@@ -1,7 +1,8 @@
 """Gera content/pt-br/acervo.yaml do portal a partir do inventário conferido.
 
 Lista de exclusão explícita e campos em lista branca: nada de caminho local,
-nada de dado pessoal, nenhum cálculo do Data_Biogas.
+nada de dado pessoal. As bases do Data_Biogas aparecem só pelo nome e por
+uma frase escrita aqui (DATABIOGAS), sem números, valores ou nomes de rotina.
 """
 import csv
 import sys
@@ -20,12 +21,6 @@ EXCLUDE = {
     "databogas-cadastro-plantas-sp-2026", "mapa-sif-estabelecimentos-abate",
     "ibge-censo2022-cnefe-sp", "tse-eleicoes-2026-dados",
     "iluc-nipe-lista-contatos-privado", "ssp-sp-violencia-mulher",
-    # cálculos e levantamentos internos do Data_Biogas e do Project Twin
-    "cp2b-potencial-nucleo-databogas", "databogas-curvas-oferta-cgob",
-    "databogas-calibracao-subprodutos-sensibilidade", "databogas-atributos-ambientais-bloco-b",
-    "databogas-mercado-gas-bloco-a-series", "databogas-shadowtwin-conferencia-fontes",
-    "databogas-biodigestores-rurais-baselines", "databogas-literature-watch-registros",
-    "databogas-ute-aterros-capex-sp", "anp-glp-vs-semil-sp", "project-twin-registry-parametros-capex",
     # sem valor para quem pede dados: vazio, exemplo, backup ou prancha bloqueada
     "cp2b-gee-tmax-pontos-sp", "cp2b-vab-leontief-placeholder",
     "cp2b-legado-v2-sqlite-postgres", "essencial-geo-pranchas-bloqueadas",
@@ -89,7 +84,44 @@ CATEGORIES = [
      ["biomethane mandate", "fuel policy", "energy policy", "literature review", "research networks"]),
 ]
 
-ACCESS_FIX: dict[str, str] = {}
+# Data_Biogas: nome e frase pública; tudo fica como uso interno.
+DATABIOGAS = {
+    "cp2b-potencial-nucleo-databogas": ("cp2b-potencial-unidades-sp",
+        "Potencial de biogás e biometano por unidade e cenário (SP)",
+        "Potencial territorial de biogás e biometano por unidade produtora, município e cenário em SP."),
+    "databogas-curvas-oferta-cgob": ("cp2b-curvas-oferta-biometano-sp",
+        "Curvas de oferta de biometano por cenário (SP)",
+        "Modelo da oferta de biometano em SP por unidade e cenário, com comparação entre versões."),
+    "databogas-calibracao-subprodutos-sensibilidade": ("cp2b-calibracao-subprodutos-sp",
+        "Calibração de aterros, subprodutos e sensibilidade (SP)",
+        "Calibração da produção de aterros, subprodutos do biogás (CO2 biogênico, vinhaça, digestato), ligação à rede e análise de sensibilidade."),
+    "databogas-literature-watch-registros": ("cp2b-monitor-literatura-parametros",
+        "Monitoramento da literatura de parâmetros de biogás",
+        "Registros acompanhados na literatura científica de potencial metanogênico, razão resíduo/produto e fatores de disponibilidade."),
+    "databogas-biodigestores-rurais-baselines": ("cp2b-biodigestores-rurais",
+        "Biodigestores rurais e arranjos coletivos",
+        "Parâmetros de referência de biodigestores rurais, arranjos coletivos de produtores e regras de certificação de carbono."),
+    "project-twin-registry-parametros-capex": ("cp2b-registro-parametros-biometano",
+        "Registro de parâmetros técnicos de projetos de biometano",
+        "Parâmetros técnicos e de projeto de usinas de biometano, cada um com a fonte e a página citadas."),
+    "databogas-ute-aterros-capex-sp": ("cp2b-aterros-geracao-sp",
+        "Geração elétrica em aterros e conferência de localização (SP)",
+        "Geração mensal das termelétricas a biogás de aterro em SP, histórico dos aterros e conferência das coordenadas."),
+    "databogas-mercado-gas-bloco-a-series": ("cp2b-mercado-gas-sp",
+        "Levantamento do mercado de gás (SP)",
+        "Levantamento do mercado de gás natural e biometano em SP, com séries de referência."),
+    "databogas-atributos-ambientais-bloco-b": ("cp2b-atributos-ambientais-biometano",
+        "Atributos ambientais do biogás e do biometano",
+        "Parâmetros de emissões evitadas e critérios de descarbonização do biogás e do biometano."),
+    "databogas-shadowtwin-conferencia-fontes": ("cp2b-monitor-fontes-biometano",
+        "Monitoramento de fontes, projetos e regulação do biometano",
+        "Acompanhamento de fontes, projetos de plantas, consultas públicas e eventos regulatórios do biometano em SP e no Brasil."),
+    "anp-glp-vs-semil-sp": ("anp-glp-gas-canalizado-sp",
+        "Vendas de GLP e gás canalizado por município (SP)",
+        "Série de vendas de GLP por município em SP e comparação com o gás canalizado."),
+}
+
+ACCESS_FIX: dict[str, str] = {k: "interno" for k in DATABIOGAS if k != "anp-glp-vs-semil-sp"}
 
 # Do Data_Biogas só saem nome, posição, tipo e situação das unidades.
 TEXT_FIX = {
@@ -100,6 +132,12 @@ TEXT_FIX = {
         "title": "Cadastro de unidades de biogás, biometano, aterros e usinas de etanol (SP)",
         "what": "Cadastro curado de 432 unidades em SP com nome, tipo, situação e posição, ligado aos registros da ANP, da ANEEL e da CETESB.",
         "format": "CSV; GeoJSON",
+    },
+    "aneel-gd-unidades-biogas-br": {
+        "what": "Registro nacional de geração distribuída da ANEEL e recorte das unidades a biogás.",
+    },
+    "anp-biometano-plantas-producao": {
+        "what": "Série mensal de produção por planta de biometano autorizada e produção estadual mensal, de 2020 a 2026.",
     },
     # Bases de uso interno: uma frase pública, sem contagem, pasta ou parceiro.
     "cp2b-potencial-ofertas-usinas-sp": {
@@ -171,7 +209,12 @@ for r in rows:
         "derived": r["derivado"] == "sim",
     }
     item.update(TEXT_FIX.get(r["id"], {}))
-    item["id"] = ID_FIX.get(r["id"], r["id"])
+    if r["id"] in DATABIOGAS:
+        new_id, title, what = DATABIOGAS[r["id"]]
+        item.update(id=new_id, title=title, what=what, source="NIPE/CP2b (Unicamp)")
+        if r["id"] == "anp-glp-vs-semil-sp":
+            item["source"] = "ANP; SEMIL-SP"
+    item["id"] = ID_FIX.get(r["id"], item["id"])
     lic = clean(r["licenca"])
     if lic and item["access"] != "interno" and not lic.lower().startswith(("interno", "restrito", "privado", "contratual")):
         item["license"] = lic

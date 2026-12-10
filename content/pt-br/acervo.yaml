@@ -314,6 +314,37 @@ items:
   - estudos
   access: sob_pedido
   derived: true
+- id: cp2b-calibracao-subprodutos-sp
+  category: potencial-biogas
+  title: Calibração de aterros, subprodutos e sensibilidade (SP)
+  what: Calibração da produção de aterros, subprodutos do biogás (CO2 biogênico, vinhaça, digestato),
+    ligação à rede e análise de sensibilidade.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: unidade / cenário
+  coverage: SP
+  period: '2026'
+  format: CSV; JSON
+  origin:
+  - estudos
+  access: interno
+  derived: true
+- id: cp2b-curvas-oferta-biometano-sp
+  category: potencial-biogas
+  title: Curvas de oferta de biometano por cenário (SP)
+  what: Modelo da oferta de biometano em SP por unidade e cenário, com comparação entre versões.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: unidade / cenário
+  coverage: SP
+  period: '2026'
+  format: CSV; JSON
+  origin:
+  - estudos
+  access: interno
+  derived: true
 - id: cp2b-potencial-ofertas-usinas-sp
   category: potencial-biogas
   title: Modelo de oferta de biomassa e localização de usinas de biometano (SP)
@@ -345,6 +376,21 @@ items:
   format: CSV; Parquet
   origin:
   - pilar-2b
+  access: interno
+  derived: true
+- id: cp2b-potencial-unidades-sp
+  category: potencial-biogas
+  title: Potencial de biogás e biometano por unidade e cenário (SP)
+  what: Potencial territorial de biogás e biometano por unidade produtora, município e cenário em SP.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: unidade / município
+  coverage: SP
+  period: '2026'
+  format: CSV
+  origin:
+  - estudos
   access: interno
   derived: true
 - id: cp2b-corpus-bmp-e-validacao-literatura
@@ -396,11 +442,57 @@ items:
   access: sob_pedido
   derived: true
   license: GPL-3.0
+- id: cp2b-biodigestores-rurais
+  category: residuos-parametros
+  title: Biodigestores rurais e arranjos coletivos
+  what: Parâmetros de referência de biodigestores rurais, arranjos coletivos de produtores e regras de
+    certificação de carbono.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: parâmetro / arranjo
+  coverage: Brasil
+  period: '2026'
+  format: CSV
+  origin:
+  - estudos
+  access: interno
+  derived: true
+- id: cp2b-monitor-literatura-parametros
+  category: residuos-parametros
+  title: Monitoramento da literatura de parâmetros de biogás
+  what: Registros acompanhados na literatura científica de potencial metanogênico, razão resíduo/produto
+    e fatores de disponibilidade.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: fator / publicação
+  coverage: Global
+  period: '2026'
+  format: CSV; JSON
+  origin:
+  - estudos
+  access: interno
+  derived: true
+- id: cp2b-registro-parametros-biometano
+  category: residuos-parametros
+  title: Registro de parâmetros técnicos de projetos de biometano
+  what: Parâmetros técnicos e de projeto de usinas de biometano, cada um com a fonte e a página citadas.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: parâmetro / projeto
+  coverage: Brasil / SP
+  period: 1964-2027
+  format: CSV; YAML
+  origin:
+  - estudos
+  access: interno
+  derived: true
 - id: aneel-gd-unidades-biogas-br
   category: plantas-instalacoes
   title: ANEEL GD — Geração Distribuída (base nacional e recorte biogás)
-  what: Registro nacional completo de geração distribuída (~447.276 linhas no CSV compactado) e recortes
-    de unidades a biogás (529 unidades em out/2026 no essencial-geo; 546 no Pilar-2b-limpo).
+  what: Registro nacional de geração distribuída da ANEEL e recorte das unidades a biogás.
   source: ANEEL (SISGD)
   geometry:
   - tabela
@@ -484,8 +576,8 @@ items:
 - id: anp-biometano-plantas-producao
   category: plantas-instalacoes
   title: ANP — Plantas de biometano, capacidade autorizada e produção mensal
-  what: Série mensal por planta (594 reg. até 08/2026 no Project Twin Registry; 511 reg. até 04/2026 no
-    Pilar-2b-limpo) e produção estadual mensal (276/237 reg., 2020-2026) de 20 plantas autorizadas.
+  what: Série mensal de produção por planta de biometano autorizada e produção estadual mensal, de 2020
+    a 2026.
   source: ANP (Dados Abertos)
   geometry:
   - tabela
@@ -583,6 +675,23 @@ items:
   access: sob_pedido
   derived: true
   license: CC BY 4.0
+- id: cp2b-aterros-geracao-sp
+  category: plantas-instalacoes
+  title: Geração elétrica em aterros e conferência de localização (SP)
+  what: Geração mensal das termelétricas a biogás de aterro em SP, histórico dos aterros e conferência
+    das coordenadas.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - ponto
+  - tabela
+  unit: planta / aterro
+  coverage: SP
+  period: 2019-2026
+  format: CSV
+  origin:
+  - estudos
+  access: interno
+  derived: true
 - id: aneel-qualidade-continuidade-tensao-bdgd
   category: infraestrutura-energia
   title: ANEEL — Continuidade (DEC/FEC 2020-2029), conformidade de tensão e BDGD CERIM 2025
@@ -802,6 +911,37 @@ items:
   access: aberto
   derived: false
   license: Dados Abertos SP
+- id: anp-glp-gas-canalizado-sp
+  category: mercado-energia
+  title: Vendas de GLP e gás canalizado por município (SP)
+  what: Série de vendas de GLP por município em SP e comparação com o gás canalizado.
+  source: ANP; SEMIL-SP
+  geometry:
+  - tabela
+  unit: município x ano
+  coverage: SP
+  period: 1992-2024
+  format: CSV
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+  license: CC BY 4.0
+- id: cp2b-mercado-gas-sp
+  category: mercado-energia
+  title: Levantamento do mercado de gás (SP)
+  what: Levantamento do mercado de gás natural e biometano em SP, com séries de referência.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: mercado / série temporal
+  coverage: SP e Brasil
+  period: 2010-2026
+  format: CSV
+  origin:
+  - estudos
+  access: interno
+  derived: true
 - id: conab-series-graos-cana-custos
   category: agropecuaria
   title: CONAB — Séries históricas de grãos, cana, café e custos de produção por UF
@@ -1424,6 +1564,21 @@ items:
   access: sob_pedido
   derived: true
   license: Mista (acervo acadêmico / público)
+- id: cp2b-atributos-ambientais-biometano
+  category: ambiente-clima
+  title: Atributos ambientais do biogás e do biometano
+  what: Parâmetros de emissões evitadas e critérios de descarbonização do biogás e do biometano.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: parâmetro ambiental
+  coverage: Brasil / SP
+  period: 2024-2026
+  format: CSV
+  origin:
+  - estudos
+  access: interno
+  derived: true
 - id: ibge-censo2022-sidra-tabelas-especiais
   category: populacao-territorio
   title: IBGE Censo 2022 e SIDRA — Tabelas municipais, especiais (bairros) e PIB/população
@@ -1657,6 +1812,22 @@ items:
   access: sob_pedido
   derived: true
   license: CC BY 4.0
+- id: cp2b-monitor-fontes-biometano
+  category: literatura-politicas
+  title: Monitoramento de fontes, projetos e regulação do biometano
+  what: Acompanhamento de fontes, projetos de plantas, consultas públicas e eventos regulatórios do biometano
+    em SP e no Brasil.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: fonte / planta / evento
+  coverage: SP e Brasil
+  period: 1999-2027
+  format: CSV; JSON
+  origin:
+  - estudos
+  access: interno
+  derived: true
 articles:
   title: Ligar artigos às bases
   text: Cada base tem um identificador fixo e cada tema traz termos de busca em português e inglês. Um
