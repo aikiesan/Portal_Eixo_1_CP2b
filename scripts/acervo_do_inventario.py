@@ -220,6 +220,55 @@ for r in rows:
         item["license"] = lic
     items.append(item)
 
+# Rotinas de monitoramento do Google Drive (00_Monitoramento_Automatico e radares):
+# só nome, frequência e o que acompanham. Ficam de fora o alcance na web do CP2b
+# (métrica de comunicação) e radares pessoais ou de outros projetos.
+def monitor(id_, cat, title, what, period, fmt, coverage="Brasil e SP", unit="fonte / evento"):
+    return {"id": id_, "category": cat, "title": title, "what": what,
+            "source": "NIPE/CP2b (rotina automática)", "geometry": ["tabela", "documento"],
+            "unit": unit, "coverage": coverage, "period": period, "format": fmt,
+            "origin": ["estudos"], "access": "interno", "derived": True}
+
+MONITORES = [
+    monitor("cp2b-radar-biometano", "literatura-politicas",
+            "Radar do biometano",
+            "Leitura diária de notícias, projetos de plantas, leilões e atos regulatórios do biometano e do biogás.",
+            "Diário, desde 10/2026", "Markdown"),
+    monitor("cp2b-radar-eventos-energia", "literatura-politicas",
+            "Radar de eventos e chamadas do setor de energia",
+            "Congressos, editais e chamadas de bioenergia e transição energética, no Brasil e no exterior.",
+            "Semanal, desde 11/2026", "Markdown", coverage="Brasil e mundo"),
+    monitor("cp2b-radar-chamadas-periodicos", "literatura-politicas",
+            "Radar de chamadas de periódicos",
+            "Chamadas de números especiais em periódicos de energia, resíduos, biomassa e geografia.",
+            "Semanal, desde 10/2026", "Markdown", coverage="Mundo", unit="periódico / chamada"),
+    monitor("cp2b-biogas-news-watch", "literatura-politicas",
+            "Acompanhamento de notícias do biogás",
+            "Notícias do setor de biogás e biometano reunidas e classificadas por tema.",
+            "Desde 10/2026", "Markdown; CSV"),
+    monitor("cp2b-catalogo-variaveis-residuos", "residuos-parametros",
+            "Catálogo versionado de variáveis e fontes de resíduos",
+            "Catálogo atualizado todo dia das variáveis de resíduos acompanhadas e das fontes de cada uma.",
+            "Diário, desde 10/2026", "CSV", unit="variável / fonte"),
+    monitor("cp2b-pauta-semanal-sintese-quinzenal", "literatura-politicas",
+            "Pauta semanal e síntese quinzenal do monitoramento",
+            "Resumo das rotinas para a reunião da semana e síntese quinzenal do que mudou no setor.",
+            "Semanal e quinzenal, desde 10/2026", "Markdown; PPTX", unit="semana / quinzena"),
+]
+
+PERIOD_FIX = {
+    "cp2b-monitor-literatura-parametros": "Diário, semanal e mensal, desde 10/2026",
+    "cp2b-monitor-fontes-biometano": "Diário, desde 10/2026",
+}
+items.extend(MONITORES)
+for it in items:
+    if it["id"] in PERIOD_FIX:
+        it["period"] = PERIOD_FIX[it["id"]]
+ids = [i["id"] for i in items]
+dup = {i for i in ids if ids.count(i) > 1}
+if dup:
+    sys.exit(f"identificador repetido: {dup}")
+
 order = {c[0]: i for i, c in enumerate(CATEGORIES)}
 acc_order = {"aberto": 0, "sob_pedido": 1, "interno": 2}
 items.sort(key=lambda i: (order[i["category"]], acc_order[i["access"]], i["title"].lower()))

@@ -458,6 +458,22 @@ items:
   - estudos
   access: interno
   derived: true
+- id: cp2b-catalogo-variaveis-residuos
+  category: residuos-parametros
+  title: Catálogo versionado de variáveis e fontes de resíduos
+  what: Catálogo atualizado todo dia das variáveis de resíduos acompanhadas e das fontes de cada uma.
+  source: NIPE/CP2b (rotina automática)
+  geometry:
+  - tabela
+  - documento
+  unit: variável / fonte
+  coverage: Brasil e SP
+  period: Diário, desde 10/2026
+  format: CSV
+  origin:
+  - estudos
+  access: interno
+  derived: true
 - id: cp2b-monitor-literatura-parametros
   category: residuos-parametros
   title: Monitoramento da literatura de parâmetros de biogás
@@ -468,7 +484,7 @@ items:
   - tabela
   unit: fator / publicação
   coverage: Global
-  period: '2026'
+  period: Diário, semanal e mensal, desde 10/2026
   format: CSV; JSON
   origin:
   - estudos
@@ -1812,6 +1828,22 @@ items:
   access: sob_pedido
   derived: true
   license: CC BY 4.0
+- id: cp2b-biogas-news-watch
+  category: literatura-politicas
+  title: Acompanhamento de notícias do biogás
+  what: Notícias do setor de biogás e biometano reunidas e classificadas por tema.
+  source: NIPE/CP2b (rotina automática)
+  geometry:
+  - tabela
+  - documento
+  unit: fonte / evento
+  coverage: Brasil e SP
+  period: Desde 10/2026
+  format: Markdown; CSV
+  origin:
+  - estudos
+  access: interno
+  derived: true
 - id: cp2b-monitor-fontes-biometano
   category: literatura-politicas
   title: Monitoramento de fontes, projetos e regulação do biometano
@@ -1822,8 +1854,73 @@ items:
   - tabela
   unit: fonte / planta / evento
   coverage: SP e Brasil
-  period: 1999-2027
+  period: Diário, desde 10/2026
   format: CSV; JSON
+  origin:
+  - estudos
+  access: interno
+  derived: true
+- id: cp2b-pauta-semanal-sintese-quinzenal
+  category: literatura-politicas
+  title: Pauta semanal e síntese quinzenal do monitoramento
+  what: Resumo das rotinas para a reunião da semana e síntese quinzenal do que mudou no setor.
+  source: NIPE/CP2b (rotina automática)
+  geometry:
+  - tabela
+  - documento
+  unit: semana / quinzena
+  coverage: Brasil e SP
+  period: Semanal e quinzenal, desde 10/2026
+  format: Markdown; PPTX
+  origin:
+  - estudos
+  access: interno
+  derived: true
+- id: cp2b-radar-chamadas-periodicos
+  category: literatura-politicas
+  title: Radar de chamadas de periódicos
+  what: Chamadas de números especiais em periódicos de energia, resíduos, biomassa e geografia.
+  source: NIPE/CP2b (rotina automática)
+  geometry:
+  - tabela
+  - documento
+  unit: periódico / chamada
+  coverage: Mundo
+  period: Semanal, desde 10/2026
+  format: Markdown
+  origin:
+  - estudos
+  access: interno
+  derived: true
+- id: cp2b-radar-eventos-energia
+  category: literatura-politicas
+  title: Radar de eventos e chamadas do setor de energia
+  what: Congressos, editais e chamadas de bioenergia e transição energética, no Brasil e no exterior.
+  source: NIPE/CP2b (rotina automática)
+  geometry:
+  - tabela
+  - documento
+  unit: fonte / evento
+  coverage: Brasil e mundo
+  period: Semanal, desde 11/2026
+  format: Markdown
+  origin:
+  - estudos
+  access: interno
+  derived: true
+- id: cp2b-radar-biometano
+  category: literatura-politicas
+  title: Radar do biometano
+  what: Leitura diária de notícias, projetos de plantas, leilões e atos regulatórios do biometano e do
+    biogás.
+  source: NIPE/CP2b (rotina automática)
+  geometry:
+  - tabela
+  - documento
+  unit: fonte / evento
+  coverage: Brasil e SP
+  period: Diário, desde 10/2026
+  format: Markdown
   origin:
   - estudos
   access: interno
