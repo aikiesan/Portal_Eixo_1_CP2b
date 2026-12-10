@@ -5,14 +5,14 @@ pageTitle: Mapas do Essencial Geo
 pageDescription: 'Todas as pranchas que o Eixo 1 já fez no atlas Essencial Geo, por série: as publicadas,
   as em preparação e as reservadas para artigo.'
 headline: Mapas do Essencial Geo
-intro: As pranchas que já fizemos no atlas Essencial Geo, por série. As publicadas abrem no atlas com
-  arquivos e citação; as outras aparecem só pelo nome.
+intro: As pranchas que já fizemos no atlas Essencial Geo, por série. Aqui todas aparecem só pelo nome;
+  as publicadas trazem também o subtítulo e o recorte.
 updated: 10/12/2026
 atlasUrl: https://aikiesan.github.io/essencial-geo/
 statuses:
 - id: publicado
   label: Publicado
-  detail: No ar no atlas, com camadas, arquivos e citação.
+  detail: Já publicado no atlas Essencial Geo.
 - id: em_preparacao
   label: Em preparação
   detail: Pronto ou quase, com data marcada no calendário do atlas.
@@ -134,8 +134,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de São Paulo (SP)
   date: 17/10/2026
-  doi: 10.5281/zenodo.23450688
-  url: https://aikiesan.github.io/essencial-geo/mapas/001-estado-sao-paulo/
 - number: 2
   title: Rio de Janeiro
   series: brasil-estado-por-estado
@@ -143,8 +141,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Rio de Janeiro (RJ)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453091
-  url: https://aikiesan.github.io/essencial-geo/mapas/002-estado-rio-de-janeiro/
 - number: 3
   title: Minas Gerais
   series: brasil-estado-por-estado
@@ -152,8 +148,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Minas Gerais (MG)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453098
-  url: https://aikiesan.github.io/essencial-geo/mapas/003-estado-minas-gerais/
 - number: 4
   title: Espírito Santo
   series: brasil-estado-por-estado
@@ -161,8 +155,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Espírito Santo (ES)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453107
-  url: https://aikiesan.github.io/essencial-geo/mapas/004-estado-espirito-santo/
 - number: 5
   title: Paraná
   series: brasil-estado-por-estado
@@ -170,8 +162,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Paraná (PR)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453116
-  url: https://aikiesan.github.io/essencial-geo/mapas/005-estado-parana/
 - number: 6
   title: Santa Catarina
   series: brasil-estado-por-estado
@@ -179,8 +169,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Santa Catarina (SC)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453123
-  url: https://aikiesan.github.io/essencial-geo/mapas/006-estado-santa-catarina/
 - number: 7
   title: Rio Grande do Sul
   series: brasil-estado-por-estado
@@ -188,8 +176,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Rio Grande do Sul (RS)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453181
-  url: https://aikiesan.github.io/essencial-geo/mapas/007-estado-rio-grande-do-sul/
 - number: 8
   title: Mato Grosso do Sul
   series: brasil-estado-por-estado
@@ -197,8 +183,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Mato Grosso do Sul (MS)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453185
-  url: https://aikiesan.github.io/essencial-geo/mapas/008-estado-mato-grosso-do-sul/
 - number: 9
   title: Mato Grosso
   series: brasil-estado-por-estado
@@ -206,8 +190,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Mato Grosso (MT)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453197
-  url: https://aikiesan.github.io/essencial-geo/mapas/009-estado-mato-grosso/
 - number: 10
   title: Goiás
   series: brasil-estado-por-estado
@@ -215,8 +197,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Goiás (GO)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453211
-  url: https://aikiesan.github.io/essencial-geo/mapas/010-estado-goias/
 - number: 11
   title: Distrito Federal
   series: brasil-estado-por-estado
@@ -224,8 +204,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Distrito Federal (DF)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453222
-  url: https://aikiesan.github.io/essencial-geo/mapas/011-distrito-federal/
 - number: 12
   title: Bahia
   series: brasil-estado-por-estado
@@ -233,8 +211,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado da Bahia (BA)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453277
-  url: https://aikiesan.github.io/essencial-geo/mapas/012-estado-bahia/
 - number: 13
   title: Sergipe
   series: brasil-estado-por-estado
@@ -242,8 +218,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Sergipe (SE)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453285
-  url: https://aikiesan.github.io/essencial-geo/mapas/013-estado-sergipe/
 - number: 14
   title: Alagoas
   series: brasil-estado-por-estado
@@ -251,8 +225,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Alagoas (AL)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453291
-  url: https://aikiesan.github.io/essencial-geo/mapas/014-estado-alagoas/
 - number: 15
   title: Pernambuco
   series: brasil-estado-por-estado
@@ -260,8 +232,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Pernambuco (PE)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453310
-  url: https://aikiesan.github.io/essencial-geo/mapas/015-estado-pernambuco/
 - number: 16
   title: Paraíba
   series: brasil-estado-por-estado
@@ -269,8 +239,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado da Paraíba (PB)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453315
-  url: https://aikiesan.github.io/essencial-geo/mapas/016-estado-paraiba/
 - number: 17
   title: Rio Grande do Norte
   series: brasil-estado-por-estado
@@ -278,8 +246,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Rio Grande do Norte (RN)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453379
-  url: https://aikiesan.github.io/essencial-geo/mapas/017-estado-rio-grande-do-norte/
 - number: 18
   title: Ceará
   series: brasil-estado-por-estado
@@ -287,8 +253,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Ceará (CE)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453399
-  url: https://aikiesan.github.io/essencial-geo/mapas/018-estado-ceara/
 - number: 19
   title: Piauí
   series: brasil-estado-por-estado
@@ -296,8 +260,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Piauí (PI)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453422
-  url: https://aikiesan.github.io/essencial-geo/mapas/019-estado-piaui/
 - number: 20
   title: Maranhão
   series: brasil-estado-por-estado
@@ -305,8 +267,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Maranhão (MA)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453428
-  url: https://aikiesan.github.io/essencial-geo/mapas/020-estado-maranhao/
 - number: 21
   title: Tocantins
   series: brasil-estado-por-estado
@@ -314,8 +274,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Tocantins (TO)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453442
-  url: https://aikiesan.github.io/essencial-geo/mapas/021-estado-tocantins/
 - number: 22
   title: Pará
   series: brasil-estado-por-estado
@@ -323,8 +281,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Pará (PA)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453481
-  url: https://aikiesan.github.io/essencial-geo/mapas/022-estado-para/
 - number: 23
   title: Amapá
   series: brasil-estado-por-estado
@@ -332,8 +288,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Amapá (AP)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453491
-  url: https://aikiesan.github.io/essencial-geo/mapas/023-estado-amapa/
 - number: 24
   title: Amazonas
   series: brasil-estado-por-estado
@@ -341,8 +295,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Amazonas (AM)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453500
-  url: https://aikiesan.github.io/essencial-geo/mapas/024-estado-amazonas/
 - number: 25
   title: Roraima
   series: brasil-estado-por-estado
@@ -350,8 +302,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Roraima (RR)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453509
-  url: https://aikiesan.github.io/essencial-geo/mapas/025-estado-roraima/
 - number: 26
   title: Acre
   series: brasil-estado-por-estado
@@ -359,8 +309,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado do Acre (AC)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453517
-  url: https://aikiesan.github.io/essencial-geo/mapas/026-estado-acre/
 - number: 27
   title: Rondônia
   series: brasil-estado-por-estado
@@ -368,8 +316,6 @@ maps:
   subtitle: Divisão territorial e rodovias
   coverage: Estado de Rondônia (RO)
   date: 18/10/2026
-  doi: 10.5281/zenodo.23453581
-  url: https://aikiesan.github.io/essencial-geo/mapas/027-estado-rondonia/
 - number: 28
   title: Usinas de biogás
   series: bioenergia-sp
@@ -377,8 +323,6 @@ maps:
   subtitle: Onde o lixo e o esterco viram luz
   coverage: Estado de São Paulo (SP)
   date: 19/10/2026
-  doi: 10.5281/zenodo.23482137
-  url: https://aikiesan.github.io/essencial-geo/mapas/028-usinas-de-biogas-sp/
 - number: 29
   title: Rebanhos
   series: bioenergia-sp
@@ -386,8 +330,6 @@ maps:
   subtitle: Três rebanhos, três geografias
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23506048
-  url: https://aikiesan.github.io/essencial-geo/mapas/029-rebanhos-sp/
 - number: 30
   title: Cana-de-açúcar
   series: bioenergia-sp
@@ -395,8 +337,6 @@ maps:
   subtitle: Um mar verde sobre um quinto do estado
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23538956
-  url: https://aikiesan.github.io/essencial-geo/mapas/030-cana-de-acucar-sp/
 - number: 31
   title: Usinas e cana
   series: bioenergia-sp
@@ -404,8 +344,6 @@ maps:
   subtitle: A colheita que acende a rede
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23538990
-  url: https://aikiesan.github.io/essencial-geo/mapas/031-usinas-e-cana-sp/
 - number: 32
   title: Uso e cobertura da terra
   series: rmc
@@ -413,8 +351,6 @@ maps:
   subtitle: Entre a cana e a cidade, ilhas de mata
   coverage: Região Metropolitana de Campinas (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539003
-  url: https://aikiesan.github.io/essencial-geo/mapas/032-uso-da-terra-rmc/
 - number: 33
   title: Domicílios por km²
   series: rmc
@@ -422,8 +358,6 @@ maps:
   subtitle: Metade dos lares em 3,4 % do chão
   coverage: Região Metropolitana de Campinas (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539032
-  url: https://aikiesan.github.io/essencial-geo/mapas/033-domicilios-rmc/
 - number: 34
   title: Renda do responsável
   series: rmc
@@ -431,8 +365,6 @@ maps:
   subtitle: A renda desenha outra fronteira
   coverage: Região Metropolitana de Campinas (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539051
-  url: https://aikiesan.github.io/essencial-geo/mapas/034-renda-rmc/
 - number: 35
   title: APPs de Campinas
   series: rmc
@@ -440,8 +372,6 @@ maps:
   subtitle: Onde a água nasce, a mata falta
   coverage: Município de Campinas (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539297
-  url: https://aikiesan.github.io/essencial-geo/mapas/035-apps-campinas/
 - number: 36
   title: Bacias hidrográficas
   series: agua-sp
@@ -449,8 +379,6 @@ maps:
   subtitle: Vinte e duas casas para a mesma chuva
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539331
-  url: https://aikiesan.github.io/essencial-geo/mapas/036-bacias-hidrograficas-sp/
 - number: 37
   title: Rede de drenagem
   series: agua-sp
@@ -458,8 +386,6 @@ maps:
   subtitle: Os rios que dão as costas ao mar
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539351
-  url: https://aikiesan.github.io/essencial-geo/mapas/037-drenagem-sp/
 - number: 38
   title: Unidades de conservação
   series: agua-sp
@@ -467,8 +393,6 @@ maps:
   subtitle: Onde a floresta ainda guarda a nascente
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539373
-  url: https://aikiesan.github.io/essencial-geo/mapas/038-unidades-de-conservacao-sp/
 - number: 39
   title: Serra da Mantiqueira
   series: relevo
@@ -477,8 +401,6 @@ maps:
   coverage: Vale do Paraíba e Serra da Mantiqueira, entre Taubaté e Queluz (SP), com partes de Minas Gerais
     e do Rio de Janeiro
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539387
-  url: https://aikiesan.github.io/essencial-geo/mapas/039-serra-da-mantiqueira/
 - number: 40
   title: Serra do Mar
   series: relevo
@@ -487,8 +409,6 @@ maps:
   coverage: Baixada Santista, Serra do Mar e planalto paulistano, entre Mongaguá, Bertioga e São Paulo
     (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539548
-  url: https://aikiesan.github.io/essencial-geo/mapas/040-serra-do-mar/
 - number: 41
   title: Cuestas paulistas
   series: relevo
@@ -496,8 +416,6 @@ maps:
   subtitle: O degrau do basalto
   coverage: Centro do estado de São Paulo, entre Jaú, São Carlos, Piracicaba e Botucatu (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539565
-  url: https://aikiesan.github.io/essencial-geo/mapas/041-cuestas-paulistas/
 - number: 42
   title: Linhas de transmissão
   series: energia-eletrica
@@ -505,8 +423,6 @@ maps:
   subtitle: Os fios que costuram o país
   coverage: Brasil
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539594
-  url: https://aikiesan.github.io/essencial-geo/mapas/042-transmissao-brasil/
 - number: 43
   title: Usinas por fonte
   series: energia-eletrica
@@ -514,8 +430,6 @@ maps:
   subtitle: Água, vento, sol e fogo
   coverage: Brasil
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539628
-  url: https://aikiesan.github.io/essencial-geo/mapas/043-usinas-por-fonte-brasil/
 - number: 44
   title: Geração solar distribuída
   series: energia-eletrica
@@ -523,8 +437,6 @@ maps:
   subtitle: O sol que mora nos telhados
   coverage: Brasil
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539656
-  url: https://aikiesan.github.io/essencial-geo/mapas/044-geracao-solar-distribuida-brasil/
 - number: 45
   title: O tabuleiro agrícola
   series: agro-sp
@@ -532,8 +444,6 @@ maps:
   subtitle: Quase um quarto do estado é cana
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539779
-  url: https://aikiesan.github.io/essencial-geo/mapas/045-tabuleiro-agricola-sp/
 - number: 46
   title: 'Cana: 2008 × 2024'
   series: agro-sp
@@ -541,8 +451,6 @@ maps:
   subtitle: Em dezesseis anos, a mancha andou para o oeste
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539788
-  url: https://aikiesan.github.io/essencial-geo/mapas/046-cana-2008-2024-sp/
 - number: 47
   title: O cinturão da laranja
   series: agro-sp
@@ -550,8 +458,6 @@ maps:
   subtitle: O pomar no campo, o bagaço na fábrica
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539808
-  url: https://aikiesan.github.io/essencial-geo/mapas/047-laranja-sp/
 - number: 48
   title: Milho e soja
   series: agro-sp
@@ -559,8 +465,6 @@ maps:
   subtitle: A soja passou o milho, e a palha ficou no chão
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539833
-  url: https://aikiesan.github.io/essencial-geo/mapas/048-milho-e-soja-sp/
 - number: 49
   title: Lixo e esgoto
   series: agro-sp
@@ -568,8 +472,6 @@ maps:
   subtitle: A cidade também é lavoura de gás
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23539847
-  url: https://aikiesan.github.io/essencial-geo/mapas/049-lixo-e-esgoto-sp/
 - number: 50
   title: Biometano em SP
   series: agro-sp
@@ -581,8 +483,6 @@ maps:
   subtitle: A rede cobre a cidade; o campo fica na fossa
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540101
-  url: https://aikiesan.github.io/essencial-geo/mapas/051-esgoto-na-rede-sp/
 - number: 52
   title: Para onde vai o esgoto
   series: saneamento-sp
@@ -590,8 +490,6 @@ maps:
   subtitle: Rede na cidade, fossa no campo, rio na beira
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540120
-  url: https://aikiesan.github.io/essencial-geo/mapas/052-destino-do-esgoto-sp/
 - number: 53
   title: Lixo fora da coleta
   series: saneamento-sp
@@ -599,8 +497,6 @@ maps:
   subtitle: Onde o caminhão não passa, o lixo queima
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540155
-  url: https://aikiesan.github.io/essencial-geo/mapas/053-lixo-fora-da-coleta-sp/
 - number: 54
   title: Esgoto, rede e biometano
   series: saneamento-sp
@@ -608,7 +504,6 @@ maps:
   subtitle: O gás do lodo só existe onde o esgoto chega à estação
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/054-saneamento-e-biometano-sp/
 - number: 55
   title: Biometano por km² e por pessoa
   series: biogas-territorio-sp
@@ -616,7 +511,6 @@ maps:
   subtitle: O gás está onde a gente não está
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/055-densidade-do-biometano-sp/
 - number: 56
   title: Além da cana
   series: biogas-territorio-sp
@@ -624,7 +518,6 @@ maps:
   subtitle: Sem a cana, aparecem o milho, a granja e a cidade
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/056-alem-da-cana-sp/
 - number: 57
   title: Biometano e gasodutos
   series: biogas-territorio-sp
@@ -632,7 +525,6 @@ maps:
   subtitle: O gás do campo fica longe do cano
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/057-biometano-e-gasodutos-sp/
 - number: 58
   title: Biometano e rede elétrica
   series: biogas-territorio-sp
@@ -640,7 +532,6 @@ maps:
   subtitle: O fio chega mais perto do que o cano
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/058-biometano-e-rede-eletrica-sp/
 - number: 59
   title: Biogás em operação
   series: biogas-territorio-sp
@@ -648,7 +539,6 @@ maps:
   subtitle: Do potencial, o que já virou planta
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/059-biogas-em-operacao-sp/
 - number: 60
   title: Quanto ganha quem responde pela casa
   series: renda-solar-sp
@@ -656,8 +546,6 @@ maps:
   subtitle: O salário mínimo é a régua de um terço do estado
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540197
-  url: https://aikiesan.github.io/essencial-geo/mapas/060-renda-mediana-sp/
 - number: 61
   title: A renda na metrópole
   series: renda-solar-sp
@@ -665,8 +553,6 @@ maps:
   subtitle: Do Itaim Bibi ao Jardim Ângela, onze vezes
   coverage: Concentrações urbanas de São Paulo e de Santos (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540210
-  url: https://aikiesan.github.io/essencial-geo/mapas/061-renda-na-metropole-sp/
 - number: 62
   title: Renda e telhado solar
   series: renda-solar-sp
@@ -674,8 +560,6 @@ maps:
   subtitle: O sol dos telhados não segue o dinheiro
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540297
-  url: https://aikiesan.github.io/essencial-geo/mapas/062-renda-e-solar-sp/
 - number: 63
   title: Onde mora a gente
   series: gente-sp
@@ -683,8 +567,6 @@ maps:
   subtitle: Metade dos paulistas cabe em meio por cento do estado
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540311
-  url: https://aikiesan.github.io/essencial-geo/mapas/063-densidade-sp/
 - number: 64
   title: Idade e sexo
   series: gente-sp
@@ -692,8 +574,6 @@ maps:
   subtitle: O noroeste envelhece, a metrópole é jovem e os presídios são homens
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540341
-  url: https://aikiesan.github.io/essencial-geo/mapas/064-idade-e-sexo-sp/
 - number: 65
   title: Os de 60 anos ou mais
   series: gente-sp
@@ -701,8 +581,6 @@ maps:
   subtitle: Um em cada seis paulistas, e um em cada três nas cidades pequenas do noroeste
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540365
-  url: https://aikiesan.github.io/essencial-geo/mapas/065-idosos-sp/
 - number: 66
   title: Urbano e rural
   series: gente-sp
@@ -710,8 +588,6 @@ maps:
   subtitle: Três em cada cem paulistas moram no campo
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540400
-  url: https://aikiesan.github.io/essencial-geo/mapas/066-urbano-e-rural-sp/
 - number: 67
   title: Favelas e comunidades urbanas
   series: favelas-sp
@@ -719,8 +595,6 @@ maps:
   subtitle: Um em cada doze paulistas, quase todos na metrópole e no litoral
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540523
-  url: https://aikiesan.github.io/essencial-geo/mapas/067-favelas-sp/
 - number: 68
   title: As favelas da metrópole
   series: favelas-sp
@@ -728,8 +602,6 @@ maps:
   subtitle: Nas margens, nas encostas e nos mangues
   coverage: Grande São Paulo e Baixada Santista (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540535
-  url: https://aikiesan.github.io/essencial-geo/mapas/068-favelas-na-metropole-sp/
 - number: 69
   title: A rua da favela
   series: favelas-sp
@@ -737,8 +609,6 @@ maps:
   subtitle: 'Sem luz pública na porta: 15 % nas favelas paulistas, 9 % nas do país'
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540565
-  url: https://aikiesan.github.io/essencial-geo/mapas/069-entorno-das-favelas-sp/
 - number: 70
   title: Dentro e fora da favela
   series: favelas-sp
@@ -746,8 +616,6 @@ maps:
   subtitle: Na mesma cidade, dois quintos da renda
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540578
-  url: https://aikiesan.github.io/essencial-geo/mapas/070-dentro-e-fora-das-favelas-sp/
 - number: 71
   title: Ovos
   series: animal-sp
@@ -755,7 +623,6 @@ maps:
   subtitle: Um em cada cinco ovos paulistas sai de Bastos
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/071-ovos-sp/
 - number: 72
   title: Leite
   series: animal-sp
@@ -763,7 +630,6 @@ maps:
   subtitle: Em quase todo o estado, no menor volume da série
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/072-leite-sp/
 - number: 73
   title: Mel
   series: animal-sp
@@ -771,8 +637,6 @@ maps:
   subtitle: Mais que triplicou em dezesseis anos
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540586
-  url: https://aikiesan.github.io/essencial-geo/mapas/073-mel-sp/
 - number: 74
   title: Tilápia
   series: animal-sp
@@ -780,8 +644,6 @@ maps:
   subtitle: Quase todo peixe criado no estado é tilápia
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540703
-  url: https://aikiesan.github.io/essencial-geo/mapas/074-tilapia-sp/
 - number: 75
   title: O valor da produção animal
   series: animal-sp
@@ -789,8 +651,6 @@ maps:
   subtitle: O leite está em toda parte; o dinheiro, nos ovos
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  doi: 10.5281/zenodo.23540722
-  url: https://aikiesan.github.io/essencial-geo/mapas/075-producao-animal-sp/
 - number: 76
   title: A bioeconomia no emprego
   series: bioeconomia-sp
@@ -798,7 +658,6 @@ maps:
   subtitle: Um em cada quinze empregos formais vem da biomassa
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/076-bioeconomia-no-emprego-sp/
 - number: 77
   title: Que bioeconomia
   series: bioeconomia-sp
@@ -806,7 +665,6 @@ maps:
   subtitle: O campo lidera no interior e no Vale do Ribeira; a fábrica de alimentos, em volta das cidades
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/077-perfil-da-bioeconomia-sp/
 - number: 78
   title: As fábricas do resíduo orgânico
   series: bioeconomia-sp
@@ -814,7 +672,6 @@ maps:
   subtitle: 'Usinas, frigoríficos, laticínios, sucos e cervejarias: onde a indústria deixa resíduo orgânico'
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/078-industrias-do-residuo-organico-sp/
 - number: 79
   title: Onde a biomassa encontra a fábrica
   series: bioeconomia-sp
@@ -822,7 +679,6 @@ maps:
   subtitle: Os polos que já têm resíduo e indústria, e os que só têm um dos dois
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/079-biomassa-e-industria-sp/
 - number: 80
   title: Quem trata o resíduo
   series: bioeconomia-sp
@@ -830,7 +686,6 @@ maps:
   subtitle: O resíduo urbano está em toda parte; quem o trata, em poucos lugares
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/080-quem-trata-o-residuo-sp/
 - number: 81
   title: O nitrogênio dos dejetos
   series: nutrientes-sp
@@ -838,7 +693,6 @@ maps:
   subtitle: Meio milhão de toneladas por ano; em Bastos, três vezes o teto europeu
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/081-nitrogenio-dos-dejetos-sp/
 - number: 82
   title: O fósforo dos dejetos
   series: nutrientes-sp
@@ -846,7 +700,6 @@ maps:
   subtitle: Em 177 municípios, as granjas dão mais fósforo do que a colheita leva
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/082-fosforo-dos-dejetos-sp/
 - number: 83
   title: Dejetos e colheitas
   series: nutrientes-sp
@@ -854,7 +707,6 @@ maps:
   subtitle: O esterco confinado repõe 46% do fósforo que as colheitas levam, 25% do nitrogênio
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/083-dejetos-e-colheitas-sp/
 - number: 84
   title: O digestato do biogás
   series: nutrientes-sp
@@ -863,7 +715,6 @@ maps:
     por ano
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/084-digestato-do-biogas-sp/
 - number: 85
   title: Biometano a 30 km
   series: suprimento-sp
@@ -887,7 +738,6 @@ maps:
   subtitle: Toda usina de etanol solta um gás quase puro, que hoje vai para o ar
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/089-co2-das-dornas-sp/
 - number: 90
   title: O CO₂ do biogás
   series: carbono-sp
@@ -895,7 +745,6 @@ maps:
   subtitle: Para virar biometano, o biogás solta o CO₂, quase metade do volume
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/090-co2-do-biogas-sp/
 - number: 91
   title: Biogênico contra fóssil
   series: carbono-sp
@@ -903,7 +752,6 @@ maps:
   subtitle: Nas grandes fontes fixas do estado, metade do CO₂ vem da cana
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/091-co2-biogenico-e-fossil-sp/
 - number: 92
   title: O que o CO₂ poderia virar
   series: carbono-sp
@@ -911,7 +759,6 @@ maps:
   subtitle: Com hidrogênio verde, a cana renderia quase duas vezes o gás consumido no estado
   coverage: Estado de São Paulo (SP)
   date: 20/10/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/092-o-que-o-co2-pode-virar-sp/
 - number: 93
   title: O sol segue o canavial
   series: censo-cruzado-sp
@@ -991,7 +838,6 @@ maps:
   subtitle: Onde há mais canavial, o etanol pesa mais no que os postos vendem
   coverage: Estado de São Paulo (SP)
   date: 03/11/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/111-cana-no-tanque-sp/
 - number: 112
   title: O diesel que o biometano cobriria
   series: bioenergia-cruzada-sp
@@ -999,7 +845,6 @@ maps:
   subtitle: Em 300 municípios, o potencial de biometano passa, em energia, do diesel que os postos vendem
   coverage: Estado de São Paulo (SP)
   date: 03/11/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/112-diesel-que-o-biometano-cobriria-sp/
 - number: 113
   title: Eucalipto encostado na mata
   series: bioenergia-cruzada-sp
@@ -1007,7 +852,6 @@ maps:
   subtitle: Onde sobra mais vegetação nativa, mais madeira sai para o papel e a celulose
   coverage: Estado de São Paulo (SP)
   date: 03/11/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/113-eucalipto-encostado-na-mata-sp/
 - number: 114
   title: O esterco longe de quem aduba
   series: bioenergia-cruzada-sp
@@ -1015,7 +859,6 @@ maps:
   subtitle: Onde há mais boi por km², menos estabelecimentos usam adubo orgânico
   coverage: Estado de São Paulo (SP)
   date: 03/11/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/114-esterco-longe-de-quem-aduba-sp/
 - number: 115
   title: Pequenos, cheios de gás e sozinhos
   series: bioenergia-cruzada-sp
@@ -1024,7 +867,6 @@ maps:
     do gasoduto
   coverage: Estado de São Paulo (SP)
   date: 03/11/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/115-pequenos-longe-do-gas-sp/
 - number: 116
   title: O funil do biometano
   series: funil-sp
@@ -1052,7 +894,6 @@ maps:
   subtitle: O rebanho que pasta onde mora pouca gente
   coverage: Brasil
   date: 01/12/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/126-mais-boi-que-gente-brasil/
 - number: 127
   title: A eletricidade da biomassa
   series: biomassa-br
@@ -1060,7 +901,6 @@ maps:
   subtitle: O bagaço que acende a rede
   coverage: Brasil
   date: 02/12/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/127-eletricidade-da-biomassa-brasil/
 - number: 128
   title: A lavoura que manda
   series: biomassa-br
@@ -1068,7 +908,6 @@ maps:
   subtitle: A cultura de maior área em cada município
   coverage: Brasil
   date: 03/12/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/128-a-lavoura-que-manda-brasil/
 - number: 129
   title: Onde está o esterco
   series: biomassa-br
@@ -1076,7 +915,6 @@ maps:
   subtitle: Boi, porco e galinha na mesma conta
   coverage: Brasil
   date: 04/12/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/129-onde-esta-o-esterco-brasil/
 - number: 130
   title: A floresta que se planta
   series: biomassa-br
@@ -1084,7 +922,6 @@ maps:
   subtitle: Eucalipto no Cerrado, pínus no Sul
   coverage: Brasil
   date: 05/12/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/130-a-floresta-que-se-planta-brasil/
 - number: 131
   title: Lenha da mata ou plantada
   series: biomassa-br
@@ -1092,7 +929,6 @@ maps:
   subtitle: O Sul queima eucalipto; o Sertão, a mata
   coverage: Brasil
   date: 06/12/2026
-  url: https://aikiesan.github.io/essencial-geo/mapas/131-lenha-da-mata-ou-plantada-brasil/
 - number: 132
   title: O etanol muda de endereço
   series: etanol-br

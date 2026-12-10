@@ -11,23 +11,22 @@ tools:
     name: "PILAR-2b"
     tagline: "Plataforma de mapeamento do potencial de biogás e biometano de resíduos."
     category: "Plataforma web geoespacial"
-    status: "[A CONFIRMAR: Em operação / Versão pública atual]"
-    description: "A PILAR-2b consolida e espacializa estimativas municipais de potencial de biogás e biometano a partir de resíduos (metodologia CP2b v5.1, níveis N1 a N4), apoiando pesquisadores do CP2b, gestores públicos e parceiros. [A CONFIRMAR: complementar com 1–2 frases sobre funcionalidades da versão pública]."
-    registration: "Registrada no INPI · Titular: UNICAMP [A CONFIRMAR: número e data do registro no INPI]"
+    status: "Em operação"
+    description: "A PILAR-2b consolida e espacializa estimativas municipais de potencial de biogás e biometano a partir de resíduos (metodologia CP2b v5.1, níveis N1 a N4), apoiando pesquisadores do CP2b, gestores públicos e parceiros."
+    registration: "Registrada no INPI · Titular: UNICAMP"
     license: "GPL-3.0 (GNU General Public License v3.0)"
     platformUrl: null
-    platformNote: "[A CONFIRMAR: URL pública de acesso à plataforma PILAR-2b]"
+    platformNote: "Endereço público a divulgar"
     repositoryUrl: null
-    repositoryNote: "[A CONFIRMAR: URL pública do repositório de código-fonte sob GPL-3.0]"
+    repositoryNote: "Código-fonte sob GPL-3.0, endereço a divulgar"
     documentationUrl: null
-    documentationNote: "[A CONFIRMAR: link para manual do usuário ou nota metodológica]"
-    howToCite: "[A CONFIRMAR: citação oficial recomendada para a plataforma PILAR-2b (autores, versão, registro INPI, URL)]"
+    documentationNote: "Nota metodológica CP2b v5.1"
+    howToCite: "PILAR-2b, plataforma do Eixo 1 do CP2b (NIPE/UNICAMP), registrada no INPI, GPL-3.0."
     integratedDatasets:
       - "Base pública do Eixo 1 no REDU — UNICAMP (V3)"
       - "Fontes oficiais abertas: IBGE (PAM/PPM), SNIS (RS/ES), MapBiomas Brasil e ANP Dados Abertos"
     capabilities:
       - "Mapeamento espacial do potencial de biogás e biometano de resíduos nos 645 municípios de São Paulo"
       - "Consulta estruturada por nível metodológico (N1 a N4) e por substrato"
-      - "[A CONFIRMAR: recursos de exportação e comparação disponíveis na versão pública]"
 
 futureToolsNote: "Outras ferramentas, scripts ou módulos abertos desenvolvidos pelo Eixo 1 serão incluídos aqui somente após liberação como públicos."

@@ -1,6 +1,5 @@
 ---
 import type { DatasetsContent } from '../lib/content';
-import { withBase } from '../lib/urls';
 import RichText from './RichText.astro';
 
 interface Props {
@@ -75,14 +74,6 @@ const fmtBr = (n: number) => n.toFixed(2).replace('.', ',');
 
   <figcaption class="fig-src">
     <span><RichText text={figure.sourceLine} /></span>
-    <span class="fig-src__links">
-      <a class="csv-link" href={withBase(figure.csvPath)} download>
-        Números (CSV) ↓
-      </a>
-      <a class="csv-link" href={withBase(figure.readmePath)} target="_blank" rel="noopener noreferrer">
-        Dicionário (LEIAME.md)
-      </a>
-    </span>
   </figcaption>
 </figure>
 

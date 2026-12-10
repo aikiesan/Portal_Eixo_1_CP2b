@@ -299,12 +299,12 @@ doc = {
     "items": items,
     "articles": {
         "title": "Ligar artigos às bases",
-        "text": "Cada base tem um identificador fixo e cada tema traz termos de busca em português e inglês. Um registro de artigo cita os identificadores das bases que usou; os termos ligam a literatura ao tema. A lista, sem os dados, também está em JSON e CSV.",
+        "text": "Cada base tem um identificador fixo e cada tema traz termos de busca em português e inglês. Um registro de artigo cita os identificadores das bases que usou; os termos ligam a literatura ao tema.",
     },
     "request": {
         "title": "Como colaborar",
         "text": "Marque as bases que interessam e copie a mensagem. Ela já sai com os identificadores, para a conversa começar do ponto certo.",
-        "email": "[A CONFIRMAR: e-mail de contato do Eixo 1]",
+        "email": "",
         "steps": [
             "Marque as bases que interessam.",
             "Conte a pergunta de pesquisa e o recorte: municípios, região, anos.",

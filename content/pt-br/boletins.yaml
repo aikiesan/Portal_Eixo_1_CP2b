@@ -11,7 +11,7 @@
 
 pageTitle: "Boletins"
 pageDescription: "Série mensal de 12 boletins de uma página planejada para 2027 (em preparação), escrita por alunos e pesquisadores do CP2b com revisão do Eixo 1 e validação da equipe de comunicação."
-intro: "Proposta da série mensal de boletins de uma página do Eixo 1 para 2027: uma pergunta do setor, um mapa ou figura com CSV público, quatro parágrafos curtos, fonte declarada e depósito na comunidade CP2b no Zenodo (CC BY)."
+intro: "Proposta da série mensal de boletins de uma página do Eixo 1 para 2027: uma pergunta do setor, um mapa ou figura, quatro parágrafos curtos, fonte declarada e depósito na comunidade CP2b no Zenodo (CC BY)."
 editorialNotice: "Status da série: todos os 12 boletins de 2027 estão em preparação e sem texto publicado. A grade de março a dezembro reflete os títulos provisórios articulados aos abstracts do III BBC Brazil (prazo 31/03/2027), sujeitos à validação conjunta com a equipe de comunicação do CP2b e à confirmação de autoria."
 seriesRule: "Regra de publicação: apenas bases públicas (PILAR-2b / CP2b v5.1, REDU V3, ANP Dados Abertos, ANEEL, IBGE, SNIS, CETESB e MapBiomas). Cada boletim receberá DOI próprio na comunidade CP2b no Zenodo (licença CC BY) somente após revisão técnica, checagem das regras do JBB e validação institucional."
 
@@ -24,22 +24,20 @@ demoBulletin:
   tema: "Resíduos e metodologia [EXEMPLO]"
   titulo: "[EXEMPLO] Por que o potencial logístico (N4) de SP é 75% menor que o teórico?"
   pergunta: "[EXEMPLO] Por que estudos diferentes anunciam potenciais tão distintos para São Paulo — e o que se perde entre o potencial teórico (N1) e o disponível com restrição logística (N4)?"
-  autores: "[EXEMPLO] [A CONFIRMAR: Aluno(a) autor(a) do CP2b] · Revisão técnica: Lucas Nakamura Cerejo e Prof. Rubens Lamparelli · Validação editorial: Equipe de Comunicação do CP2b"
-  fonteDados: "PILAR-2b / CP2b v5.1 (24/09/2026); bases primárias públicas IBGE (PAM/PPM 2024), SNIS (2022) e UNICA (2020/21). [A CONFIRMAR: DOI do REDU V3]"
+  autores: "[EXEMPLO] Aluno(a) autor(a) do CP2b · Revisão técnica: Lucas Nakamura Cerejo e Prof. Rubens Lamparelli · Validação editorial: Equipe de Comunicação do CP2b"
+  fonteDados: "PILAR-2b / CP2b v5.1 (24/09/2026); bases primárias públicas IBGE (PAM/PPM 2024), SNIS (2022) e UNICA (2020/21)."
   dataPublicacao: "[EXEMPLO] — modelo demonstrativo, não publicado"
   zenodoDoi: null
-  zenodoNote: "Ainda não atribuído — [A CONFIRMAR: DOI na comunidade CP2b no Zenodo (licença CC BY 4.0) após publicação oficial]"
+  zenodoNote: "Ainda não atribuído."
   figura:
     titulo: "Cascata de potencial de biogás N1 → N4 em São Paulo (PILAR-2b / CP2b v5.1)"
-    descricao: "[EXEMPLO] Espaço reservado para o mapa (SIRGAS 2000 / EPSG:4674) ou figura principal do boletim, sempre acompanhado do arquivo CSV com os números exatos."
-    csvPath: "/data/figuras/fig01_cascata_n1_n4_sp.csv"
-    csvLabel: "Números da figura (CSV)"
+    descricao: "[EXEMPLO] Espaço reservado para o mapa (SIRGAS 2000 / EPSG:4674) ou figura principal do boletim."
     sourceLine: "Fonte: PILAR-2b / CP2b v5.1 (24/09/2026), 645 municípios de São Paulo."
   paragrafos:
     - "[EXEMPLO — Parágrafo 1 · Contexto e pergunta] Estimativas de potencial de biogás para o Estado de São Paulo variam amplamente conforme o recorte metodológico adotado. Para oferecer uma base comum aos demais eixos do CP2b e a gestores públicos, a PILAR-2b (CP2b v5.1) decompõe o potencial em quatro níveis sucessivos (N1 a N4), aplicando filtros físicos, de usos concorrentes e de logística."
     - "[EXEMPLO — Parágrafo 2 · O que a figura mostra] No cenário central (med), a soma dos 645 municípios paulistas parte de 23,64 bilhões Nm³ CH₄/ano no nível teórico (N1), cai para 15,21 bilhões no nível técnico (N2) e 7,00 bilhões no disponível (N3), chegando a 5,97 bilhões Nm³ CH₄/ano no nível logístico (N4) — uma redução acumulada de 74,7%."
     - "[EXEMPLO — Parágrafo 3 · Metodologia e limites] Em biometano equivalente, o N4 central corresponde a 6,16 bilhões Nm³/ano (6,158 bilhões Nm³/ano, faixa min–max de 1,94 a 16,06 bilhões Nm³/ano) e já desconta 0,229 bilhão Nm³ CH₄/ano de uso existente de biogás. Como referência de escala, a produção realizada registrada na ANP Dados Abertos (acumulado nov./2025 a out./2026, extração em 23/11/2026) corresponde a ~1,2% desse potencial N4 de biometano."
-    - "[EXEMPLO — Parágrafo 4 · Como acessar e usar] Os números desta figura podem ser baixados diretamente em CSV nesta página e explorados por município na plataforma PILAR-2b. Quando publicado em versão definitiva, cada boletim receberá DOI permanente na comunidade CP2b no Zenodo sob licença CC BY."
+    - "[EXEMPLO — Parágrafo 4 · Como acessar e usar] Os números desta figura podem ser explorados por município na plataforma PILAR-2b. Quando publicado em versão definitiva, cada boletim receberá DOI permanente na comunidade CP2b no Zenodo sob licença CC BY."
 
 calendar2027:
   - numero: "01"
@@ -50,8 +48,8 @@ calendar2027:
     tema: "Ciclo do biogás"
     titulo: "Ecossistema do biogás: do resíduo ao uso final"
     pergunta: "Como os resíduos agropecuários, da cana e urbanos se conectam a biogás, biometano, energia, digestato e CO₂ biogênico?"
-    autores: "[A CONFIRMAR: autores do Boletim 01 · Eixo 1]"
-    fonteDados: "Taxonomia de substratos da PILAR-2b / CP2b v5.1 e materiais educativos abertos do CP2b [A CONFIRMAR]"
+    autores: "Eixo 1 do CP2b"
+    fonteDados: "Taxonomia de substratos da PILAR-2b / CP2b v5.1 e materiais educativos abertos do CP2b"
     dataPublicacao: "Previsto para janeiro/2027 (em preparação)"
     zenodoDoi: null
     zenodoNote: "A atribuir na comunidade CP2b no Zenodo após publicação"
@@ -66,7 +64,7 @@ calendar2027:
     tema: "Mercado e aproveitamento"
     titulo: "Quanto do potencial de biometano de SP já virou realidade? (atualização)"
     pergunta: "Qual percentual do potencial N4 de biometano de São Paulo já está efetivamente realizado segundo a ANP?"
-    autores: "Prof. Rubens Lamparelli [A CONFIRMAR: coautoria da atualização]"
+    autores: "Prof. Rubens Lamparelli"
     fonteDados: "PILAR-2b / CP2b v5.1 (cenário med: 6,158 bi Nm³/ano) e ANP Dados Abertos (~1,2% no acumulado nov./2025 a out./2026; extração de 23/11/2026)"
     dataPublicacao: "Previsto para fevereiro/2027 (em preparação)"
     zenodoDoi: null
@@ -82,7 +80,7 @@ calendar2027:
     tema: "Cascata N1→N4 e território"
     titulo: "Potencial de biometano espacialmente explícito: do teórico ao disponível, e onde ele está"
     pergunta: "Quanto se perde do potencial teórico (N1) ao logístico (N4) em São Paulo e quais municípios concentram a oferta viável?"
-    autores: "Lucas Nakamura Cerejo e Prof. Rubens Lamparelli [A CONFIRMAR]"
+    autores: "Lucas Nakamura Cerejo e Prof. Rubens Lamparelli"
     fonteDados: "PILAR-2b / CP2b v5.1 (REDU V3) e malha municipal do IBGE (cascata N1→N4 + mapa municipal)"
     dataPublicacao: "Previsto para março/2027 (em preparação)"
     zenodoDoi: null
@@ -98,7 +96,7 @@ calendar2027:
     tema: "Produção e capacidade ANP"
     titulo: "Mercado de biometano em SP: produção, capacidade e ociosidade"
     pergunta: "Como evoluem a produção mensal, a capacidade autorizada e a ociosidade das plantas de biometano em São Paulo frente ao Brasil?"
-    autores: "Lucas Nakamura Cerejo e coautoria CP2b [A CONFIRMAR]"
+    autores: "Lucas Nakamura Cerejo e coautoria CP2b"
     fonteDados: "ANP Dados Abertos (séries públicas de produção e capacidade) e PILAR-2b / CP2b v5.1"
     dataPublicacao: "Previsto para abril/2027 (em preparação)"
     zenodoDoi: null
@@ -114,7 +112,7 @@ calendar2027:
     tema: "Substratos sucroenergéticos"
     titulo: "Vinhaça: quanto biogás e onde"
     pergunta: "Quanto biogás e biometano a vinhaça da cana-de-açúcar pode gerar em São Paulo e em quais municípios ela se concentra?"
-    autores: "Grupo autor do CP2b [A CONFIRMAR]"
+    autores: "Grupo autor do CP2b"
     fonteDados: "PILAR-2b / CP2b v5.1 (potencial N4 da vinhaça por município)"
     dataPublicacao: "Previsto para maio/2027 (em preparação)"
     zenodoDoi: null
@@ -130,8 +128,8 @@ calendar2027:
     tema: "Plantas e geração distribuída"
     titulo: "Biogás descentralizado: plantas existentes e GD a biogás em SP"
     pergunta: "Onde estão as plantas existentes e a geração distribuída a biogás em São Paulo e como o estado se compara ao restante do país?"
-    autores: "Grupo autor do CP2b e Lucas Nakamura Cerejo [A CONFIRMAR]"
-    fonteDados: "ANEEL (Geração Distribuída) e ANP Dados Abertos, compilados na PILAR-2b [A CONFIRMAR: base pública complementar de ACV]"
+    autores: "Grupo autor do CP2b e Lucas Nakamura Cerejo"
+    fonteDados: "ANEEL (Geração Distribuída) e ANP Dados Abertos, compilados na PILAR-2b"
     dataPublicacao: "Previsto para junho/2027 (em preparação)"
     zenodoDoi: null
     zenodoNote: "A atribuir na comunidade CP2b no Zenodo após publicação"
@@ -146,7 +144,7 @@ calendar2027:
     tema: "Impacto social e resiliência"
     titulo: "Botijão e biogás: consumo de GLP P13 e potencial local"
     pergunta: "Onde municípios paulistas com maior dependência de GLP P13 coincidem com alto potencial local de biogás (N4)?"
-    autores: "Grupo autor do CP2b e Lucas Nakamura Cerejo [A CONFIRMAR]"
+    autores: "Grupo autor do CP2b e Lucas Nakamura Cerejo"
     fonteDados: "ANP Dados Abertos (vendas municipais de GLP 2024), PILAR-2b / CP2b v5.1 e IBGE (Censo 2022)"
     dataPublicacao: "Previsto para julho/2027 (em preparação)"
     zenodoDoi: null
@@ -162,8 +160,8 @@ calendar2027:
     tema: "Codigestão e relação C:N"
     titulo: "Codigestão e lignocelulósicos: equilíbrio C:N e o peso da palha"
     pergunta: "Em quais municípios a combinação de substratos equilibra a relação C:N e qual é o peso da palha de cana na codigestão?"
-    autores: "Lucas Nakamura Cerejo e coautoria CP2b [A CONFIRMAR]"
-    fonteDados: "PILAR-2b / CP2b v5.1 e pacote público de codigestão [A CONFIRMAR: embargo e atualização sobre v5.1]"
+    autores: "Lucas Nakamura Cerejo e coautoria CP2b"
+    fonteDados: "PILAR-2b / CP2b v5.1 e pacote público de codigestão"
     dataPublicacao: "Previsto para agosto/2027 (em preparação)"
     zenodoDoi: null
     zenodoNote: "A atribuir na comunidade CP2b no Zenodo após publicação"
@@ -178,8 +176,8 @@ calendar2027:
     tema: "Infraestrutura e rede de gás"
     titulo: "Planejamento energético e rede de gás: usinas e gasodutos"
     pergunta: "Como o potencial municipal e as plantas públicas se distribuem em relação à infraestrutura pública de gasodutos em São Paulo?"
-    autores: "Grupo autor do CP2b [A CONFIRMAR]"
-    fonteDados: "Plantas públicas ANP/ANEEL (PILAR-2b), gasodutos públicos (MapBiomas) e cadastro público de usinas [A CONFIRMAR: ANP/RenovaBio]"
+    autores: "Grupo autor do CP2b"
+    fonteDados: "Plantas públicas ANP/ANEEL (PILAR-2b), gasodutos públicos (MapBiomas) e cadastro público de usinas"
     dataPublicacao: "Previsto para setembro/2027 (em preparação)"
     zenodoDoi: null
     zenodoNote: "A atribuir na comunidade CP2b no Zenodo após publicação"
@@ -194,8 +192,8 @@ calendar2027:
     tema: "Saneamento e resíduos urbanos"
     titulo: "Planejamento municipal com biogás: RSU orgânico e lodo de esgoto"
     pergunta: "Quanto biogás os municípios paulistas podem gerar a partir do RSU orgânico e do lodo de esgoto já coletados?"
-    autores: "Lucas Nakamura Cerejo e grupo autor do CP2b [A CONFIRMAR]"
-    fonteDados: "PILAR-2b / CP2b v5.1 (setor urbano, base SNIS) e inventário público de resíduos da CETESB [A CONFIRMAR]"
+    autores: "Lucas Nakamura Cerejo e grupo autor do CP2b"
+    fonteDados: "PILAR-2b / CP2b v5.1 (setor urbano, base SNIS) e inventário público de resíduos da CETESB"
     dataPublicacao: "Previsto para outubro/2027 (em preparação)"
     zenodoDoi: null
     zenodoNote: "A atribuir na comunidade CP2b no Zenodo após publicação"
@@ -210,8 +208,8 @@ calendar2027:
     tema: "Coprodutos e rotas de valorização"
     titulo: "Digestato ou biochar"
     pergunta: "Como diferentes rotas de aproveitamento de coprodutos (digestato e biochar) ampliam a sustentabilidade da cadeia do biogás?"
-    autores: "Grupo autor do CP2b [A CONFIRMAR]"
-    fonteDados: "PILAR-2b / CP2b v5.1 (ponto de partida N4) e base pública complementar [A CONFIRMAR: a definir pelo grupo]"
+    autores: "Grupo autor do CP2b"
+    fonteDados: "PILAR-2b / CP2b v5.1 (ponto de partida N4) e base pública complementar"
     dataPublicacao: "Previsto para novembro/2027 (em preparação)"
     zenodoDoi: null
     zenodoNote: "A atribuir na comunidade CP2b no Zenodo após publicação"
@@ -226,8 +224,8 @@ calendar2027:
     tema: "Síntese energética e e-metano"
     titulo: "Planejamento energético e e-metano"
     pergunta: "Qual o papel do CO₂ biogênico da cadeia do biogás e do etanol na produção de e-metano no planejamento energético paulista?"
-    autores: "Grupo autor do CP2b [A CONFIRMAR]"
-    fonteDados: "Bases públicas do planejamento energético e mapa de síntese [A CONFIRMAR: publicação prévia do artigo de referência]"
+    autores: "Grupo autor do CP2b"
+    fonteDados: "Bases públicas do planejamento energético e mapa de síntese"
     dataPublicacao: "Previsto para dezembro/2027 (em preparação)"
     zenodoDoi: null
     zenodoNote: "A atribuir na comunidade CP2b no Zenodo após publicação"

@@ -34,10 +34,7 @@ const pad = (n: number) => String(n).padStart(3, '0');
       <div class="acervo-top__copy">
         <h1 id="mapas-titulo">{data.headline}</h1>
         <p class="acervo-top__lede">{data.intro}</p>
-        <div class="mapas-actions">
-          <a class="btn btn--dark" href="#lista">Ver os {total} mapas</a>
-          <a class="mapas-atlas" href={data.atlasUrl} rel="noopener">Abrir o atlas</a>
-        </div>
+        <a class="btn btn--dark" href="#lista">Ver os {total} mapas</a>
       </div>
 
       <dl class="acervo-levels" aria-label="Mapas por situação">
@@ -126,7 +123,7 @@ const pad = (n: number) => String(n).padStart(3, '0');
 
                 <div class="acervo-row__main">
                   <h4 class="acervo-row__title">
-                    {m.url ? <a href={m.url} rel="noopener">{m.title}</a> : m.title}
+                    {m.title}
                   </h4>
                   {m.subtitle && <p class="acervo-row__what">{m.subtitle}</p>}
                 </div>
@@ -134,7 +131,6 @@ const pad = (n: number) => String(n).padStart(3, '0');
                 <dl class="acervo-row__facts">
                   {m.coverage && <div><dt>Recorte</dt><dd>{m.coverage}</dd></div>}
                   {m.date && <div><dt>Publicado</dt><dd>{m.date}</dd></div>}
-                  {m.doi && <div><dt>DOI</dt><dd><a href={`https://doi.org/${m.doi}`} rel="noopener">{m.doi}</a></dd></div>}
                 </dl>
 
                 <p class={`acervo-tag acervo-tag--${TONE[m.status]}`}>{label[m.status]}</p>

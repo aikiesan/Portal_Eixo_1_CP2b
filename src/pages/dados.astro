@@ -112,21 +112,6 @@ const data = getDatasetsContent(locale);
                 </div>
                 <h3 class="dataset-card__title"><RichText text={dataset.title} /></h3>
               </div>
-
-              <div>
-                {dataset.downloadUrl ? (
-                  <a
-                    class="btn btn--dark btn--sm"
-                    href={dataset.downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t(locale, 'datasetDownload')} ↗
-                  </a>
-                ) : (
-                  <span class="badge badge--warn">{t(locale, 'linkPending')}</span>
-                )}
-              </div>
             </div>
 
             <p class="dataset-card__summary"><RichText text={dataset.summary} /></p>
@@ -159,10 +144,6 @@ const data = getDatasetsContent(locale);
               <div class="meta-item">
                 <dt>{t(locale, 'datasetDoi')}</dt>
                 <dd><RichText text={dataset.doi} /></dd>
-              </div>
-              <div class="meta-item">
-                <dt>{t(locale, 'datasetDownload')}</dt>
-                <dd><RichText text={dataset.downloadNote} /></dd>
               </div>
             </dl>
 

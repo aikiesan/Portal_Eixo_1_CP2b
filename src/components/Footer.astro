@@ -29,7 +29,7 @@ const { site } = Astro.props;
               </a>
             ) : (
               <span>
-                {item.label}: <RichText text={item.note || '[A CONFIRMAR]'} />
+                {item.note ? <>{item.label}: <RichText text={item.note} /></> : item.label}
               </span>
             )}
           </li>

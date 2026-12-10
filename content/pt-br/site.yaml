@@ -6,11 +6,11 @@ portalWordmark: "eixo 1 · cp2b"
 tagline: "Dados públicos, plataforma PILAR-2b, boletins e síntese de 2026 do Eixo 1 do CP2b (NIPE/UNICAMP)."
 centerName: "Centro Paulista de Estudos em Biogás e Bioprodutos"
 centerAcronym: "CP2b"
-axisName: "Eixo 1 — [A CONFIRMAR: título oficial completo do Eixo 1 no CP2b]"
+axisName: "Eixo 1 do CP2b"
 institution: "NIPE/UNICAMP"
 repositoryUrl: "https://github.com/aikiesan/Portal_Eixo_1_CP2b"
 statusLabel: "Versão em validação interna"
-statusNotice: "Deploy desligado (somente manual). Itens marcados com [A CONFIRMAR] ou [EXEMPLO] aguardam validação da diretoria e da equipe de comunicação do CP2b."
+statusNotice: "Portal em validação com a diretoria e a equipe de comunicação do CP2b. Itens marcados com [EXEMPLO] são ilustrativos."
 identityNote: "Identidade visual provisória (sistema data_BEPE com acento isolado em src/styles/tokens.css), sem logo oficial do CP2b nesta etapa."
 englishEnabled: false
 
@@ -18,7 +18,7 @@ navigation:
   - label: "Início"
     href: "/"
     description: "Visão geral do Eixo 1, resumo de 2026, indicadores públicos e equipe"
-  - label: "Dados e downloads"
+  - label: "Dados"
     href: "/dados/"
     description: "Catálogo público (REDU V3, PILAR-2b, ANP, IBGE, SNIS, MapBiomas) e cascata N1–N4"
   - label: "Acervo"
@@ -41,8 +41,8 @@ navigation:
     description: "Proposta em validação com a diretoria e a equipe de comunicação do CP2b"
 
 footer:
-  acknowledgment: "Eixo 1 do Centro Paulista de Estudos em Biogás e Bioprodutos (CP2b) · NIPE/UNICAMP · Apoio FAPESP ([A CONFIRMAR: número do processo FAPESP do CP2b e texto padrão de agradecimento institucional])."
-  contactLine: "Coordenação: Prof. Rubens Lamparelli · Pesquisador responsável pelo portal: Lucas Nakamura Cerejo (pós-doutorando FAPESP — NIPE/UNICAMP) · Contato: [A CONFIRMAR: e-mail institucional]."
+  acknowledgment: "Eixo 1 do Centro Paulista de Estudos em Biogás e Bioprodutos (CP2b) · NIPE/UNICAMP · Apoio FAPESP."
+  contactLine: "Coordenação: Prof. Rubens Lamparelli · Pesquisador responsável pelo portal: Lucas Nakamura Cerejo (pós-doutorando FAPESP — NIPE/UNICAMP)."
   links:
     - label: "Site oficial do CP2b"
       url: "https://cp2b.unicamp.br/"
@@ -54,9 +54,6 @@ footer:
       url: "https://www.linkedin.com/company/centro-paulista-de-estudos-em-biog%C3%A1s-e-bioprodutos-cp2b/posts/?feedView=all"
     - label: "Spotify (Podcast do CP2b)"
       url: "https://open.spotify.com/show/4TiFNi6N2BZiokWvGpaZnb"
-    - label: "Repositório REDU — UNICAMP (V3)"
-      url: null
-      note: "[A CONFIRMAR: URL e DOI do depósito REDU V3]"
     - label: "ANP — Dados Abertos de Biometano"
       url: "https://www.gov.br/anp/pt-br/assuntos/producao-e-fornecimento-de-biocombustiveis/biometano"
     - label: "Repositório deste portal no GitHub"

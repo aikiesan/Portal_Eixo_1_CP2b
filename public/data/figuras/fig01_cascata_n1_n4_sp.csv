@@ -1,5 +1,0 @@
-nivel,descricao,ch4_min_nm3_ano,ch4_med_nm3_ano,ch4_max_nm3_ano,biometano_eq_med_nm3_ano,retencao_n1_med_frac,versao_metodo
-N1,Potencial teórico (645 municípios de SP; 17 substratos),11609823025.49,23642553363.18,42997417307.17,,1.0000,CP2b v5.1 (24/09/2026)
-N2,Potencial técnico (após coleta/recuperação),6636022979.78,15207558097.98,29834306935.63,,0.6432,CP2b v5.1 (24/09/2026)
-N3,Potencial disponível (após usos concorrentes e desconto de uso existente U),2821914337.49,7001868463.62,16410644135.84,7220676853.11,0.2962,CP2b v5.1 (24/09/2026)
-N4,Potencial logístico (após restrição espacial FL e sazonalidade FS),1882577068.87,5971705062.31,15576853642.44,6158320845.51,0.2526,CP2b v5.1 (24/09/2026)

@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RichText from '../components/RichText.astro';
 import { getAcervoContent } from '../lib/content';
-import { withBase } from '../lib/urls';
 import '../styles/acervo.css';
 
 const locale = 'pt-br';
@@ -27,7 +25,7 @@ const groups = data.categories
   .filter((g) => g.items.length > 0);
 
 const maxGroup = Math.max(...groups.map((g) => g.items.length));
-const hasEmail = !data.request.email.startsWith('[');
+const hasEmail = data.request.email.includes('@');
 ---
 
 <BaseLayout title={data.pageTitle} description={data.pageDescription} locale={locale}>
@@ -182,7 +180,7 @@ const hasEmail = !data.request.email.startsWith('[');
         <ol class="acervo-steps">
           {data.request.steps.map((step) => <li>{step}</li>)}
         </ol>
-        <p class="acervo-request__mail">Contato: <RichText text={data.request.email} /></p>
+        {hasEmail && <p class="acervo-request__mail">Contato: {data.request.email}</p>}
       </div>
 
       <div class="acervo-draft">
@@ -205,10 +203,6 @@ const hasEmail = !data.request.email.startsWith('[');
       <div>
         <h2 id="artigos-titulo" class="acervo-h2">{data.articles.title}</h2>
         <p>{data.articles.text}</p>
-        <p class="acervo-articles__links">
-          <a href={withBase('/acervo.json')} download>Lista em JSON</a>
-          <a href={withBase('/acervo.csv')} download>Lista em CSV</a>
-        </p>
       </div>
       <figure class="acervo-code">
         <figcaption>Um registro de artigo que cita bases do acervo</figcaption>
