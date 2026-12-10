@@ -598,6 +598,81 @@ const TeamSchema = z.object({
   ),
 });
 
+// Acervo de dados: inventário de tudo o que o Eixo 1 guarda (PILAR-2b e
+// Essencial Geo). Cada item declara fonte e nível de acesso; nenhum item
+// aponta para resultado interno de cálculo.
+const AcervoAccessSchema = z.enum(['aberto', 'sob_pedido', 'interno']);
+const AcervoOriginSchema = z.enum(['pilar-2b', 'essencial-geo', 'estudos']);
+
+const AcervoCategorySchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  articleTerms: z.array(z.string().min(1)).min(2),
+  articleTermsEn: z.array(z.string().min(1)).min(2),
+});
+
+const AcervoItemSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  category: z.string().min(1),
+  title: z.string().min(1),
+  what: z.string().min(1),
+  source: z.string().min(1),
+  geometry: z.array(z.enum(['ponto', 'linha', 'polígono', 'raster', 'tabela', 'documento'])).min(1),
+  unit: z.string().min(1),
+  coverage: z.string().min(1),
+  period: z.string().min(1),
+  format: z.string().min(1),
+  license: z.string().min(1).optional(),
+  origin: z.array(AcervoOriginSchema).min(1),
+  access: AcervoAccessSchema,
+  derived: z.boolean().default(false),
+});
+
+const AcervoSchema = z
+  .object({
+    pageTitle: z.string().min(1),
+    pageDescription: z.string().min(1),
+    headline: z.string().min(1),
+    intro: z.string().min(1),
+    updated: z.string().min(1),
+    accessLevels: z.array(
+      z.object({ id: AcervoAccessSchema, label: z.string().min(1), detail: z.string().min(1) })
+    ),
+    origins: z.array(
+      z.object({
+        id: AcervoOriginSchema,
+        label: z.string().min(1),
+        detail: z.string().min(1),
+      })
+    ),
+    categories: z.array(AcervoCategorySchema).min(1),
+    items: z.array(AcervoItemSchema).min(1),
+    articles: z.object({
+      title: z.string().min(1),
+      text: z.string().min(1),
+    }),
+    request: z.object({
+      title: z.string().min(1),
+      text: z.string().min(1),
+      email: z.string().min(1),
+      steps: z.array(z.string().min(1)).min(1),
+    }),
+  })
+  .superRefine((data, ctx) => {
+    const ids = new Set(data.categories.map((c) => c.id));
+    data.items.forEach((item, i) => {
+      if (!ids.has(item.category)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['items', i, 'category'],
+          message: `categoria "${item.category}" não existe em categories`,
+        });
+      }
+    });
+  });
+
+export type AcervoContent = z.infer<typeof AcervoSchema>;
 export type SiteContent = z.infer<typeof SiteSchema>;
 export type HomeContent = z.infer<typeof HomeSchema>;
 export type DatasetsContent = z.infer<typeof DatasetsSchema>;
@@ -631,3 +706,6 @@ export const getCommunicationPlanContent = (locale: Locale = DEFAULT_LOCALE) =>
 
 export const getTeamContent = (locale: Locale = DEFAULT_LOCALE) =>
   loadYamlFile(locale, 'team.yaml', TeamSchema);
+
+export const getAcervoContent = (locale: Locale = DEFAULT_LOCALE) =>
+  loadYamlFile(locale, 'acervo.yaml', AcervoSchema);

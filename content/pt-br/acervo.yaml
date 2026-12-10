@@ -1,0 +1,1676 @@
+# Acervo de dados do Eixo 1 — gerado do inventário conferido de 10/12/2026
+# (INVENTARIO_DADOS_CONFERIDO_2026-12-10.csv). Pode ser editado à mão.
+# Regras: sem caminho local, sem base com dado pessoal, sem cálculo do Data_Biogas.
+# access: aberto | sob_pedido | interno   origin: pilar-2b | essencial-geo | estudos
+
+pageTitle: Acervo de dados
+pageDescription: Todas as bases de dados que o Eixo 1 do CP2b reúne sobre biomassa, resíduos, biogás,
+  energia e território, organizadas por tema e prontas para pedido.
+headline: Acervo de dados do Eixo 1
+intro: Tudo o que reunimos sobre biomassa, resíduos, biogás, energia e território. Escolha as bases e
+  peça o recorte.
+updated: 10/12/2026
+accessLevels:
+- id: aberto
+  label: Aberto
+  detail: Fonte pública oficial. Indicamos a origem e entregamos o recorte já padronizado.
+- id: sob_pedido
+  label: Sob pedido
+  detail: Base processada pelo Eixo 1. Enviamos o recorte depois do pedido, com citação.
+- id: interno
+  label: Uso interno
+  detail: Em artigo ou sob contrato. Não sai do grupo, mas cabe parceria.
+origins:
+- id: pilar-2b
+  label: PILAR-2b
+  detail: Plataforma de potencial de biogás
+- id: essencial-geo
+  label: Essencial Geo
+  detail: Atlas cartográfico e acervo de dados brutos
+- id: estudos
+  label: Estudos do grupo
+  detail: Projetos de pesquisa do Eixo 1
+categories:
+- id: potencial-biogas
+  title: Potencial de biogás e biometano
+  summary: Quanto metano os resíduos de cada município podem gerar, do teórico ao logístico.
+  articleTerms:
+  - potencial de biogás
+  - potencial de biometano
+  - digestão anaeróbia
+  - codigestão
+  - aproveitamento energético de resíduos
+  articleTermsEn:
+  - biogas potential
+  - biomethane potential
+  - anaerobic digestion
+  - anaerobic co-digestion
+  - waste-to-energy
+- id: residuos-parametros
+  title: Resíduos e parâmetros de conversão
+  summary: 'Caracterização dos substratos: BMP, sólidos voláteis, C:N e fatores de disponibilidade.'
+  articleTerms:
+  - caracterização de substratos
+  - potencial bioquímico de metano
+  - sólidos voláteis
+  - razão C:N
+  - resíduos agroindustriais
+  articleTermsEn:
+  - substrate characterization
+  - biochemical methane potential
+  - volatile solids
+  - C/N ratio
+  - agro-industrial residues
+- id: plantas-instalacoes
+  title: Plantas e instalações
+  summary: Onde estão as usinas de biogás, biometano, etanol, biodiesel e a geração a biomassa.
+  articleTerms:
+  - usina de biometano
+  - geração distribuída a biogás
+  - usina sucroenergética
+  - biodiesel
+  - RenovaBio
+  articleTermsEn:
+  - biomethane plant
+  - distributed biogas generation
+  - sugarcane mill
+  - biodiesel plant
+  - biofuel certification
+- id: infraestrutura-energia
+  title: Infraestrutura de energia e gás
+  summary: Gasodutos, pontos de entrega, linhas de transmissão, subestações e qualidade da rede.
+  articleTerms:
+  - rede de gasodutos
+  - injeção de biometano
+  - linhas de transmissão
+  - capacidade de conexão
+  - qualidade do fornecimento
+  articleTermsEn:
+  - gas pipeline network
+  - biomethane grid injection
+  - power transmission
+  - grid hosting capacity
+  - electricity reliability
+- id: mercado-energia
+  title: Mercado, preços e consumo de energia
+  summary: Preços de combustíveis, GLP, balanços energéticos e tarifa social.
+  articleTerms:
+  - preço de combustíveis
+  - GLP
+  - balanço energético
+  - pobreza energética
+  - tarifa social
+  articleTermsEn:
+  - fuel prices
+  - LPG
+  - energy balance
+  - energy poverty
+  - social electricity tariff
+- id: agropecuaria
+  title: Agropecuária e silvicultura
+  summary: Produção agrícola, rebanhos, abate, moagem de cana e base florestal por município.
+  articleTerms:
+  - produção agrícola municipal
+  - efetivo de rebanhos
+  - moagem de cana
+  - silvicultura
+  - dejetos animais
+  articleTermsEn:
+  - municipal crop production
+  - livestock herds
+  - sugarcane crushing
+  - forestry
+  - livestock manure
+- id: uso-da-terra
+  title: Uso da terra e mudança de uso
+  summary: Cobertura da terra, pastagem, segunda safra e transições de uso ao longo do tempo.
+  articleTerms:
+  - mudança de uso da terra
+  - mudança indireta de uso da terra
+  - vigor de pastagem
+  - segunda safra
+  - matriz de transição
+  articleTermsEn:
+  - land use change
+  - indirect land use change
+  - pasture vigor
+  - double cropping
+  - land transition matrix
+- id: saneamento-residuos
+  title: Saneamento e resíduos urbanos
+  summary: Resíduos sólidos, esgoto, aterros e estações de tratamento.
+  articleTerms:
+  - resíduos sólidos urbanos
+  - tratamento de esgoto
+  - lodo de esgoto
+  - aterro sanitário
+  - saneamento básico
+  articleTermsEn:
+  - municipal solid waste
+  - wastewater treatment
+  - sewage sludge
+  - landfill gas
+  - sanitation indicators
+- id: logistica
+  title: Logística e transporte
+  summary: Malha viária, alcance de caminhão, frete, frota e exportações.
+  articleTerms:
+  - logística de biomassa
+  - raio de coleta
+  - custo de frete
+  - frota veicular
+  - exportações agrícolas
+  articleTermsEn:
+  - biomass logistics
+  - feedstock collection radius
+  - freight cost
+  - vehicle fleet
+  - agricultural exports
+- id: ambiente-clima
+  title: Ambiente, água e clima
+  summary: Áreas protegidas, hidrografia, relevo, queimadas e risco climático.
+  articleTerms:
+  - unidades de conservação
+  - recursos hídricos
+  - focos de queimada
+  - risco climático
+  - modelo digital de elevação
+  articleTermsEn:
+  - protected areas
+  - water resources
+  - wildfire hotspots
+  - climate risk
+  - digital elevation model
+- id: populacao-territorio
+  title: População, renda e trabalho
+  summary: Censo por setor, favelas, emprego formal e estudos de transição energética justa.
+  articleTerms:
+  - censo demográfico
+  - desigualdade socioespacial
+  - favelas e comunidades urbanas
+  - emprego na bioeconomia
+  - transição energética justa
+  articleTermsEn:
+  - census tract data
+  - socio-spatial inequality
+  - informal settlements
+  - bioeconomy employment
+  - just energy transition
+- id: limites
+  title: Limites e recortes territoriais
+  summary: Malhas de municípios, regiões, setores censitários e áreas de ponderação.
+  articleTerms:
+  - malha municipal
+  - regiões geográficas intermediárias
+  - setores censitários
+  - áreas de ponderação
+  - base cartográfica
+  articleTermsEn:
+  - municipal boundaries
+  - intermediate geographic regions
+  - census tracts
+  - weighting areas
+  - cartographic base
+- id: literatura-politicas
+  title: Literatura, políticas e redes
+  summary: Referências científicas, marcos legais do biometano, atlas e redes de pesquisa.
+  articleTerms:
+  - mandato do biometano
+  - Combustível do Futuro
+  - política energética
+  - revisão de literatura
+  - redes de pesquisa
+  articleTermsEn:
+  - biomethane mandate
+  - fuel policy
+  - energy policy
+  - literature review
+  - research networks
+items:
+- id: essencial-carbono-nutrientes-sp
+  category: potencial-biogas
+  title: Estimativas derivadas de carbono biogênico e nutrientes (N, P2O5) de dejetos e digestato
+  what: Tabelas de fluxo de N e P em dejetos e digestato por município em SP (645 mun., 30 coeficientes)
+    e estimativas de carbono biogênico em usinas.
+  source: NIPE/CP2b; IPCC; IPNI; MWPS
+  geometry:
+  - tabela
+  unit: município / usina
+  coverage: SP
+  period: 2024-2026
+  format: CSV
+  origin:
+  - essencial-geo
+  access: sob_pedido
+  derived: true
+  license: CC BY 4.0
+- id: cp2b-totais-sp-mg-verificacao
+  category: potencial-biogas
+  title: Planilhas e séries de verificação para artigos (SP 645 e MG 853)
+  what: Planilhas consolidadas de verificação por município e região intermediária para artigos de SP
+    (645 mun.) e MG (853 mun.) e reconciliação de espectro de estimativas.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: município / RGINT
+  coverage: SP e MG
+  period: 2023-2026
+  format: XLSX; CSV; JSON
+  origin:
+  - pilar-2b
+  access: sob_pedido
+  derived: true
+  license: GPL-3.0
+- id: cp2b-potencial-sp-mg-2023
+  category: potencial-biogas
+  title: Potencial de biogás por fluxo de resíduo (SP e MG, 2023)
+  what: Inventário municipal de potencial teórico, prático e energético de biogás por substrato em SP
+    (5.769 linhas, 645 mun.) e MG (7.866 linhas, 853 mun.).
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: município x substrato
+  coverage: SP e MG
+  period: '2023'
+  format: CSV; Parquet
+  origin:
+  - pilar-2b
+  access: sob_pedido
+  derived: true
+  license: GPL-3.0 / CC BY 4.0
+- id: cp2b-reconciliacao-atlas-fde-biogram
+  category: potencial-biogas
+  title: Reconciliação Atlas SP x cascata FDE, IEA BioGRAM 1.2, bacias de aterro e incerteza
+  what: Tabelas de reconciliação metodológica entre Atlas Bioenergia SP (2020), cascata FDE e áreas BioGRAM,
+    além de análise de incerteza Monte Carlo/Sobol, 265 sítios de oportunidade, 40 bacias de aterro (379
+    mun.), corredores verdes (6) e nutrientes de digestato.
+  source: NIPE/CP2b; IEA Bioenergy
+  geometry:
+  - tabela
+  - polígono
+  unit: estado / município / região
+  coverage: SP e Brasil
+  period: 2020-2026
+  format: CSV; XLSX; GeoJSON
+  origin:
+  - pilar-2b
+  access: sob_pedido
+  derived: true
+  license: GPL-3.0 / CC BY 4.0
+- id: cnpq-renata-codigestao-sp-mg
+  category: potencial-biogas
+  title: Tipologia bioquímica e configurações de codigestão (SP e MG)
+  what: Indicadores municipais de sólidos voláteis, razão C:N molar e índice de Shannon para 1.498 municípios
+    (SP+MG), com 141 configurações elegíveis e 8 selecionadas.
+  source: NIPE/CP2b (Chamada CNPq)
+  geometry:
+  - tabela
+  unit: município / configuração
+  coverage: SP e MG
+  period: '2026'
+  format: CSV; XLSX
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+- id: cp2b-potencial-ofertas-usinas-sp
+  category: potencial-biogas
+  title: Nós de oferta e modelo de localização de usinas SP (pranchas 050, 085-088, 116-122)
+  what: Base espacial privada de 3.600 nós de oferta (29.032 registros), 1.087 candidatos, matriz de distâncias
+    e cenários de localização em SP.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - ponto
+  - tabela
+  unit: nó de oferta / candidato
+  coverage: SP
+  period: 2023-2026
+  format: Parquet; CSV; GPKG
+  origin:
+  - essencial-geo
+  access: interno
+  derived: true
+- id: cp2b-potencial-v51-niveis-fl
+  category: potencial-biogas
+  title: Potencial CP2b v5.1 (níveis N1-N4 e fator de localização FL)
+  what: Estimativas municipais de potencial de metano nos níveis N1 a N4 (32.895 linhas) e alocação espacial
+    FL por substrato e cenário (18.216 linhas).
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: município x substrato
+  coverage: SP
+  period: '2023'
+  format: CSV; Parquet
+  origin:
+  - pilar-2b
+  access: interno
+  derived: true
+  license: Reservado até publicação
+- id: cp2b-corpus-bmp-e-validacao-literatura
+  category: residuos-parametros
+  title: Corpus BMP experimental (73 ensaios) e validação com literatura (Scopus)
+  what: Compilação de ensaios de potencial bioquímico de metano (73 linhas) e tabelas de recalibração/validação
+    de fatores SAF e parâmetros técnicos contra 28 artigos Scopus.
+  source: NIPE/CP2b; Scopus
+  geometry:
+  - tabela
+  unit: ensaio / estudo
+  coverage: Global / SP
+  period: 2002-2026
+  format: CSV; IPYNB
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+- id: understanding-biogas-grafo-cana
+  category: residuos-parametros
+  title: Grafo de rotas tecnológicas da cana-de-açúcar e bioprodutos
+  what: Grafo estruturado de rotas tecnológicas, processos e bioprodutos da cadeia da cana com 341 nós
+    e 223 arestas e fatores documentados.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: nó / aresta tecnológica
+  coverage: Brasil / SP
+  period: '2026'
+  format: JSON; Markdown
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+- id: cp2b-parametros-canonicos-feedstocks
+  category: residuos-parametros
+  title: Parâmetros canônicos de substratos (feedstocks.yaml, BMP, TS/VS, FDE)
+  what: Catálogo canônico de resíduos e parâmetros físico-químicos (BMP, TS, VS, C:N, cinética, FC/FCo/FS/FL/FDE)
+    usados pelo backend e calculadora.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: resíduo / fluxo
+  coverage: Brasil / Literatura
+  period: 1991-2026
+  format: YAML; CSV; JSON; XLSX
+  origin:
+  - pilar-2b
+  access: sob_pedido
+  derived: true
+  license: GPL-3.0
+- id: aneel-gd-unidades-biogas-br
+  category: plantas-instalacoes
+  title: ANEEL GD — Geração Distribuída (base nacional e recorte biogás)
+  what: Registro nacional completo de geração distribuída (~447.276 linhas no CSV compactado) e recortes
+    de unidades a biogás (529 unidades em out/2026 no essencial-geo; 546 no Pilar-2b-limpo).
+  source: ANEEL (SISGD)
+  geometry:
+  - tabela
+  unit: unidade consumidora / município
+  coverage: Brasil
+  period: '2026'
+  format: CSV (zipado com extensão .csv)
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: aneel-siga-geracao-br
+  category: plantas-instalacoes
+  title: ANEEL SIGA — Empreendimentos de Geração Outorgada
+  what: Cadastro nacional de usinas de geração elétrica outorgadas/em operação por fonte e combustível
+    (25.045 empreendimentos no cache mais recente; 24.767 na cópia anterior).
+  source: ANEEL (SIGA)
+  geometry:
+  - tabela
+  unit: empreendimento (CEG)
+  coverage: Brasil
+  period: '2026'
+  format: CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: anp-renovabio-cbios
+  category: plantas-instalacoes
+  title: ANP RenovaBio — Produtores certificados e notas de eficiência
+  what: Certificados da produção eficiente de biocombustíveis (553 válidos, 1.092 cancelados/suspensos,
+    32 anulados na cópia principal; 542 válidos em raw/anp).
+  source: ANP (RenovaBio)
+  geometry:
+  - tabela
+  unit: unidade produtora / certificado
+  coverage: Brasil
+  period: '2026'
+  format: XLSX
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: anp-etanol-plantas-producao
+  category: plantas-instalacoes
+  title: ANP — Capacidade e produção de etanol por usina e matéria-prima
+  what: 'Capacidade diária de etanol anidro/hidratado por usina (2018-2020: 12.801 linhas; 2021-2026:
+    24.498 linhas), matéria-prima processada (3.653) e produção por UF (1.803).'
+  source: ANP (Dados Abertos)
+  geometry:
+  - tabela
+  unit: usina / UF x mês
+  coverage: Brasil
+  period: 2018-2026
+  format: CSV; ZIP
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: anp-biodiesel-plantas-producao
+  category: plantas-instalacoes
+  title: ANP — Capacidade, produção, matéria-prima e vendas de biodiesel
+  what: Capacidade mensal por planta (5.750 reg.), matéria-prima por região/UF (7.010), produção (585)
+    e vendas (1.949).
+  source: ANP (Dados Abertos)
+  geometry:
+  - tabela
+  unit: planta / UF x mês
+  coverage: Brasil
+  period: 2017-2026
+  format: CSV; ZIP
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: anp-biometano-plantas-producao
+  category: plantas-instalacoes
+  title: ANP — Plantas de biometano, capacidade autorizada e produção mensal
+  what: Série mensal por planta (594 reg. até 08/2026 no Project Twin Registry; 511 reg. até 04/2026 no
+    Pilar-2b-limpo) e produção estadual mensal (276/237 reg., 2020-2026) de 20 plantas autorizadas.
+  source: ANP (Dados Abertos)
+  geometry:
+  - tabela
+  unit: planta / UF x mês
+  coverage: Brasil
+  period: 2020-2026
+  format: CSV; ZIP
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: conab-usinas-etanol-acucar-2025
+  category: plantas-instalacoes
+  title: CONAB — Unidades produtoras de etanol e açúcar ativas (2025)
+  what: Camada vetorial pontual de usinas de etanol e açúcar ativas no Brasil.
+  source: CONAB
+  geometry:
+  - ponto
+  unit: usina
+  coverage: Brasil
+  period: '2025'
+  format: SHP (ZIP); GeoJSON
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: mapbiomas-infra-plantas-br
+  category: plantas-instalacoes
+  title: MapBiomas Infraestrutura — Plantas de bioenergia e frigoríficos (Brasil)
+  what: 'Camadas pontuais MapBiomas 10.1: usinas biogás (543), UTE biomassa (627), etanol (397), biodiesel
+    (64) e frigoríficos (207); legado SP tem 428/425 plantas.'
+  source: MapBiomas (Coleção 10.1)
+  geometry:
+  - ponto
+  unit: planta
+  coverage: Brasil
+  period: 2024-2025
+  format: SHP
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: CC BY 4.0 (MapBiomas)
+- id: cp2b-avaliacao-49-plantas-sp
+  category: plantas-instalacoes
+  title: Amostra de 49 plantas de biogás SP para classificação visual por imagem
+  what: Lista georreferenciada de 49 plantas de biogás em SP usada na interface de avaliação visual de
+    instalações.
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - ponto
+  unit: planta
+  coverage: SP
+  period: '2025'
+  format: CSV
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+- id: essencial-instalacoes-biomassa-br
+  category: plantas-instalacoes
+  title: Cadastro consolidado de instalações de biomassa e bioenergia do Brasil
+  what: Base georreferenciada de 2.361 instalações em 13 famílias (laticínios 881, frigoríficos 419, cana
+    379, UTE biomassa 224, biogás 221, biodiesel 74, biometano 64, etanol milho 57, celulose 22, outras
+    20).
+  source: NIPE/CP2b + ANEEL + ANP + EPE + MAPA SIF
+  geometry:
+  - ponto
+  unit: instalação
+  coverage: Brasil
+  period: '2026'
+  format: CSV; GPKG
+  origin:
+  - essencial-geo
+  access: sob_pedido
+  derived: true
+  license: CC BY 4.0
+- id: databogas-unidades-sp-crosswalk
+  category: plantas-instalacoes
+  title: Cadastro de unidades de biogás, biometano, aterros e usinas de etanol (SP)
+  what: Cadastro curado de 432 unidades em SP com nome, tipo, situação e posição, ligado aos registros
+    da ANP, da ANEEL e da CETESB.
+  source: NIPE/CP2b + ANP + ANEEL + CETESB
+  geometry:
+  - ponto
+  - tabela
+  unit: unidade
+  coverage: SP
+  period: '2026'
+  format: CSV; GeoJSON
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+  license: CC BY 4.0
+- id: aneel-qualidade-continuidade-tensao-bdgd
+  category: infraestrutura-energia
+  title: ANEEL — Continuidade (DEC/FEC 2020-2029), conformidade de tensão e BDGD CERIM 2025
+  what: Bases nacionais em Parquet de continuidade DEC/FEC (8.797.337 linhas), conformidade de tensão
+    (5.835.779 linhas), atributos/limites, tabela conjunto-município (42.699) e GPKG BDGD CERIM.
+  source: ANEEL (Dados Abertos)
+  geometry:
+  - tabela
+  - polígono
+  unit: conjunto elétrico / município
+  coverage: 'Brasil (BDGD: SP/CERIM)'
+  period: 2020-2025
+  format: Parquet; CSV; GPKG
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: anp-isimp-gasodutos-instalacoes
+  category: infraestrutura-energia
+  title: ANP i-SIMP — Gasodutos, instalações, capacidade e produtos registrados
+  what: Planilhas oficiais ANP i-SIMP de gasodutos, capacidade de instalações e produtos movimentados.
+  source: ANP (i-SIMP)
+  geometry:
+  - tabela
+  unit: instalação / duto
+  coverage: Brasil
+  period: '2026'
+  format: XLSX
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: arsesp-rto-gas-documentos-wms
+  category: infraestrutura-energia
+  title: ARSESP / Comgás / Necta / DataGeo — Notas técnicas 5ª RTO, concessões e extração de investimentos
+  what: Acervo documental de revisões tarifárias, contratos de concessão, chamada pública Comgás 2024
+    e metadados WMS DataGeo/GeoSampa, além de tabela estruturada de 15 investimentos.
+  source: ARSESP; Comgás; Necta; DataGeo
+  geometry:
+  - tabela
+  - documento
+  unit: distribuidora / concessão
+  coverage: SP
+  period: 2019-2026
+  format: PDF; CSV; XML/WMS
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos / Acesso Público
+- id: epe-webmap-infra-energia
+  category: infraestrutura-energia
+  title: EPE WebMap — Camadas vetoriais de infraestrutura energética
+  what: Exportações JSON das camadas 6, 19, 29, 30 e 109 do WebMap da EPE (linhas, subestações, dutos
+    e usinas).
+  source: EPE (WebMap)
+  geometry:
+  - ponto
+  - linha
+  unit: instalação / trecho
+  coverage: Brasil
+  period: 2025-2026
+  format: JSON
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: seade-distribuidoras-energia-sp
+  category: infraestrutura-energia
+  title: GeoSEADE — Áreas de concessão das distribuidoras de energia elétrica em SP
+  what: Polígonos das áreas de atuação das distribuidoras de eletricidade no Estado de São Paulo.
+  source: Fundação SEADE / ARSESP
+  geometry:
+  - polígono
+  unit: concessão
+  coverage: SP
+  period: '2020'
+  format: SHP (ZIP)
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos SP
+- id: mapbiomas-infra-rede-eletrica-gas-br
+  category: infraestrutura-energia
+  title: MapBiomas Infraestrutura — Rede elétrica (SE/LT) e rede de gás natural/biometano (BR)
+  what: Camadas vetoriais de subestações (780), linhas de transmissão (1.712), gasodutos de transporte
+    (56), distribuição (19), escoamento (282), pontos de entrega (184), compressão (33) e UPGNs (16).
+  source: MapBiomas / EPE
+  geometry:
+  - ponto
+  - linha
+  unit: instalação / trecho
+  coverage: Brasil
+  period: 2024-2025
+  format: SHP; GeoJSON
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: CC BY 4.0 (MapBiomas)
+- id: ons-geracao-horaria-usina-2015-2025
+  category: infraestrutura-energia
+  title: ONS — Geração horária por usina (2015-2025) e balanço por subsistema
+  what: Série horária por usina em Parquet (2015-2025, 55 arquivos, ~48M+ linhas, 464,8 MB) mais balanço
+    de energia, EAR diário (2015-2025) e intercâmbio nacional (2025) no cache.
+  source: ONS (Dados Abertos)
+  geometry:
+  - tabela
+  unit: usina x hora / subsistema
+  coverage: Brasil
+  period: 2015-2025
+  format: Parquet; CSV; PDF
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos ONS
+- id: ons-sp-capacidade-remanescente
+  category: infraestrutura-energia
+  title: ONS — Capacidade remanescente de conexão por barramento em SP
+  what: Tabela extraída de nota técnica ONS com 89 barramentos em SP e capacidade remanescente em MW.
+  source: ONS
+  geometry:
+  - tabela
+  unit: barramento / subestação
+  coverage: SP
+  period: '2026'
+  format: CSV
+  origin:
+  - essencial-geo
+  access: interno
+  derived: true
+- id: aneel-tsee-cde-sp
+  category: mercado-energia
+  title: ANEEL — Tarifa Social (TSEE) e subsídios da Conta de Desenvolvimento Energético (CDE)
+  what: Registros mensais de beneficiários e subsídios TSEE/CDE em SP (fev-mai/2026, ~3.013-3.762 linhas/mês)
+    e base completa CDE SP mar/2026 (8.159 linhas).
+  source: ANEEL (Dados Abertos)
+  geometry:
+  - tabela
+  unit: município x distribuidora
+  coverage: SP
+  period: '2026'
+  format: CSV
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: anp-postos-gnv-sp
+  category: mercado-energia
+  title: ANP — Cadastro de postos revendedores com GNV em SP
+  what: Lista de 126 postos revendedores autorizados com GNV no Estado de São Paulo (endereço comercial/CNPJ).
+  source: ANP
+  geometry:
+  - tabela
+  unit: posto revendedor
+  coverage: SP
+  period: '2026'
+  format: CSV
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: anp-precos-vendas-combustiveis
+  category: mercado-energia
+  title: ANP — Preços mensais de combustíveis por município (2013-2026) e vendas por UF (1990-2026)
+  what: Levantamento mensal de preços por município (2013-2026 em 5 planilhas, ~403.895 linhas) e vendas
+    mensais de combustíveis em m3 por UF (1990-2026, 95.256 linhas).
+  source: ANP (Dados Abertos)
+  geometry:
+  - tabela
+  unit: município / UF x mês
+  coverage: Brasil
+  period: 1990-2026
+  format: XLSX; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: epe-ben-anexos
+  category: mercado-energia
+  title: EPE — Balanço Energético Nacional (BEN anexos selecionados)
+  what: Planilhas oficiais do Balanço Energético Nacional (anexo 1, capítulo 5 e capítulo 8).
+  source: EPE
+  geometry:
+  - tabela
+  unit: nacional / setor
+  coverage: Brasil
+  period: não informado
+  format: XLSX
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: semil-anuario-energetico-beesp
+  category: mercado-energia
+  title: SEMIL-SP — Anuário Energético por Município e Balanço Energético (BEESP 2025)
+  what: Publicações estaduais de energia por município (ano-base 2024) e recorte tabular de eletricidade.
+  source: SEMIL (Governo de SP)
+  geometry:
+  - tabela
+  - documento
+  unit: município / estado
+  coverage: SP
+  period: 2024-2025
+  format: PDF; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos SP
+- id: conab-series-graos-cana-custos
+  category: agropecuaria
+  title: CONAB — Séries históricas de grãos, cana, café e custos de produção por UF
+  what: Séries estaduais de área, produtividade e produção de grãos e cana (2008-2024 e séries longas
+    em XLSX) e planilhas de custo de produção.
+  source: CONAB
+  geometry:
+  - tabela
+  unit: UF x cultura x safra
+  coverage: Brasil
+  period: 2008-2024
+  format: CSV; XLSX
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: ibge-pam-1612-1613-2008-2025
+  category: agropecuaria
+  title: IBGE PAM — Lavouras temporárias e permanentes (1612, 1613, 5457, 839, 1000, 1001)
+  what: 'Série municipal nacional 2008-2024 (long: 472.107 linhas) + preliminar SIDRA 2025 + recorte grãos
+    2023-2025 e laranja SP.'
+  source: IBGE (SIDRA)
+  geometry:
+  - tabela
+  unit: município x cultura x ano
+  coverage: Brasil
+  period: 2008-2025
+  format: XLSX; CSV; JSON
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: ibge-abate-trimestral-1997-2026
+  category: agropecuaria
+  title: IBGE Pesquisa Trimestral do Abate de Animais (tabelas 1092, 1093, 1094)
+  what: Abate de bovinos, suínos e aves por tipo de inspeção para Brasil (1997-2026) e UFs (2015-2026).
+  source: IBGE (SIDRA)
+  geometry:
+  - tabela
+  unit: Brasil / UF x trimestre
+  coverage: Brasil
+  period: 1997-2026
+  format: JSON
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: ibge-pevs-silvicultura-snif-1986-2025
+  category: agropecuaria
+  title: IBGE PEVS e SNIF — Extração vegetal, silvicultura e indústria de base florestal
+  what: Séries municipais/estaduais PEVS (tabelas 289, 291, 5930; 1986-2025) e recortes SNIF PEVS (1994-2024,
+    10.629 linhas) e PIA florestal (2005-2024, 3.415 linhas).
+  source: IBGE; Serviço Florestal Brasileiro (SNIF)
+  geometry:
+  - tabela
+  unit: município / UF x produto x ano
+  coverage: Brasil
+  period: 1986-2025
+  format: JSON; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE / SFB)
+- id: ibge-ppm-rebanhos-aquicultura-2008-2025
+  category: agropecuaria
+  title: IBGE PPM — Efetivo de rebanhos, produção animal e aquicultura (3939, 74, 3940, 94, 95)
+  what: Séries municipais nacionais de rebanhos (3939), produção de origem animal (74), aquicultura (3940),
+    vacas ordenhadas (94) e ovinos (95) de 2008 a 2025.
+  source: IBGE (SIDRA)
+  geometry:
+  - tabela
+  unit: município x espécie x ano
+  coverage: Brasil
+  period: 2008-2025
+  format: XLSX; JSON; CSV
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: mapa-sapcana-moagem-mensal
+  category: agropecuaria
+  title: MAPA SAPCana — Moagem de cana, açúcar e etanol por unidade
+  what: Acompanhamento mensal da produção sucroenergética por unidade industrial nas safras 2023/24, 2024/25
+    e 2025/26 (36 planilhas) mais série UF.
+  source: MAPA (SAPCana)
+  geometry:
+  - tabela
+  unit: usina / UF x mês
+  coverage: Brasil
+  period: 2023-2026
+  format: XLS; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: unica-cana-area-uf-2008-2018
+  category: agropecuaria
+  title: UNICA — Área cultivada/plantada de cana-de-açúcar por UF e recorte SP
+  what: Planilhas UNICA de área de cana por UF (2008-2018) e recorte processado de safra SP 2020/2021.
+  source: UNICA / IBGE
+  geometry:
+  - tabela
+  unit: UF x ano
+  coverage: Brasil
+  period: 2008-2021
+  format: XLSX; CSV
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Acesso Público (UNICA)
+- id: fbds-app-hidrografia-campinas
+  category: uso-da-terra
+  title: FBDS — APP, uso do solo, massas d'água e nascentes de Campinas (IBGE 3509502)
+  what: Camadas vetoriais de alta resolução da FBDS para o município de Campinas (APP, APP_USO, massas
+    d'água, nascentes, rios duplos e simples).
+  source: FBDS (Fundação Brasileira para o Desenvolvimento Sustentável)
+  geometry:
+  - polígono
+  - linha
+  - ponto
+  unit: feição hidrográfica / APP
+  coverage: Campinas (SP)
+  period: não informado
+  format: SHP
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Acesso Público (FBDS)
+- id: lapig-vigor-pastagem-c9-br
+  category: uso-da-terra
+  title: LAPIG — Vigor de pastagem por município (Coleção 9, 2008-2023)
+  what: 16 arquivos anuais municipais de qualidade/vigor de pastagens no Brasil (~19,2-19,3 mil linhas/ano)
+    mais série longa SP (40.273 linhas).
+  source: LAPIG / UFG (MapBiomas)
+  geometry:
+  - tabela
+  unit: município x bioma x ano
+  coverage: Brasil
+  period: 2008-2023
+  format: CSV
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: CC BY 4.0
+- id: mapbiomas-c11-estatisticas-municipios-br
+  category: uso-da-terra
+  title: MapBiomas Coleção 11 — Estatísticas municipais de uso e cobertura da terra (1985-2025)
+  what: Área anual por município, bioma e classe de cobertura do solo no Brasil (77.606 linhas na aba
+    COVERAGE_11; versão anterior Col. 10 com 78.835 linhas em Pilar-2b).
+  source: MapBiomas (Coleção 11)
+  geometry:
+  - tabela
+  unit: município x bioma x classe
+  coverage: Brasil
+  period: 1985-2025
+  format: XLSX; ZIP
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: CC BY 4.0 (MapBiomas)
+- id: mapbiomas-agro-cana-rasters-sp
+  category: uso-da-terra
+  title: MapBiomas — Rasters de agropecuária SP (2024) e série de cana SP 120m (1985-2024)
+  what: GeoTIFF agropecuária SP 2024 (11.070x6.901 px, ~90m), cobertura SP/RMC 2024 (120m) e série anual
+    binária de cana SP 120m (1985-2024, 40 arquivos .bin.gz).
+  source: MapBiomas
+  geometry:
+  - raster
+  unit: pixel 90m / 120m
+  coverage: SP
+  period: 1985-2024
+  format: GeoTIFF; BIN.GZ
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: true
+  license: CC BY 4.0 (MapBiomas)
+- id: mapbiomas-segunda-safra-30m-br
+  category: uso-da-terra
+  title: MapBiomas — Rasters nacionais de segunda safra (safrinha, 30m, 2008-2024)
+  what: Série de 17 GeoTIFFs anuais nacionais em 30m (131.072x131.072 px, ~1,15 GB) de uso agrícola de
+    segunda safra (milho, algodão, outras).
+  source: MapBiomas
+  geometry:
+  - raster
+  unit: pixel 30m
+  coverage: Brasil
+  period: 2008-2024
+  format: GeoTIFF
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: CC BY 4.0 (MapBiomas)
+- id: terraclass-amazonia-cerrado-raster-mun
+  category: uso-da-terra
+  title: TerraClass Amazônia e Cerrado — Tabelas harmonizadas e raster Amazônia 2024
+  what: Séries municipais harmonizadas da Amazônia Legal (2008-2022, 4.128 linhas) e Cerrado (2018-2024,
+    4.692 linhas), mais GeoTIFF Amazônia 2024 (645 MB, 339.821x243.684 px).
+  source: INPE / Embrapa (TerraClass)
+  geometry:
+  - raster
+  - tabela
+  unit: pixel ~10m / município
+  coverage: Amazônia e Cerrado
+  period: 2008-2024
+  format: GeoTIFF; CSV
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: abiove-matrizes-transicao-iluc-v27
+  category: uso-da-terra
+  title: ABIOVE/APROBIO — Matrizes de transição iLUC (15 classes x 133 RGINT, entrega v27)
+  what: 'Entrega contratual final (24.08.Entrega.ABIOVE): 133 planilhas de matrizes de transição reconciliadas
+    por RGINT, 133 curvas ajustadas de estoque e 133 fichas em P1 (ATENÇÃO: consolidado_v27.xlsx tem 0
+    bytes).'
+  source: NIPE/UNICAMP (contrato ABIOVE/APROBIO)
+  geometry:
+  - tabela
+  unit: RGINT (133 regiões)
+  coverage: Brasil
+  period: 2008-2024
+  format: XLSX; CSV; ZIP
+  origin:
+  - estudos
+  access: interno
+  derived: true
+  license: Contratual (ABIOVE/APROBIO)
+- id: iluc-nipe-sombra-harvex-milho2
+  category: uso-da-terra
+  title: Base multifonte iLUC com incerteza 'sombra', confronto HARVEX e safrinha Serasa
+  what: Bases reconciliadas de 133 RGINTs com faixas de incerteza ('tidy_nodos_e_sombra', 111.818 linhas),
+    confronto HARVEX, trajetórias (121.573), milho 2ª safra Serasa x MB x PAM e soja SP (10.965 linhas).
+  source: NIPE/UNICAMP; MapBiomas; Serasa; HARVEX
+  geometry:
+  - tabela
+  unit: RGINT / município
+  coverage: 'Brasil (soja: SP)'
+  period: 2008-2024
+  format: CSV; XLSX; JSON
+  origin:
+  - estudos
+  access: interno
+  derived: true
+  license: Contratual / Restrito (ABIOVE/Serasa)
+- id: sicar-car-imoveis-derivado-sp
+  category: uso-da-terra
+  title: CP2B Results — Imóveis rurais SICAR/CAR SP com biomassa em buffers e distâncias
+  what: Base derivada de 12.374 imóveis rurais em SP com área de biomassa em buffers de 10/30/50 km, restrições
+    e distâncias à infraestrutura (sem a malha bruta nacional do CAR).
+  source: SICAR / GEE CP2b
+  geometry:
+  - tabela
+  unit: imóvel rural (cod_imovel)
+  coverage: SP
+  period: 2025-2026
+  format: CSV
+  origin:
+  - pilar-2b
+  access: interno
+  derived: true
+- id: ana-etes-2019-sp
+  category: saneamento-residuos
+  title: ANA — Estações de Tratamento de Esgoto (ETEs) do Estado de São Paulo (2019)
+  what: Camada vetorial pontual de 910 ETEs no Estado de São Paulo.
+  source: ANA (Atlas Esgotos)
+  geometry:
+  - ponto
+  unit: ETE
+  coverage: SP
+  period: '2019'
+  format: SHP; GeoJSON
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: cetesb-inventario-rsu-iqr-sp
+  category: saneamento-residuos
+  title: CETESB — Inventário Estadual de RSU (2023) e série IQR de aterros (2022-2024)
+  what: Relatório oficial CETESB RSU 2023 (PDF), tabela extraída de RSU/IQR 2023 (649 linhas), série IQR
+    2022-2024 (1.935 linhas) e polígonos ICTEM 2023 (19,75 MB).
+  source: CETESB
+  geometry:
+  - tabela
+  - polígono
+  - documento
+  unit: município / aterro
+  coverage: SP
+  period: 2022-2024
+  format: PDF; CSV; SHP (ZIP)
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos SP
+- id: ibge-munic-saneamento-2023
+  category: saneamento-residuos
+  title: IBGE MUNIC 2023 — Suplemento de Saneamento Básico (Resíduos e Drenagem)
+  what: Pesquisa municipal nacional sobre planos, consórcios, tarifas, manejo de resíduos sólidos e drenagem
+    em 5.570 municípios.
+  source: IBGE (MUNIC)
+  geometry:
+  - tabela
+  unit: município
+  coverage: Brasil
+  period: '2023'
+  format: XLSX; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: osm-aterros-sp
+  category: saneamento-residuos
+  title: OpenStreetMap — Aterros sanitários e áreas de disposição de resíduos em SP
+  what: Recorte de 131 feições georreferenciadas de aterros sanitários no Estado de São Paulo extraídas
+    do OSM.
+  source: OpenStreetMap
+  geometry:
+  - ponto
+  unit: aterro
+  coverage: SP
+  period: '2026'
+  format: Parquet
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: true
+  license: ODbL 1.0 (OSM)
+- id: sinisa-residuos-esgoto-2023-2024
+  category: saneamento-residuos
+  title: SINISA — Resíduos sólidos e esgotamento sanitário (2023-2024)
+  what: Planilhas nacionais do sucessor do SNIS cobrindo manejo, cobertura, destinação final, unidades
+    de processamento, transbordo, gestão técnica de esgoto e ETEs (4.012 reg. em 2024).
+  source: Ministério das Cidades (SINISA)
+  geometry:
+  - tabela
+  unit: município / prestador / ETE
+  coverage: Brasil
+  period: 2023-2024
+  format: XLSX
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: snis-consolidado-municipal-2008-2022
+  category: saneamento-residuos
+  title: SNIS — Consolidado municipal de água, esgoto e resíduos sólidos (2008-2022)
+  what: Série anual nacional em 15 arquivos CSV (~5.566 a 5.571 municípios/ano) de indicadores operacionais
+    e financeiros de saneamento.
+  source: Ministério das Cidades (SNIS)
+  geometry:
+  - tabela
+  unit: município x ano
+  coverage: Brasil
+  period: 2008-2022
+  format: CSV
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: antt-piso-frete-6084-2026
+  category: logistica
+  title: ANTT — Piso mínimo de frete rodoviário de cargas (Resolução 6.084/2026)
+  what: Resolução ANTT oficial e tabela estruturada de 544 coeficientes de piso mínimo de frete por tipo
+    de carga e eixos.
+  source: ANTT
+  geometry:
+  - tabela
+  - documento
+  unit: categoria de carga x eixos
+  coverage: Brasil
+  period: '2026'
+  format: PDF; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: comexstat-exportacoes-mun-2025
+  category: logistica
+  title: Comex Stat — Exportações brasileiras por município, NCM, país, via e URF
+  what: 'Exportações por NCM (2025: 1.709.746 linhas), por município/SH4 (2025: 1.207.088 linhas) e série
+    histórica municipal completa (251,5 MB zipados) + tabelas auxiliares (NCM, país, URF, via). Sem importações.'
+  source: MDIC (Comex Stat)
+  geometry:
+  - tabela
+  unit: município x SH4 / NCM x mês
+  coverage: Brasil
+  period: '2025'
+  format: CSV; ZIP
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: seade-ferrovias-portos-secos-sp
+  category: logistica
+  title: GeoSEADE — Ferrovias, estações ferroviárias e portos secos de SP
+  what: Camadas vetoriais estaduais de malha ferroviária, estações ferroviárias e portos secos no Estado
+    de São Paulo.
+  source: Fundação SEADE
+  geometry:
+  - linha
+  - ponto
+  unit: trecho / estação / porto seco
+  coverage: SP
+  period: '2020'
+  format: SHP (ZIP)
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: Dados Abertos SP
+- id: mapbiomas-rodovias-aerodromos-br
+  category: logistica
+  title: MapBiomas Infraestrutura — Rodovias federais/estaduais (BR) e pistas de pouso
+  what: 'Camadas vetoriais de rodovias federais (14.255 trechos) e estaduais (32.910 trechos; SP legado:
+    4.138) e pistas registradas/não registradas.'
+  source: MapBiomas / DNIT / ANAC
+  geometry:
+  - linha
+  - ponto
+  unit: trecho rodoviário / pista
+  coverage: Brasil
+  period: 2024-2025
+  format: SHP; ZIP
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: CC BY 4.0 (MapBiomas)
+- id: osm-sudeste-pbf-grafo-viario-sp
+  category: logistica
+  title: OpenStreetMap Sudeste (.osm.pbf) e grafo viário roteável de SP
+  what: Extrato PBF do Sudeste (822 MB) e grafo viário pré-processado de SP com 2.955.600 arestas e 2.127.602
+    nós, além de corredores rodoviários (783 trechos).
+  source: OpenStreetMap / Geofabrik
+  geometry:
+  - linha
+  - ponto
+  unit: aresta / nó viário
+  coverage: 'Sudeste (grafo: SP)'
+  period: '2026'
+  format: PBF; Parquet; GeoJSON
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: true
+  license: ODbL 1.0 (OSM)
+- id: senatran-frota-combustivel-2003-2026
+  category: logistica
+  title: SENATRAN — Frota de veículos por município e combustível (2003-2026, lacunas 2004-12)
+  what: 'Frota municipal por tipo de combustível para dez/2003, 2006, 2008 e série contínua 2013-2026
+    (out/2026: 59.809 linhas), além de recorte SIDRA/IBGE frota SP 2025 (170 reg.).'
+  source: SENATRAN (Ministério dos Transportes); IBGE
+  geometry:
+  - tabela
+  unit: município x combustível
+  coverage: Brasil
+  period: '2003-2026 (lacunas: 2004-2005, 2007, 2009-2012)'
+  format: XLSX; CSV; ZIP; JSON
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: cp2b-truck-reach-sp
+  category: logistica
+  title: Alcance rodoviário por caminhão (90 min) para sítios de biogás/aterros/etanol em SP
+  what: Rotas pré-computadas no grafo OSM até 90 min para 427 locais em SP (aterros, usinas de etanol,
+    biogás e biometano) e ligação ao gasoduto mais próximo.
+  source: NIPE/CP2b (sobre OSM SP)
+  geometry:
+  - linha
+  - tabela
+  unit: sítio x sede municipal
+  coverage: SP
+  period: '2026'
+  format: JSON.GZ; SQL
+  origin:
+  - pilar-2b
+  access: sob_pedido
+  derived: true
+  license: GPL-3.0 / ODbL
+- id: adaptabrasil-indicadores-risco-sp
+  category: ambiente-clima
+  title: AdaptaBrasil MCTI — Indicadores de risco climático e segurança energética em SP
+  what: 25 JSONs de indicadores climáticos em SP (água, alimento, energia, saúde; cenários atual e 2050)
+    no essencial-geo, mais 23 indicadores de energia 2019 e análise LISA em Transicao_para_quem_dados.
+  source: MCTI / INPE (AdaptaBrasil)
+  geometry:
+  - tabela
+  unit: município
+  coverage: SP
+  period: 2015-2055
+  format: JSON; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: bater-cemaden-areas-risco-2010
+  category: ambiente-clima
+  title: BATER / Cemaden — Áreas de risco a desastres associadas a setores censitários
+  what: Base Territorial Estatística de Áreas de Risco com 8.309 polígonos no Brasil.
+  source: Cemaden / IBGE
+  geometry:
+  - polígono
+  unit: área de risco (BATER)
+  coverage: Brasil
+  period: '2010'
+  format: GPKG
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br
+- id: copernicus-dem-30-90m-sp
+  category: ambiente-clima
+  title: Copernicus DEM — Modelos digitais de elevação (30m e 90m) para SP e corredor
+  what: 2 tiles GLO-90 (~90m, 3.600x3.600 px) em dados-brutos e 15 tiles GLO-30 (~30m) no cache de downloads
+    cobrindo SP.
+  source: ESA / Copernicus
+  geometry:
+  - raster
+  unit: pixel 30m / 90m
+  coverage: SP
+  period: não informado
+  format: GeoTIFF
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Copernicus DEM License
+- id: hydrorivers-drenagem-hidrografia-sp
+  category: ambiente-clima
+  title: HydroRIVERS (América do Sul), drenagem SP e hidrografia Alto Tietê / RMSP
+  what: Rede fluvial HydroRIVERS SA (90,8 MB zip), tabela de drenagem SP (16.999 trechos), UGRHIs (22)
+    e shapefiles RMSP/Alto Tietê (nascentes 24.286, APPs 54.870, hidrografia complementar 20.247, reservatórios
+    17, APRMs 11).
+  source: WWF HydroSHEDS; DAEE/SEMIL/GeoSEADE
+  geometry:
+  - linha
+  - ponto
+  - polígono
+  unit: trecho de rio / nascente / bacia
+  coverage: América do Sul / SP / RMSP
+  period: 2019-2024
+  format: SHP; CSV; GeoJSON
+  origin:
+  - estudos
+  access: aberto
+  derived: false
+  license: CC BY 4.0 / Dados Abertos SP
+- id: inpe-focos-queimadas-br-2003-2024
+  category: ambiente-clima
+  title: INPE — Focos de queimada de referência no Brasil (2003-2024)
+  what: 22 arquivos anuais compactados de focos de calor de satélite referência para todo o Brasil (123,2
+    MB), mais recorte SP em Parquet.
+  source: INPE (Programa Queimadas)
+  geometry:
+  - ponto
+  unit: foco de calor
+  coverage: Brasil
+  period: 2003-2024
+  format: CSV (ZIP); Parquet
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos INPE
+- id: ucs-tis-assentamentos-sp-br
+  category: ambiente-clima
+  title: Unidades de Conservação, Terras Indígenas e assentamentos (MapBiomas / GeoSEADE / CNUC)
+  what: Polígonos nacionais de UCs federais/estaduais/municipais e TIs v3 (MapBiomas) e recortes SP (270
+    UCs no GeoSEADE/essencial-geo).
+  source: MMA/CNUC; FUNAI; INCRA; MapBiomas; SEADE
+  geometry:
+  - polígono
+  unit: área protegida / TI
+  coverage: Brasil / SP
+  period: 2020-2025
+  format: SHP (ZIP); CSV; GeoJSON
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br / CC BY 4.0
+- id: paranapiacaba-corredor-jundiai-santos
+  category: ambiente-clima
+  title: Acervo geoespacial do Corredor Jundiaí-Santos e Vila de Paranapiacaba
+  what: 73 camadas GeoJSON temáticas (declividade, hipsometria, vegetação, risco de movimento de massa/incêndio,
+    ferrovias, equipamentos, zoneamento), ortofoto 2010 (EPSG:4674/31983) e mapas históricos/leis georreferenciadas
+    (32 TIFs).
+  source: NIPE/UNICAMP; IGC/APESP; IPT; Prefeituras
+  geometry:
+  - ponto
+  - linha
+  - polígono
+  - raster
+  unit: feição / pixel
+  coverage: Corredor Jundiaí-Santos (SP)
+  period: 2000-2026
+  format: GeoJSON; GeoTIFF; SHP
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+  license: Mista (acervo acadêmico / público)
+- id: ibge-censo2022-sidra-tabelas-especiais
+  category: populacao-territorio
+  title: IBGE Censo 2022 e SIDRA — Tabelas municipais, especiais (bairros) e PIB/população
+  what: 78 arquivos SIDRA SP (censo, demografia, renda, energia 2010, mulheres), tabelas especiais (bairros
+    17.488, registro de nascimento 450.392, concentrações urbanas 662) e população BR 2022/2025.
+  source: IBGE (SIDRA / Censo 2022)
+  geometry:
+  - tabela
+  unit: município / bairro / setor
+  coverage: Brasil / SP
+  period: 2010-2025
+  format: JSON; XLSX; XLS; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: ibge-censo2022-agregados-setores-br
+  category: populacao-territorio
+  title: IBGE Censo 2022 — Agregados por setor censitário (Brasil e recortes SP)
+  what: Base nacional completa por setor censitário (468.099 linhas no Básico; 458.772 linhas em domicílios
+    1-3, alfabetização, cor/raça, demografia, óbitos, renda, indígenas e quilombolas) e recortes SP (103.319
+    / 100.928 setores).
+  source: IBGE (Censo Demográfico 2022)
+  geometry:
+  - tabela
+  unit: setor censitário
+  coverage: Brasil (e recorte SP)
+  period: '2022'
+  format: XLSX; CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: ibge-censo2022-microdados-amostra-sp
+  category: populacao-territorio
+  title: IBGE Censo 2022 — Microdados da amostra do Estado de São Paulo (por APOND)
+  what: Registros públicos da amostra de pessoas (3.716.739 linhas), domicílios (1.376.933), famílias
+    (1.148.812) e mortalidade (78.485) em SP, mais tabelas xlsx por APOND.
+  source: IBGE (Censo Demográfico 2022)
+  geometry:
+  - tabela
+  unit: pessoa / domicílio (APOND)
+  coverage: SP
+  period: '2022'
+  format: CSV; XLSX (ZIP)
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: rais-estab-br-e-sp
+  category: populacao-territorio
+  title: RAIS Estabelecimentos — Base nacional bruta (.COMT) e recortes SP/bioeconomia
+  what: Arquivo nacional RAIS_ESTAB_PUB.COMT (13.481.949 linhas, 1,40 GB), estabelecimentos SP por subclasse
+    CNAE (3.212.529 linhas) e agregado Brasil (1.338 subclasses).
+  source: Ministério do Trabalho e Emprego (RAIS)
+  geometry:
+  - tabela
+  unit: estabelecimento / CNAE
+  coverage: Brasil / SP
+  period: não informado
+  format: COMT (CSV); CSV
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Dados Abertos Gov.br (público sem CNPJ identificado)
+- id: estudos-pobreza-energetica-casal-transicao-sp
+  category: populacao-territorio
+  title: Estudos Pobreza Energética e Transição (Casal_GDR e Transicao_para_quem)
+  what: Bases municipais integradas (645 mun. SP) cruzando Censo 2022 (SIDRA 10296/9879/6739/9552), Bolsa
+    Família (mai/2026), BPC (mar/2026), TSEE/CDE, ANEEL qualidade, cocção, mobilidade, AdaptaBrasil e
+    LISA.
+  source: NIPE/UNICAMP + IBGE + MDS + ANEEL + ANP
+  geometry:
+  - polígono
+  - tabela
+  unit: município
+  coverage: SP
+  period: 2019-2026
+  format: CSV; GPKG; JSON
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+- id: ibge-favelas-comunidades-urbanas-2022
+  category: populacao-territorio
+  title: IBGE Censo 2022 — Favelas e Comunidades Urbanas (FCUs) e empreendimentos CDHU/SDUH
+  what: Polígonos nacionais de FCUs (12.348 agregadas + 2.192 não setorizadas + 33.273 setores), recorte
+    Baixada Santista e levantamentos SDUH/CDHU (59 empreendimentos e palafitas).
+  source: IBGE; SDUH/CDHU-SP
+  geometry:
+  - polígono
+  - ponto
+  - tabela
+  unit: FCU / setor / empreendimento
+  coverage: 'Brasil (CDHU: Baixada Santista)'
+  period: 2022-2026
+  format: SHP; GPKG; XLSX; CSV
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+  license: Dados Abertos (IBGE / SDUH)
+- id: ibge-localidades-areas-urbanas-natural-earth
+  category: limites
+  title: IBGE Localidades 2022, Áreas Urbanas SP e Natural Earth
+  what: Pontos de localidades brasileiras (6,2 MB zip), polígonos de áreas urbanas SP (36.916 feições)
+    e países Natural Earth 50m (242 feições).
+  source: IBGE; Natural Earth
+  geometry:
+  - ponto
+  - polígono
+  unit: localidade / mancha urbana / país
+  coverage: Brasil / SP / Mundo
+  period: 2022-2025
+  format: GPKG (ZIP); SHP; Parquet; GeoJSON
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público
+- id: ibge-setores-apond-sp-2022
+  category: limites
+  title: IBGE — Malha de setores censitários (103.319) e APOND (2.535) de SP (2022)
+  what: Limites vetoriais dos 103.319 setores censitários e 2.535 áreas de ponderação (APOND) de SP, com
+    tabela de-para setor-APOND.
+  source: IBGE (Malha Censo 2022)
+  geometry:
+  - polígono
+  - tabela
+  unit: setor censitário / APOND
+  coverage: SP
+  period: '2022'
+  format: SHP; GPKG; CSV; XLSX
+  origin:
+  - essencial-geo
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: ibge-malhas-municipios-uf-rgint-2024-2025
+  category: limites
+  title: IBGE — Malhas territoriais (Municípios 2024/2025, UFs, Regiões Intermediárias/Imediatas, RA SP)
+  what: Malhas vetoriais nacionais (5.573 feições mun. 2025; 133 RGINTs; 27 UFs), malhas SP/MG 2024, lookup
+    município-RGINT (5.570/5.571 linhas) e pacotes cartográficos por UF.
+  source: IBGE (Malhas Territoriais)
+  geometry:
+  - polígono
+  - tabela
+  unit: município / RGI / RGINT / UF
+  coverage: Brasil (e recortes SP/MG)
+  period: 2017-2025
+  format: SHP; GPKG; GeoJSON; Parquet; XLSX
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: false
+  license: Domínio Público (IBGE)
+- id: cp2b-mandato-biometano-politicas
+  category: literatura-politicas
+  title: Mandato do Biometano (Lei 14.993/2024), resoluções CNPE/ANP e cronologia álcool-gasolina
+  what: Regras do mandato do biometano (Lei 14.993/2024), metas de 2026 a 2030, linha do tempo regulatória
+    e resoluções CNPE e ANP.
+  source: MME / CNPE / ANP / NIPE-CP2b
+  geometry:
+  - tabela
+  - documento
+  unit: ato normativo / ano
+  coverage: Brasil / SP
+  period: 2024-2030
+  format: YAML; CSV; PDF
+  origin:
+  - pilar-2b
+  access: aberto
+  derived: true
+  license: Domínio Público / GPL-3.0
+- id: essencial-geo-pranchas-atlas-abertas
+  category: literatura-politicas
+  title: Atlas Essencial-Geo — Pranchas cartográficas abertas para divulgação
+  what: Subconjunto aberto das 177 pastas de pranchas temáticas do Atlas Essencial-Geo (excluindo pranchas
+    bloqueadas até publicação em artigo).
+  source: Essencial-Geo / NIPE-CP2b
+  geometry:
+  - tabela
+  - documento
+  unit: município / setor / Brasil
+  coverage: SP e Brasil
+  period: 1985-2026
+  format: CSV; PNG; PDF; MD
+  origin:
+  - essencial-geo
+  access: sob_pedido
+  derived: true
+  license: CC BY 4.0
+- id: cp2b-referencias-cientificas-367
+  category: literatura-politicas
+  title: Base bibliográfica CP2b — Referências científicas de biogás e resíduos
+  what: Repositório curado de referências bibliográficas com DOI (references.yaml canônico, references_unified.csv
+    com 367 linhas, planilhas de revisão com 465 entradas e export 148 unificadas).
+  source: NIPE/CP2b (Unicamp)
+  geometry:
+  - tabela
+  unit: publicação / referência
+  coverage: Global
+  period: 1991-2026
+  format: YAML; CSV; XLSX; Parquet; SQL
+  origin:
+  - pilar-2b
+  access: sob_pedido
+  derived: true
+  license: GPL-3.0 / CC BY 4.0
+- id: ccds-fapesp-rede-cepid-openalex
+  category: literatura-politicas
+  title: CCDs FAPESP — Rede de centros, problemas públicos, grafos e OpenAlex
+  what: Datapackage derivado da rede CCDs/CEPIDs (~200 centros, 1.049 outputs, 116 problemas públicos),
+    grafos territoriais (nexus.gpkg) e metadados bibliográficos OpenAlex (116 JSONs).
+  source: FAPESP (BV-FAPESP agregado); OpenAlex; NIPE/UNICAMP
+  geometry:
+  - ponto
+  - linha
+  - polígono
+  - tabela
+  unit: centro / município / projeto / obra
+  coverage: SP
+  period: 2014-2026
+  format: CSV; GPKG; JSON
+  origin:
+  - estudos
+  access: sob_pedido
+  derived: true
+  license: CC BY 4.0
+articles:
+  title: Ligar artigos às bases
+  text: Cada base tem um identificador fixo e cada tema traz termos de busca em português e inglês. Um
+    registro de artigo cita os identificadores das bases que usou; os termos ligam a literatura ao tema.
+    O acervo inteiro está em JSON e CSV.
+request:
+  title: Como pedir
+  text: Marque as bases na lista e copie o pedido. Ele já sai com os identificadores.
+  email: '[A CONFIRMAR: e-mail de contato do Eixo 1]'
+  steps:
+  - Marque as bases que interessam.
+  - 'Diga o recorte: municípios, região, anos.'
+  - 'Conte o uso: artigo, tese, relatório ou outro eixo do CP2b.'
+  - Respondemos com o arquivo, o dicionário de variáveis e a citação.

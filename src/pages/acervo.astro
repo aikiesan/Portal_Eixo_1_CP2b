@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RichText from '../components/RichText.astro';
+import { getAcervoContent } from '../lib/content';
+import { withBase } from '../lib/urls';
+import '../styles/acervo.css';
+
+const locale = 'pt-br';
+const data = getAcervoContent(locale);
+
+type Access = 'aberto' | 'sob_pedido' | 'interno';
+const ACCESS_ORDER: Access[] = ['aberto', 'sob_pedido', 'interno'];
+const accessLabel = Object.fromEntries(data.accessLevels.map((a) => [a.id, a.label])) as Record<Access, string>;
+const originLabel = Object.fromEntries(data.origins.map((o) => [o.id, o.label]));
+
+const total = data.items.length;
+const countBy = (access: Access) => data.items.filter((i) => i.access === access).length;
+
+const groups = data.categories
+  .map((cat) => {
+    const items = data.items.filter((i) => i.category === cat.id);
+    const counts = Object.fromEntries(
+      ACCESS_ORDER.map((a) => [a, items.filter((i) => i.access === a).length])
+    ) as Record<Access, number>;
+    return { ...cat, items, counts };
+  })
+  .filter((g) => g.items.length > 0);
+
+const maxGroup = Math.max(...groups.map((g) => g.items.length));
+const hasEmail = !data.request.email.startsWith('[');
+---
+
+<BaseLayout title={data.pageTitle} description={data.pageDescription} locale={locale}>
+  <section class="acervo-top" aria-labelledby="acervo-titulo">
+    <div class="wrap acervo-top__grid">
+      <div class="acervo-top__copy">
+        <h1 id="acervo-titulo">{data.headline}</h1>
+        <p class="acervo-top__lede">{data.intro}</p>
+        <a class="btn btn--dark" href="#bases">Ver as {total} bases</a>
+      </div>
+
+      <dl class="acervo-levels" aria-label="Bases por nível de acesso">
+        {data.accessLevels.map((level) => (
+          <div class={`acervo-level acervo-level--${level.id}`}>
+            <dt>
+              <span class="acervo-level__n">{countBy(level.id)}</span>
+              <span class="acervo-level__label">{level.label}</span>
+            </dt>
+            <dd>{level.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="acervo-index" aria-labelledby="indice-titulo">
+    <div class="wrap">
+      <div class="acervo-index__head">
+        <h2 id="indice-titulo">Temas</h2>
+        <p>Atualizado em {data.updated}. Cada barra mostra quantas bases o tema tem e como se dividem entre aberto, sob pedido e uso interno.</p>
+      </div>
+
+      <ol class="acervo-index__list">
+        {groups.map((g) => (
+          <li>
+            <a class="acervo-index__row" href={`#tema-${g.id}`}>
+              <span class="acervo-index__name">{g.title}</span>
+              <span
+                class="acervo-bar"
+                style={`--bar: ${(g.items.length / maxGroup).toFixed(3)}`}
+                role="img"
+                aria-label={ACCESS_ORDER.filter((a) => g.counts[a] > 0)
+                  .map((a) => `${g.counts[a]} ${accessLabel[a].toLowerCase()}`)
+                  .join(', ')}
+              >
+                {ACCESS_ORDER.filter((a) => g.counts[a] > 0).map((a) => (
+                  <span class={`acervo-bar__seg acervo-bar__seg--${a}`} style={`flex-grow: ${g.counts[a]}`}></span>
+                ))}
+              </span>
+              <span class="acervo-index__n">{g.items.length}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="acervo-list" id="bases" aria-labelledby="bases-titulo">
+    <div class="wrap">
+      <h2 id="bases-titulo" class="sr-only">Todas as bases</h2>
+
+      <form class="acervo-filter" role="search" aria-label="Filtrar o acervo" data-filter hidden>
+        <label class="acervo-filter__search">
+          <span class="sr-only">Buscar no acervo</span>
+          <input type="search" name="q" placeholder="Buscar fonte, tema, ano ou região" autocomplete="off" />
+        </label>
+
+        <fieldset class="acervo-seg">
+          <legend class="sr-only">Nível de acesso</legend>
+          <label><input type="radio" name="acesso" value="" checked /><span>Todos</span></label>
+          {data.accessLevels.map((level) => (
+            <label><input type="radio" name="acesso" value={level.id} /><span>{level.label}</span></label>
+          ))}
+        </fieldset>
+
+        <label class="acervo-filter__select">
+          <span class="sr-only">Origem</span>
+          <select name="origem">
+            <option value="">Todas as origens</option>
+            {data.origins.map((o) => <option value={o.id}>{o.label}</option>)}
+          </select>
+        </label>
+
+        <p class="acervo-filter__count" aria-live="polite"><span data-count>{total}</span> de {total} bases</p>
+      </form>
+
+      {groups.map((g) => (
+        <section class="acervo-group" id={`tema-${g.id}`} data-group aria-labelledby={`tema-${g.id}-titulo`}>
+          <header class="acervo-group__head">
+            <h3 id={`tema-${g.id}-titulo`}>{g.title}</h3>
+            <p>{g.summary}</p>
+            <p class="acervo-terms">
+              Termos para artigos: {g.articleTerms.join(', ')}.
+              <span lang="en"> {g.articleTermsEn.join(', ')}.</span>
+            </p>
+          </header>
+
+          <ul class="acervo-rows">
+            {g.items.map((item) => (
+              <li
+                class="acervo-row"
+                data-row
+                data-access={item.access}
+                data-origin={item.origin.join(' ')}
+                data-search={[
+                  item.title, item.what, item.source, item.coverage, item.period,
+                  item.unit, item.format, g.title, item.id,
+                ].join(' ').toLowerCase()}
+              >
+                <label class="acervo-row__pick">
+                  <input type="checkbox" value={item.id} data-title={item.title} data-access={item.access} data-pick />
+                  <span class="sr-only">Incluir no pedido: {item.title}</span>
+                </label>
+
+                <div class="acervo-row__main">
+                  <h4 class="acervo-row__title">{item.title}</h4>
+                  <p class="acervo-row__what">{item.what}</p>
+                  <dl class="acervo-row__meta">
+                    <div><dt>Unidade</dt><dd>{item.unit}</dd></div>
+                    <div><dt>Formato</dt><dd>{item.format}</dd></div>
+                    <div><dt>Geometria</dt><dd>{item.geometry.join(', ')}</dd></div>
+                    <div><dt>Origem</dt><dd>{item.origin.map((o) => originLabel[o]).join(', ')}{item.derived ? ', processada pelo Eixo 1' : ''}</dd></div>
+                    {item.license && <div><dt>Licença</dt><dd>{item.license}</dd></div>}
+                    <div><dt>Identificador</dt><dd><code>{item.id}</code></dd></div>
+                  </dl>
+                </div>
+
+                <dl class="acervo-row__facts">
+                  <div><dt>Fonte</dt><dd>{item.source}</dd></div>
+                  <div><dt>Cobertura</dt><dd>{item.coverage}</dd></div>
+                  <div><dt>Período</dt><dd>{item.period}</dd></div>
+                </dl>
+
+                <p class={`acervo-tag acervo-tag--${item.access}`}>{accessLabel[item.access as Access]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="acervo-empty" data-empty hidden>
+        Nenhuma base com esses filtros. Limpe a busca ou escolha outro nível de acesso.
+      </p>
+    </div>
+  </section>
+
+  <section class="acervo-request" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="wrap acervo-request__grid">
+      <div>
+        <h2 id="pedido-titulo" class="acervo-h2">{data.request.title}</h2>
+        <p>{data.request.text}</p>
+        <ol class="acervo-steps">
+          {data.request.steps.map((step) => <li>{step}</li>)}
+        </ol>
+        <p class="acervo-request__mail">Contato: <RichText text={data.request.email} /></p>
+      </div>
+
+      <div class="acervo-draft">
+        <label for="pedido-texto" class="acervo-draft__label">Seu pedido</label>
+        <textarea id="pedido-texto" rows="12" readonly data-draft>Marque bases na lista acima para montar o pedido.</textarea>
+        <div class="acervo-draft__actions">
+          <button type="button" class="btn btn--dark" data-copy disabled>Copiar pedido</button>
+          {hasEmail && (
+            <a class="btn btn--outline" data-mail href={`mailto:${data.request.email}`} aria-disabled="true">Abrir no e-mail</a>
+          )}
+          <button type="button" class="acervo-link" data-clear disabled>Limpar seleção</button>
+        </div>
+        <p class="acervo-draft__status" role="status" data-status></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="acervo-articles" aria-labelledby="artigos-titulo">
+    <div class="wrap acervo-articles__grid">
+      <div>
+        <h2 id="artigos-titulo" class="acervo-h2">{data.articles.title}</h2>
+        <p>{data.articles.text}</p>
+        <p class="acervo-articles__links">
+          <a href={withBase('/acervo.json')} download>Baixar acervo.json</a>
+          <a href={withBase('/acervo.csv')} download>Baixar acervo.csv</a>
+        </p>
+      </div>
+      <figure class="acervo-code">
+        <figcaption>Um registro de artigo que cita bases do acervo</figcaption>
+        <pre><code>{`{
+  "doi": "10.xxxx/exemplo",
+  "bases": [
+    "ibge-pam-1612-1613-2008-2025",
+    "snis-consolidado-municipal-2008-2022"
+  ],
+  "temas": ["agropecuaria", "saneamento-residuos"]
+}`}</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <div class="acervo-tray" data-tray hidden>
+    <div class="wrap acervo-tray__inner">
+      <p><strong data-tray-n>0</strong> <span data-tray-word>bases marcadas</span></p>
+      <a class="btn btn--accent btn--sm" href="#pedido">Montar o pedido</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  const form = document.querySelector('[data-filter]');
+  const rows = Array.from(document.querySelectorAll('[data-row]'));
+  const groupsEls = Array.from(document.querySelectorAll('[data-group]'));
+  const countEl = document.querySelector('[data-count]');
+  const emptyEl = document.querySelector('[data-empty]');
+  const picks = Array.from(document.querySelectorAll('[data-pick]'));
+  const draft = document.querySelector('[data-draft]');
+  const copyBtn = document.querySelector('[data-copy]');
+  const clearBtn = document.querySelector('[data-clear]');
+  const mailLink = document.querySelector('[data-mail]');
+  const statusEl = document.querySelector('[data-status]');
+  const tray = document.querySelector('[data-tray]');
+  const trayN = document.querySelector('[data-tray-n]');
+  const trayWord = document.querySelector('[data-tray-word]');
+  const STORE = 'acervo-eixo1-pedido';
+
+  form.hidden = false;
+
+  // Filtros, com estado na URL
+  const params = new URLSearchParams(location.search);
+  form.q.value = params.get('q') || '';
+  form.origem.value = params.get('origem') || '';
+  const acc = params.get('acesso') || '';
+  form.querySelectorAll('input[name="acesso"]').forEach((r) => { r.checked = r.value === acc; });
+
+  const apply = () => {
+    const q = form.q.value.trim().toLowerCase();
+    const a = form.acesso.value;
+    const o = form.origem.value;
+    let visible = 0;
+    rows.forEach((row) => {
+      const show = (!a || row.dataset.access === a)
+        && (!o || row.dataset.origin.split(' ').includes(o))
+        && (!q || q.split(/\s+/).every((t) => row.dataset.search.includes(t)));
+      row.hidden = !show;
+      if (show) visible += 1;
+    });
+    groupsEls.forEach((g) => { g.hidden = !g.querySelector('[data-row]:not([hidden])'); });
+    countEl.textContent = String(visible);
+    emptyEl.hidden = visible > 0;
+
+    const next = new URLSearchParams();
+    if (q) next.set('q', form.q.value.trim());
+    if (a) next.set('acesso', a);
+    if (o) next.set('origem', o);
+    const qs = next.toString();
+    history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+  };
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  apply();
+
+  // Pedido
+  const saved = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
+  picks.forEach((p) => { p.checked = saved.has(p.value); });
+
+  const compose = (chosen) => {
+    if (!chosen.length) return 'Marque bases na lista acima para montar o pedido.';
+    const lines = chosen.map((p) => {
+      const note = p.dataset.access === 'interno' ? ' (uso interno: proposta de parceria)' : '';
+      return `- ${p.value}: ${p.dataset.title}${note}`;
+    });
+    return [
+      'Pedido de dados ao Eixo 1 do CP2b',
+      '',
+      'Bases:',
+      ...lines,
+      '',
+      'Recorte (municípios, região, anos):',
+      'Uso pretendido (artigo, tese, relatório, outro eixo):',
+      'Nome, instituição e contato:',
+    ].join('\n');
+  };
+
+  const sync = () => {
+    const chosen = picks.filter((p) => p.checked);
+    localStorage.setItem(STORE, JSON.stringify(chosen.map((p) => p.value)));
+    const text = compose(chosen);
+    draft.value = text;
+    copyBtn.disabled = chosen.length === 0;
+    clearBtn.disabled = chosen.length === 0;
+    if (mailLink) {
+      mailLink.setAttribute('aria-disabled', String(chosen.length === 0));
+      const base = mailLink.getAttribute('href').split('?')[0];
+      mailLink.href = `${base}?subject=${encodeURIComponent('Pedido de dados ao Eixo 1 do CP2b')}&body=${encodeURIComponent(text)}`;
+    }
+    tray.hidden = chosen.length === 0;
+    document.body.classList.toggle('acervo-has-tray', chosen.length > 0);
+    trayN.textContent = String(chosen.length);
+    trayWord.textContent = chosen.length === 1 ? 'base marcada' : 'bases marcadas';
+    statusEl.textContent = '';
+  };
+  picks.forEach((p) => p.addEventListener('change', sync));
+  sync();
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      statusEl.textContent = 'Pedido copiado. Cole no e-mail ou na mensagem para a equipe.';
+    } catch {
+      draft.select();
+      statusEl.textContent = 'Não foi possível copiar sozinho. O texto ficou selecionado: use Ctrl+C.';
+    }
+  });
+  clearBtn.addEventListener('click', () => {
+    picks.forEach((p) => { p.checked = false; });
+    sync();
+  });
+</script>
+
+<style>
+  .acervo-h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+</style>
