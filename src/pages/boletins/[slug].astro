@@ -69,11 +69,6 @@ const datasets = getDatasetsContent(locale);
               <p><RichText text={entry.figura.descricao} /></p>
               <figcaption class="fig-src">
                 <span><RichText text={entry.figura.sourceLine} /></span>
-                {entry.figura.csvPath && (
-                  <a class="csv-link" href={withBase(entry.figura.csvPath)} download>
-                    {entry.figura.csvLabel || 'Números (CSV)'} ↓
-                  </a>
-                )}
               </figcaption>
             </figure>
           )

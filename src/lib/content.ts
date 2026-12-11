@@ -167,8 +167,8 @@ const DatasetsSchema = z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
     subtitle: z.string().min(1),
-    csvPath: z.string().min(1),
-    readmePath: z.string().min(1),
+    csvPath: z.string().optional(),
+    readmePath: z.string().optional(),
     sourceLine: z.string().min(1),
     note: z.string().min(1),
     stages: z.array(CascadeStageSchema).min(1),
@@ -655,7 +655,7 @@ const AcervoSchema = z
     request: z.object({
       title: z.string().min(1),
       text: z.string().min(1),
-      email: z.string().min(1),
+      email: z.string(),
       steps: z.array(z.string().min(1)).min(1),
     }),
   })

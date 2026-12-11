@@ -51,9 +51,6 @@ for readme in sorted((ROOT / "mapas").glob("*/README.md")):
             item["subtitle"] = d["subtitulo"].strip()
         item["coverage"] = d["recorte"].strip()
         item["date"] = d["data"].strftime("%d/%m/%Y")
-        if d.get("doi"):
-            item["doi"] = str(d["doi"])
-        item["url"] = f"{SITE}/mapas/{slug}/"
     maps.append(item)
 
 used = []
@@ -70,12 +67,12 @@ doc = {
     "pageTitle": "Mapas do Essencial Geo",
     "pageDescription": "Todas as pranchas que o Eixo 1 já fez no atlas Essencial Geo, por série: as publicadas, as em preparação e as reservadas para artigo.",
     "headline": "Mapas do Essencial Geo",
-    "intro": "As pranchas que já fizemos no atlas Essencial Geo, por série. As publicadas abrem no atlas com arquivos e citação; as outras aparecem só pelo nome.",
+    "intro": "As pranchas que já fizemos no atlas Essencial Geo, por série. Aqui todas aparecem só pelo nome; as publicadas trazem também o subtítulo e o recorte.",
     "updated": "10/12/2026",
     "atlasUrl": f"{SITE}/",
     "statuses": [
         {"id": "publicado", "label": "Publicado",
-         "detail": "No ar no atlas, com camadas, arquivos e citação."},
+         "detail": "Já publicado no atlas Essencial Geo."},
         {"id": "em_preparacao", "label": "Em preparação",
          "detail": "Pronto ou quase, com data marcada no calendário do atlas."},
         {"id": "reservado", "label": "Reservado para artigo",
