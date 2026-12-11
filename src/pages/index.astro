@@ -1,447 +1,1034 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import RichText from '../components/RichText.astro';
-import { getHomeContent, getSiteContent, getTeamContent } from '../lib/content';
+import '../styles/hermes-home.css';
+import {
+  getAcervoContent,
+  getBulletinsContent,
+  getDatasetsContent,
+  getMapasContent,
+  getSiteContent,
+  getTeamContent,
+  getToolsContent,
+} from '../lib/content';
 import { withBase } from '../lib/urls';
 
 const locale = 'pt-br';
 const site = getSiteContent(locale);
-const home = getHomeContent(locale);
+const acervo = getAcervoContent(locale);
+const mapas = getMapasContent(locale);
+const datasetsData = getDatasetsContent(locale);
+const toolsData = getToolsContent(locale);
+const bulletinsData = getBulletinsContent(locale);
 const team = getTeamContent(locale);
+
+type Access = 'aberto' | 'sob_pedido' | 'interno';
+type MapStatus = 'publicado' | 'em_preparacao' | 'reservado';
+
+const ACCESS_ORDER: Access[] = ['aberto', 'sob_pedido', 'interno'];
+const ACCESS_SHORT: Record<Access, string> = {
+  aberto: 'PÚBLICA',
+  sob_pedido: 'GRUPO',
+  interno: 'INTERNO',
+};
+const originLabel = Object.fromEntries(acervo.origins.map((o) => [o.id, o.label]));
+
+const MAP_STATUS_ORDER: MapStatus[] = ['publicado', 'em_preparacao', 'reservado'];
+const MAP_STATUS_LABEL = Object.fromEntries(
+  mapas.statuses.map((s) => [s.id, s.label])
+) as Record<MapStatus, string>;
+
+const norm = (s: string) =>
+  (s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const pad3 = (n: number) => String(n).padStart(3, '0');
+
+const totalBases = acervo.items.length;
+const accessCounts = Object.fromEntries(
+  ACCESS_ORDER.map((a) => [a, acervo.items.filter((i) => i.access === a).length])
+) as Record<Access, number>;
+
+const themeGroups = acervo.categories
+  .map((cat, idx) => {
+    const items = acervo.items.filter((i) => i.category === cat.id);
+    const counts = Object.fromEntries(
+      ACCESS_ORDER.map((a) => [a, items.filter((i) => i.access === a).length])
+    ) as Record<Access, number>;
+    return {
+      ...cat,
+      sectionNum: `§${pad2(idx + 1)}`,
+      items,
+      counts,
+    };
+  })
+  .filter((g) => g.items.length > 0);
+
+const maxThemeCount = Math.max(...themeGroups.map((g) => g.items.length));
+
+const totalMaps = mapas.maps.length;
+const mapStatusCounts = Object.fromEntries(
+  MAP_STATUS_ORDER.map((st) => [st, mapas.maps.filter((m) => m.status === st).length])
+) as Record<MapStatus, number>;
+
+const seriesGroups = mapas.series
+  .map((s) => {
+    const plates = mapas.maps
+      .filter((m) => m.series === s.id)
+      .sort((a, b) => a.number - b.number);
+    const counts = Object.fromEntries(
+      MAP_STATUS_ORDER.map((st) => [st, plates.filter((m) => m.status === st).length])
+    ) as Record<MapStatus, number>;
+    return { ...s, plates, counts };
+  })
+  .filter((s) => s.plates.length > 0);
+
+const cascade = datasetsData.cascadeFigure;
+const maxCascadeMed = Math.max(...cascade.stages.map((s) => s.medBi));
+const bulletins = bulletinsData.calendar2027;
+const subpages = site.navigation.filter((n) => n.href !== '/');
+const numFmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 ---
 
-<BaseLayout title={site.portalName} description={home.pageDescription} locale={locale}>
-  <!-- Hero escuro estilo data_BEPE -->
-  <section class="hero" id="topo" aria-label="Abertura">
-    <div class="wrap hero-body">
-      <p class="hero-eyebrow">{home.hero.eyebrow}</p>
-      <h1 class="hero-title">
-        {home.hero.titlePrefix} <span class="serif">{home.hero.titleAccent}</span>
-      </h1>
-      <p class="hero-kicker">{home.hero.kicker}</p>
-      <p class="hero-lead"><RichText text={home.hero.lead} /></p>
-      <div class="hero-actions">
-        <a class="btn btn--accent" href={withBase(home.hero.primaryCta.href)}>
-          {home.hero.primaryCta.label} →
-        </a>
-        <a class="btn btn--ghost-light" href={withBase(home.hero.secondaryCta.href)}>
-          {home.hero.secondaryCta.label}
-        </a>
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{site.portalName} · Inventário e Atlas de Dados</title>
+    <meta
+      name="description"
+      content={`Catálogo visual em página única com ${totalBases} bases de dados e rotinas de monitoramento, ${totalMaps} pranchas do Essencial Geo, cascata CP2b v5.1 (N1–N4) e calendário de boletins do Eixo 1.`}
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('hermes-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <header class="masthead">
+      <a class="brand" href="#topo">{site.portalWordmark}</a>
+      <div class="mast-meta" aria-label="Resumo do inventário">
+        <span>{totalBases} bases e rotinas</span>
+        <span>{themeGroups.length} temas</span>
+        <span>{totalMaps} mapas em {seriesGroups.length} séries</span>
+        <span>conferido {acervo.updated}</span>
       </div>
-    </div>
-  </section>
+      <nav class="mast-nav" aria-label="Navegação principal">
+        <a href="#visao-geral" class="active">visão geral</a>
+        <a href="#bases">bases</a>
+        <a href="#mapas">mapas</a>
+        <a href="#ecossistema">ecossistema</a>
+        <a href={withBase('/dados/')}>dados públicos</a>
+        <a href={withBase('/acervo/')}>acervo</a>
+      </nav>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Alternar tema claro e escuro"
+        title="Alternar tema claro/escuro"
+      >
+        <span class="tt-icon tt-light tt-active" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="3.5" />
+            <path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59" />
+          </svg>
+        </span>
+        <span class="tt-icon tt-dark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+          </svg>
+        </span>
+      </button>
+    </header>
 
-  <!-- Statement + Ledger (assinatura data_BEPE) -->
-  <section class="section" aria-label="Síntese e indicadores públicos">
-    <div class="wrap">
-      <div class="statement-grid">
-        <p class="eyebrow">{home.statement.label}</p>
-        <p class="statement-big"><RichText text={home.statement.text} /></p>
-      </div>
-
-      <dl class="ledger">
-        {home.ledger.map((item) => (
-          <div>
-            <dt>{item.label}</dt>
-            <dd>
-              {item.value}
-              <span class="ledger__note">{item.note}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <p class="statement-source"><RichText text={home.statement.sourceNote} /></p>
-    </div>
-  </section>
-
-  <!-- Hub de acesso rápido numerado (estilo cards do data_BEPE) -->
-  <section class="section section--alt" aria-labelledby="acesso-rapido-titulo">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-head__copy">
-          <p class="eyebrow">Navegação do portal</p>
-          <h2 id="acesso-rapido-titulo">
-            Cinco caminhos, <span class="serif">uma mesma base pública</span>
-          </h2>
-          <p>{home.quickLinksIntro}</p>
+    <main id="conteudo-principal" tabindex="-1">
+      <!-- Hero Strip -->
+      <section class="hero-strip" id="topo" aria-labelledby="hero-titulo">
+        <div>
+          <p class="hero-kicker">CP2B · NIPE/UNICAMP · EIXO 1 · INVENTÁRIO &amp; SECOND BRAIN</p>
+          <h1 class="hero-title" id="hero-titulo">
+            Todo o acervo de dados do <em>Eixo 1</em> em uma única página.
+          </h1>
         </div>
+        <div class="hero-side">
+          <p class="hero-sub">
+            Visão integrada de <strong>{totalBases} bases e rotinas organizadas</strong> em {themeGroups.length} temas,{' '}
+            <strong>{totalMaps} pranchas cartográficas</strong> do atlas Essencial Geo ({seriesGroups.length} séries), a
+            cascata metodológica <strong>CP2b v5.1 (N1→N4)</strong> para os 645 municípios paulistas e os{' '}
+            <strong>{bulletins.length} boletins de 2027</strong>. Lista pública de metadados: nenhum arquivo ou dado
+            pessoal é publicado aqui.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#bases">Explorar {totalBases} bases ↓</a>
+            <a class="btn-secondary" href="#mapas">Ver {totalMaps} mapas ↓</a>
+            <a class="btn-secondary" href={withBase('/ferramentas/')}>PILAR-2b →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Column Stats Row -->
+      <section class="stats-row" aria-label="Indicadores do inventário">
+        <div class="stat-cell">
+          <div class="stat-label">Bases e rotinas</div>
+          <div class="stat-num">{totalBases}</div>
+          <div class="stat-note">
+            {accessCounts.aberto} públicas · {accessCounts.sob_pedido} grupo · {accessCounts.interno} internas
+          </div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Pranchas Essencial Geo</div>
+          <div class="stat-num">{totalMaps}</div>
+          <div class="stat-note">
+            {mapStatusCounts.publicado} publicadas · {mapStatusCounts.em_preparacao} em prep. · {mapStatusCounts.reservado} reservadas
+          </div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Temas e séries</div>
+          <div class="stat-num">
+            {themeGroups.length}<em> / </em>{seriesGroups.length}
+          </div>
+          <div class="stat-note">Termos PT + EN para ligar artigos</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Potencial N4 (SP)</div>
+          <div class="stat-num">6,16 <em>bi</em></div>
+          <div class="stat-note">Nm³/ano biometano eq · ~1,2% realizado ANP</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Boletins 2027</div>
+          <div class="stat-num">{bulletins.length}</div>
+          <div class="stat-note">Grade mensal em preparação (Zenodo)</div>
+        </div>
+      </section>
+
+      <!-- Visual Overview Band: 13 Themes + N1-N4 Cascade -->
+      <section class="overview-band" id="visao-geral" aria-label="Panorama visual do acervo e potencial">
+        <div class="overview-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Mapa estrutural · §01–§13</p>
+              <h2 class="panel-title">Distribuição das {totalBases} bases por tema e acesso</h2>
+            </div>
+            <div class="legend-inline" aria-label="Legenda de nível de acesso">
+              <span class="legend-item"><i class="swatch swatch--aberto" aria-hidden="true"></i> Fonte pública ({accessCounts.aberto})</span>
+              <span class="legend-item"><i class="swatch swatch--sob_pedido" aria-hidden="true"></i> Grupo ({accessCounts.sob_pedido})</span>
+              <span class="legend-item"><i class="swatch swatch--interno" aria-hidden="true"></i> Uso interno ({accessCounts.interno})</span>
+            </div>
+          </div>
+
+          <ol class="theme-bars">
+            {themeGroups.map((g) => (
+              <li>
+                <a class="theme-bar-link" href={`#tema-${g.id}`}>
+                  <span class="theme-bar-num">{g.sectionNum}</span>
+                  <span class="theme-bar-name">{g.title}</span>
+                  <span
+                    class="theme-bar-track"
+                    role="img"
+                    aria-label={`${g.title}: ${g.items.length} bases`}
+                  >
+                    <span class="theme-bar-fill" style={`--bar: ${(g.items.length / maxThemeCount).toFixed(3)}`}>
+                      {ACCESS_ORDER.filter((a) => g.counts[a] > 0).map((a) => (
+                        <span class={`bar-seg--${a}`} style={`flex-grow: ${g.counts[a]}`}></span>
+                      ))}
+                    </span>
+                  </span>
+                  <span class="theme-bar-count">{g.items.length}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="overview-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Metodologia pública · CP2b v5.1</p>
+              <h2 class="panel-title">Cascata N1 → N4 (645 municípios de SP)</h2>
+            </div>
+          </div>
+
+          <div class="cascade-list">
+            {cascade.stages.map((st, idx) => (
+              <div class="cascade-row">
+                <div class="cascade-top">
+                  <span class="cascade-stage">
+                    <span>{st.code}</span>
+                    {st.label}
+                  </span>
+                  <span class="cascade-val">
+                    {numFmt.format(st.medBi)} bi Nm³ CH₄/ano ({st.pctOfN1})
+                  </span>
+                </div>
+                <div class="cascade-track" role="img" aria-label={`${st.code}: ${numFmt.format(st.medBi)} bilhões Nm³ CH4/ano`}>
+                  <div
+                    class={`cascade-fill ${idx === cascade.stages.length - 1 ? 'cascade-fill--final' : ''}`}
+                    style={`width: ${((st.medBi / maxCascadeMed) * 100).toFixed(1)}%`}
+                  ></div>
+                </div>
+                <div class="cascade-meta">
+                  <span>{st.detail}</span>
+                  <span>
+                    faixa {numFmt.format(st.minBi)}–{numFmt.format(st.maxBi)} bi
+                    {st.biomethaneMedBi ? ` · ${numFmt.format(st.biomethaneMedBi)} bi biometano eq` : ''}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p class="cascade-note">
+            <strong>Síntese energética:</strong> {cascade.note} Produção realizada na ANP Dados Abertos (nov./2025–out./2026):{' '}
+            <strong>73,50 milhões m³</strong> (~1,2% do potencial N4 estadual).{' '}
+            <a href={withBase('/dados/')} style="color: var(--accent); border-bottom: 1px solid var(--accent);">
+              Ver catálogo público completo →
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Sticky Second Brain Search & Filter Bar -->
+      <div class="catalog-controls" id="controles" role="search" aria-label="Buscar e filtrar todo o inventário">
+        <label class="sr-only" for="catalog-search">Buscar em bases, fontes, temas, termos de artigo e mapas</label>
+        <input
+          type="search"
+          id="catalog-search"
+          class="catalog-search"
+          placeholder="filtrar por base, fonte, tema, município, id, termo pt/en ou mapa…"
+          autocomplete="off"
+        />
+
+        <div class="seg-group" role="group" aria-label="Escopo">
+          <button type="button" class="seg-btn is-active" data-scope="all">Tudo ({totalBases + totalMaps})</button>
+          <button type="button" class="seg-btn" data-scope="bases">Bases ({totalBases})</button>
+          <button type="button" class="seg-btn" data-scope="mapas">Mapas ({totalMaps})</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Nível de acesso das bases">
+          <button type="button" class="seg-btn is-active" data-access="">Todos</button>
+          <button type="button" class="seg-btn" data-access="aberto">Pública</button>
+          <button type="button" class="seg-btn" data-access="sob_pedido">Grupo</button>
+          <button type="button" class="seg-btn" data-access="interno">Interno</button>
+        </div>
+
+        <label class="sr-only" for="origin-select">Filtrar por origem</label>
+        <select id="origin-select" class="catalog-select">
+          <option value="">Todas as origens</option>
+          {acervo.origins.map((o) => <option value={o.id}>{o.label}</option>)}
+        </select>
+
+        <label class="sr-only" for="sort-select">Ordenar bases</label>
+        <select id="sort-select" class="catalog-select">
+          <option value="default">ordem: tema</option>
+          <option value="name">ordem: título A–Z</option>
+          <option value="access">ordem: acesso</option>
+          <option value="period">ordem: período</option>
+        </select>
+
+        <span class="catalog-result-count" id="catalog-result-count" aria-live="polite">
+          {totalBases} bases · {totalMaps} mapas
+        </span>
+        <button type="button" class="catalog-reset" id="catalog-reset" hidden>Limpar</button>
       </div>
 
-      <div class="grid grid--3">
-        {home.quickLinks.map((item) => (
-          <a class="card card--interactive hub-card" href={withBase(item.href)}>
-            <div class="hub-card__top">
-              <span class="hub-card__num">{item.number}</span>
-              <span
-                class:list={[
-                  'badge',
-                  item.tag === 'Em validação' || item.tag === 'Em preparação'
-                    ? 'badge--warn'
-                    : 'badge--accent',
-                ]}
-              >
-                {item.tag}
-              </span>
+      <!-- Bases Catalog §01 - §13 -->
+      <div id="bases">
+        {themeGroups.map((g) => (
+          <section
+            class="cat"
+            id={`tema-${g.id}`}
+            data-cat-section
+            data-terms={norm([...g.articleTerms, ...g.articleTermsEn].join(' '))}
+            aria-labelledby={`tema-title-${g.id}`}
+          >
+            <div class="cat-meta">
+              <div class="cat-num">{g.sectionNum}</div>
+              <h2 class="cat-title" id={`tema-title-${g.id}`}>{g.title}</h2>
+              <p class="cat-desc">{g.summary}</p>
+              <div class="cat-count">
+                <span>
+                  <span class="cat-count-n" data-cat-count>{g.items.length}</span> bases
+                </span>
+                <span>
+                  {g.counts.aberto}p · {g.counts.sob_pedido}g · {g.counts.interno}i
+                </span>
+              </div>
+              <div class="cat-mini-bar" aria-hidden="true">
+                {ACCESS_ORDER.filter((a) => g.counts[a] > 0).map((a) => (
+                  <span class={`bar-seg--${a}`} style={`flex-grow: ${g.counts[a]}`}></span>
+                ))}
+              </div>
+              <details class="cat-terms">
+                <summary>Termos para artigos (PT / EN)</summary>
+                <p>
+                  <strong>PT:</strong> {g.articleTerms.join(' · ')}
+                </p>
+                <p lang="en">
+                  <strong>EN:</strong> {g.articleTermsEn.join(' · ')}
+                </p>
+              </details>
             </div>
-            <h3 class="hub-card__title">{item.title}</h3>
-            <p class="hub-card__desc"><RichText text={item.description} /></p>
-            <span class="hub-card__arrow" aria-hidden="true">Acessar →</span>
+
+            <div class="cat-list" data-cat-list>
+              {g.items.map((item, idx) => (
+                <details
+                  class="repo-item"
+                  data-row
+                  data-idx={idx}
+                  data-access={item.access}
+                  data-origin={item.origin.join(' ')}
+                  data-title={norm(item.title)}
+                  data-period={norm(item.period)}
+                  data-search={norm(
+                    [
+                      item.id,
+                      item.title,
+                      item.what,
+                      item.source,
+                      item.coverage,
+                      item.period,
+                      item.unit,
+                      item.format,
+                      item.license || '',
+                      g.title,
+                      ...g.articleTerms,
+                      ...g.articleTermsEn,
+                    ].join(' ')
+                  )}
+                >
+                  <summary class="repo-row">
+                    <span class={`repo-badge repo-badge--${item.access}`}>{ACCESS_SHORT[item.access]}</span>
+                    <div class="repo-body">
+                      <div class="repo-name">
+                        <span class="org">{item.source} /</span> {item.title}
+                        {item.derived && <span class="repo-flag">derivada</span>}
+                        {item.source.includes('rotina') && (
+                          <span class="repo-flag repo-flag--outline">rotina</span>
+                        )}
+                      </div>
+                      <p class="repo-desc">{item.what}</p>
+                    </div>
+                    <div class="repo-delta">
+                      {item.coverage}
+                      <span>{item.period}</span>
+                    </div>
+                  </summary>
+
+                  <div class="repo-detail">
+                    <dl class="detail-grid">
+                      <div>
+                        <dt>ID</dt>
+                        <dd><code>{item.id}</code></dd>
+                      </div>
+                      <div>
+                        <dt>Unidade</dt>
+                        <dd>{item.unit}</dd>
+                      </div>
+                      <div>
+                        <dt>Geometria</dt>
+                        <dd>{item.geometry.join(', ')}</dd>
+                      </div>
+                      <div>
+                        <dt>Formato</dt>
+                        <dd>{item.format}</dd>
+                      </div>
+                      <div>
+                        <dt>Origem</dt>
+                        <dd>{item.origin.map((o) => originLabel[o]).join(', ')}</dd>
+                      </div>
+                      {item.license && (
+                        <div>
+                          <dt>Licença</dt>
+                          <dd>{item.license}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    <div class="detail-actions">
+                      <button type="button" class="mini-btn" data-copy-id={item.id}>
+                        Copiar ID
+                      </button>
+                      <button
+                        type="button"
+                        class="mini-btn"
+                        data-pick={item.id}
+                        data-pick-title={item.title}
+                        data-pick-access={item.access}
+                      >
+                        + Marcar
+                      </button>
+                    </div>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <!-- Maps Section §14 (168 plates across 36 series) -->
+      <section class="cat" id="mapas" data-map-section aria-labelledby="mapas-titulo">
+        <div class="cat-meta">
+          <div class="cat-num">§{pad2(themeGroups.length + 1)}</div>
+          <h2 class="cat-title" id="mapas-titulo">Atlas Essencial Geo</h2>
+          <p class="cat-desc">
+            {mapas.intro} Clique em qualquer série à direita para abrir a lista completa das pranchas.
+          </p>
+          <div class="cat-count">
+            <span><span data-map-count>{totalMaps}</span> pranchas</span>
+            <span>{seriesGroups.length} séries</span>
+          </div>
+          <div class="cat-mini-bar" aria-hidden="true">
+            <span class="bar-seg--aberto" style={`flex-grow: ${mapStatusCounts.publicado}`}></span>
+            <span class="bar-seg--sob_pedido" style={`flex-grow: ${mapStatusCounts.em_preparacao}`}></span>
+            <span class="bar-seg--interno" style={`flex-grow: ${mapStatusCounts.reservado}`}></span>
+          </div>
+
+          <div class="map-filter-pills" role="group" aria-label="Filtrar pranchas por situação">
+            <button type="button" class="pill-btn is-active" data-map-status="">
+              Todos ({totalMaps})
+            </button>
+            <button type="button" class="pill-btn" data-map-status="publicado">
+              Publicados ({mapStatusCounts.publicado})
+            </button>
+            <button type="button" class="pill-btn" data-map-status="em_preparacao">
+              Em prep. ({mapStatusCounts.em_preparacao})
+            </button>
+            <button type="button" class="pill-btn" data-map-status="reservado">
+              Reservados ({mapStatusCounts.reservado})
+            </button>
+          </div>
+
+          <a class="cat-meta-link" href={mapas.atlasUrl} target="_blank" rel="noopener noreferrer">
+            Abrir atlas Essencial Geo ↗
           </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Resumo: O que fizemos em 2026 -->
-  <section class="section" id="o-que-fizemos" aria-labelledby="entregas-2026-titulo">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-head__copy">
-          <p class="eyebrow">Síntese anual · 2026</p>
-          <h2 id="entregas-2026-titulo">
-            O que fizemos <span class="serif">em 2026</span>
-          </h2>
-          <p><RichText text={home.highlights2026.intro} /></p>
+          <br />
+          <a class="cat-meta-link" href={withBase('/mapas/')}>
+            Página dedicada de mapas →
+          </a>
         </div>
-      </div>
 
-      <ol class="timeline-list">
-        {home.highlights2026.items.map((item) => (
-          <li class="card timeline-row">
-            <div class="timeline-row__date">
-              <span class="timeline-date"><RichText text={item.dateLabel} /></span>
-              <span class="badge badge--accent">{item.label}</span>
-            </div>
-            <div class="timeline-row__body">
-              <h3>{item.title}</h3>
-              <p><RichText text={item.summary} /></p>
-            </div>
-            <div class="timeline-row__action">
-              {item.href && (
-                <a class="btn btn--outline btn--sm" href={withBase(item.href)}>
-                  Ver seção →
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+        <div class="series-list" data-series-list>
+          {seriesGroups.map((s) => (
+            <details
+              class="series-group"
+              data-series-group
+              data-series-search={norm(`${s.title} ${s.summary || ''}`)}
+            >
+              <summary class="series-head">
+                <div>
+                  <div class="series-title">{s.title}</div>
+                  {s.summary && <p class="series-summary">{s.summary}</p>}
+                </div>
+                <div class="series-right">
+                  <span class="series-bar" aria-hidden="true">
+                    {MAP_STATUS_ORDER.filter((st) => s.counts[st] > 0).map((st) => (
+                      <span
+                        class={
+                          st === 'publicado'
+                            ? 'bar-seg--aberto'
+                            : st === 'em_preparacao'
+                              ? 'bar-seg--sob_pedido'
+                              : 'bar-seg--interno'
+                        }
+                        style={`flex-grow: ${s.counts[st]}`}
+                      ></span>
+                    ))}
+                  </span>
+                  <span>
+                    <span data-series-count>{s.plates.length}</span> mapas
+                  </span>
+                </div>
+              </summary>
 
-  <!-- Sobre o Eixo 1 e Missão -->
-  <section class="section section--alt" aria-labelledby="sobre-eixo-titulo">
-    <div class="wrap about-grid">
-      <div>
-        <p class="eyebrow">Institucional</p>
-        <h2 id="sobre-eixo-titulo" class="block-title">{home.aboutAxis.title}</h2>
-        {home.aboutAxis.paragraphs.map((p) => (
-          <p class="about-p"><RichText text={p} /></p>
-        ))}
-      </div>
-
-      <div class="card">
-        <p class="eyebrow">Papel no centro</p>
-        <h3 class="mission-title">{home.aboutAxis.missionTitle}</h3>
-        <ul class="mission-list">
-          {home.aboutAxis.missionItems.map((item) => (
-            <li><RichText text={item} /></li>
+              <ul class="map-rows">
+                {s.plates.map((m) => (
+                  <li
+                    class="map-row"
+                    data-map-row
+                    data-map-status-val={m.status}
+                    data-search={norm(
+                      [
+                        pad3(m.number),
+                        m.title,
+                        m.status === 'publicado' ? m.subtitle || '' : '',
+                        m.status === 'publicado' ? m.coverage || '' : '',
+                        s.title,
+                      ].join(' ')
+                    )}
+                  >
+                    <span class="map-num">#{pad3(m.number)}</span>
+                    <div>
+                      <div class="map-title">{m.title}</div>
+                      {m.status === 'publicado' && (m.subtitle || m.coverage || m.url) && (
+                        <div class="map-sub">
+                          {m.subtitle && <span>{m.subtitle}</span>}
+                          {m.coverage && <span> · {m.coverage}</span>}
+                          {m.url && (
+                            <a href={m.url} target="_blank" rel="noopener noreferrer">
+                              Abrir prancha ↗
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <span class={`map-status map-status--${m.status}`}>
+                      {MAP_STATUS_LABEL[m.status]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bloco Equipe e contato integrado ao Início -->
-  <section class="section" id="equipe" aria-labelledby="equipe-titulo">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-head__copy">
-          <p class="eyebrow">Pessoas e contato</p>
-          <h2 id="equipe-titulo">
-            Equipe <span class="serif">e contato</span>
-          </h2>
-          <p><RichText text={team.intro} /></p>
         </div>
+      </section>
+
+      <!-- Empty Filter State -->
+      <div class="empty-state" id="empty-state" hidden>
+        Nenhum item encontrado com os filtros atuais. Limpe a busca ou altere o recorte de acesso/escopo.
       </div>
 
-      <div class="grid grid--3">
-        {team.coordination.map((person) => (
-          <article class="card person-card">
-            <span class="badge badge--accent">{person.role}</span>
-            <h3><RichText text={person.name} /></h3>
-            <p class="person-affil">{person.affiliation}</p>
-            <p class="person-focus"><RichText text={person.focus} /></p>
-            <p class="person-link">
-              {person.profileUrl ? (
-                <a href={person.profileUrl} target="_blank" rel="noopener noreferrer">
-                  Perfil acadêmico ↗
-                </a>
-              ) : (
-                person.profileNote && <RichText text={person.profileNote} />
-              )}
-            </p>
-          </article>
-        ))}
-
-        {team.members.map((person) => (
-          <article class="card person-card">
-            <span class="badge"><RichText text={person.role} /></span>
-            <h3><RichText text={person.name} /></h3>
-            <p class="person-affil"><RichText text={person.affiliation} /></p>
-            <p class="person-focus"><RichText text={person.focus} /></p>
-            <p class="person-link">
-              {person.profileUrl ? (
-                <a href={person.profileUrl} target="_blank" rel="noopener noreferrer">
-                  Perfil acadêmico ↗
-                </a>
-              ) : (
-                person.profileNote && <RichText text={person.profileNote} />
-              )}
-            </p>
-          </article>
-        ))}
-      </div>
-
-      <dl class="meta-grid contact-strip">
-        {team.contactChannels.map((ch) => (
-          <div class="meta-item">
-            <dt>{ch.label}</dt>
-            <dd>
-              {ch.href ? (
-                <a href={ch.href} target="_blank" rel="noopener noreferrer">
-                  {ch.value}
-                </a>
-              ) : (
-                <RichText text={ch.value} />
-              )}
-            </dd>
+      <!-- Ecosystem §15: PILAR-2b, Bulletins 2027, Subpages -->
+      <section class="cat" id="ecossistema" aria-labelledby="eco-titulo">
+        <div class="cat-meta">
+          <div class="cat-num">§{pad2(themeGroups.length + 2)}</div>
+          <h2 class="cat-title" id="eco-titulo">Ferramentas, boletins e rotas do portal</h2>
+          <p class="cat-desc">
+            Plataforma PILAR-2b, calendário mensal previsto para 2027 e acesso direto às demais páginas do portal.
+          </p>
+          <div class="cat-count">
+            <span>{toolsData.tools.length} ferramenta</span>
+            <span>{bulletins.length} boletins</span>
           </div>
-        ))}
-      </dl>
+          <p class="cat-desc" style="margin-top: 14px;">
+            <strong>Coordenação:</strong> {team.coordination[0].name} ({team.coordination[0].affiliation})
+            <br />
+            <strong>Organização:</strong> {team.members[0].name}
+          </p>
+        </div>
+
+        <div class="eco-blocks">
+          {toolsData.tools.map((tool) => (
+            <article class="tool-card">
+              <div class="tool-head">
+                <h3 class="tool-name">{tool.name}</h3>
+                <span class="tool-tag">
+                  {tool.status} · {tool.registration} · {tool.license}
+                </span>
+              </div>
+              <p class="tool-desc">{tool.description}</p>
+              <ul class="tool-caps">
+                {tool.capabilities.map((cap) => (
+                  <li>{cap}</li>
+                ))}
+                <li>Citação: {tool.howToCite}</li>
+              </ul>
+            </article>
+          ))}
+
+          <div>
+            <p class="panel-kicker" style="margin-bottom: 10px;">
+              Calendário 2027 em preparação · {bulletins.length} boletins planejados
+            </p>
+            <div class="bulletin-grid">
+              {bulletins.map((b) => (
+                <article class="bulletin-cell">
+                  <div class="bulletin-meta">
+                    #{b.numero} · {b.mes} · {b.tema}
+                  </div>
+                  <h3 class="bulletin-title">{b.titulo}</h3>
+                  <p class="bulletin-src">{b.fonteDados}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="panel-kicker" style="margin-bottom: 10px;">
+              Outras páginas detalhadas do portal
+            </p>
+            <div class="subpages-grid">
+              {subpages.map((nav) => (
+                <a class="subpage-card" href={withBase(nav.href)}>
+                  <strong>{nav.label}</strong>
+                  {nav.description && (
+                    <span>{nav.description.replace(/\s*\[EXEMPLO\]/g, '').trim()}</span>
+                  )}
+                  <em>Abrir página →</em>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div>
+        <p class="footer-title">{site.portalName}</p>
+        <p>{site.footer.acknowledgment}</p>
+        <p>{site.footer.contactLine}</p>
+      </div>
+      <div class="footer-links" aria-label="Links externos do CP2b">
+        {site.footer.links
+          .filter((l) => l.url)
+          .map((l) => (
+            <a href={l.url!} target="_blank" rel="noopener noreferrer">
+              {l.label} ↗
+            </a>
+          ))}
+      </div>
+    </footer>
+
+    <!-- Floating Second-Brain Pick Tray -->
+    <div class="pick-tray" data-tray hidden>
+      <p>
+        <strong data-tray-n>0</strong> <span data-tray-word>bases marcadas</span>
+      </p>
+      <button type="button" class="mini-btn is-picked" data-tray-copy>Copiar seleção</button>
+      <button type="button" class="mini-btn" data-tray-clear>Limpar</button>
+      <span class="pick-status" role="status" data-tray-status></span>
     </div>
-  </section>
-</BaseLayout>
 
-<style>
-  .hero {
-    background: var(--night);
-    color: var(--ink-inverse);
-    padding-top: calc(var(--head-h) + 4rem);
-    padding-bottom: 4rem;
-    border-bottom: 1px solid #2b2723;
-  }
+    <script is:inline>
+      (() => {
+        const html = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle');
+        const syncThemeIcons = (theme) => {
+          if (!themeBtn) return;
+          const sun = themeBtn.querySelector('.tt-light');
+          const moon = themeBtn.querySelector('.tt-dark');
+          if (sun) sun.classList.toggle('tt-active', theme === 'light');
+          if (moon) moon.classList.toggle('tt-active', theme !== 'light');
+        };
+        syncThemeIcons(html.getAttribute('data-theme') || 'light');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            syncThemeIcons(next);
+            try {
+              localStorage.setItem('hermes-theme', next);
+            } catch (e) {}
+          });
+        }
 
-  .hero-body {
-    max-width: 56rem;
-    margin-inline: 0;
-  }
+        const norm = (s) =>
+          (s || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
 
-  .hero-eyebrow {
-    margin: 0 0 0.85rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
+        const searchInput = document.getElementById('catalog-search');
+        const originSelect = document.getElementById('origin-select');
+        const sortSelect = document.getElementById('sort-select');
+        const resultCountEl = document.getElementById('catalog-result-count');
+        const resetBtn = document.getElementById('catalog-reset');
+        const emptyEl = document.getElementById('empty-state');
 
-  .hero-title {
-    margin: 0 0 0.75rem;
-    font-size: clamp(2.6rem, 6vw, 4.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    color: #ffffff;
-  }
+        const scopeBtns = Array.from(document.querySelectorAll('[data-scope]'));
+        const accessBtns = Array.from(document.querySelectorAll('[data-access]'));
+        const mapStatusBtns = Array.from(document.querySelectorAll('[data-map-status]'));
 
-  .hero-title .serif {
-    color: var(--sand);
-  }
+        const catSections = Array.from(document.querySelectorAll('[data-cat-section]'));
+        const mapSection = document.querySelector('[data-map-section]');
+        const mapCountEl = document.querySelector('[data-map-count]');
+        const seriesGroups = Array.from(document.querySelectorAll('[data-series-group]'));
 
-  .hero-kicker {
-    margin: 0 0 0.85rem;
-    font-size: clamp(1.12rem, 1.9vw, 1.38rem);
-    font-weight: 500;
-    color: var(--ink-inverse);
-  }
+        const ACCESS_RANK = { aberto: 0, sob_pedido: 1, interno: 2 };
+        let scope = 'all';
+        let accessFilter = '';
+        let mapStatusFilter = '';
 
-  .hero-lead {
-    margin: 0 0 2rem;
-    font-size: 1.02rem;
-    color: var(--muted-inverse);
-    max-width: 48rem;
-  }
+        // Load initial URL query state
+        const urlParams = new URLSearchParams(location.search);
+        if (urlParams.get('q') && searchInput) searchInput.value = urlParams.get('q');
+        if (['all', 'bases', 'mapas'].includes(urlParams.get('escopo') || '')) {
+          scope = urlParams.get('escopo');
+        }
+        if (['aberto', 'sob_pedido', 'interno'].includes(urlParams.get('acesso') || '')) {
+          accessFilter = urlParams.get('acesso');
+        }
+        if (urlParams.get('origem') && originSelect) {
+          originSelect.value = urlParams.get('origem');
+        }
+        if (['publicado', 'em_preparacao', 'reservado'].includes(urlParams.get('mapa') || '')) {
+          mapStatusFilter = urlParams.get('mapa');
+        }
 
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
+        const syncSegmented = (btns, attr, activeVal) => {
+          btns.forEach((b) => b.classList.toggle('is-active', b.getAttribute(attr) === activeVal));
+        };
 
-  .statement-grid {
-    display: grid;
-    grid-template-columns: minmax(140px, 0.28fr) minmax(0, 1fr);
-    gap: 1rem 2rem;
-    align-items: baseline;
-    margin-bottom: 2.5rem;
-  }
+        const sortRows = () => {
+          const mode = sortSelect ? sortSelect.value : 'default';
+          catSections.forEach((sec) => {
+            const list = sec.querySelector('[data-cat-list]');
+            if (!list) return;
+            const listRows = Array.from(list.children);
+            listRows.sort((a, b) => {
+              if (mode === 'name') {
+                return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+              }
+              if (mode === 'access') {
+                const diff =
+                  (ACCESS_RANK[a.dataset.access] ?? 9) - (ACCESS_RANK[b.dataset.access] ?? 9);
+                return diff !== 0 ? diff : (a.dataset.title || '').localeCompare(b.dataset.title || '');
+              }
+              if (mode === 'period') {
+                return (b.dataset.period || '').localeCompare(a.dataset.period || '');
+              }
+              return Number(a.dataset.idx) - Number(b.dataset.idx);
+            });
+            listRows.forEach((node) => list.appendChild(node));
+          });
+        };
 
-  .statement-big {
-    margin: 0;
-    font-size: clamp(1.35rem, 2.5vw, 2rem);
-    line-height: 1.28;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
+        const applyFilters = () => {
+          const q = norm(searchInput ? searchInput.value : '');
+          const orig = originSelect ? originSelect.value : '';
+          const showBases = scope !== 'mapas';
+          const showMaps = scope !== 'bases';
 
-  .statement-source {
-    margin: 1rem 0 0;
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
+          let shownBases = 0;
+          catSections.forEach((sec) => {
+            if (!showBases) {
+              sec.hidden = true;
+              return;
+            }
+            const secRows = Array.from(sec.querySelectorAll('[data-row]'));
+            let secCount = 0;
+            secRows.forEach((row) => {
+              const okQ = !q || (row.dataset.search || '').includes(q);
+              const okAcc = !accessFilter || row.dataset.access === accessFilter;
+              const okOrig = !orig || (row.dataset.origin || '').split(' ').includes(orig);
+              const visible = okQ && okAcc && okOrig;
+              row.hidden = !visible;
+              if (visible) {
+                secCount += 1;
+                shownBases += 1;
+              }
+            });
+            const secCountEl = sec.querySelector('[data-cat-count]');
+            if (secCountEl) secCountEl.textContent = String(secCount);
+            sec.hidden = secCount === 0;
+          });
 
-  .hub-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.9rem;
-  }
+          let shownMaps = 0;
+          if (mapSection) {
+            if (!showMaps) {
+              mapSection.hidden = true;
+            } else {
+              const autoOpenSeries = Boolean(q || mapStatusFilter);
+              seriesGroups.forEach((sg) => {
+                const sRows = Array.from(sg.querySelectorAll('[data-map-row]'));
+                let sCount = 0;
+                const seriesMatch = q && (sg.dataset.seriesSearch || '').includes(q);
+                sRows.forEach((mr) => {
+                  const okQ = !q || seriesMatch || (mr.dataset.search || '').includes(q);
+                  const okSt = !mapStatusFilter || mr.dataset.mapStatusVal === mapStatusFilter;
+                  const visible = okQ && okSt;
+                  mr.hidden = !visible;
+                  if (visible) {
+                    sCount += 1;
+                    shownMaps += 1;
+                  }
+                });
+                const scEl = sg.querySelector('[data-series-count]');
+                if (scEl) scEl.textContent = String(sCount);
+                sg.hidden = sCount === 0;
+                if (autoOpenSeries && sCount > 0) {
+                  sg.open = true;
+                } else if (!autoOpenSeries) {
+                  sg.open = false;
+                }
+              });
+              if (mapCountEl) mapCountEl.textContent = String(shownMaps);
+              mapSection.hidden = shownMaps === 0;
+            }
+          }
 
-  .hub-card__num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.45rem;
-    line-height: 1;
-    color: var(--muted);
-  }
+          syncSegmented(scopeBtns, 'data-scope', scope);
+          syncSegmented(accessBtns, 'data-access', accessFilter);
+          syncSegmented(mapStatusBtns, 'data-map-status', mapStatusFilter);
 
-  .hub-card__title {
-    margin: 0 0 0.45rem;
-    font-size: 1.15rem;
-    color: var(--ink);
-  }
+          if (resultCountEl) {
+            if (scope === 'bases') {
+              resultCountEl.textContent = `${shownBases} bases`;
+            } else if (scope === 'mapas') {
+              resultCountEl.textContent = `${shownMaps} mapas`;
+            } else {
+              resultCountEl.textContent = `${shownBases} bases · ${shownMaps} mapas`;
+            }
+          }
 
-  .hub-card__desc {
-    margin: 0 0 1.1rem;
-    font-size: 0.92rem;
-    color: var(--ink-2);
-    flex-grow: 1;
-  }
+          const hasActiveFilter = Boolean(
+            q || scope !== 'all' || accessFilter || orig || mapStatusFilter
+          );
+          if (resetBtn) resetBtn.hidden = !hasActiveFilter;
+          if (emptyEl) emptyEl.hidden = shownBases + shownMaps > 0;
 
-  .hub-card__arrow {
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: var(--accent-strong);
-  }
+          const nextUrl = new URLSearchParams();
+          if (q) nextUrl.set('q', searchInput.value.trim());
+          if (scope !== 'all') nextUrl.set('escopo', scope);
+          if (accessFilter) nextUrl.set('acesso', accessFilter);
+          if (orig) nextUrl.set('origem', orig);
+          if (mapStatusFilter) nextUrl.set('mapa', mapStatusFilter);
+          const qs = nextUrl.toString();
+          history.replaceState(null, '', qs ? `?${qs}` : location.pathname + location.hash);
+        };
 
-  .timeline-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.9rem;
-  }
+        if (searchInput) searchInput.addEventListener('input', applyFilters);
+        if (originSelect) originSelect.addEventListener('change', applyFilters);
+        if (sortSelect) {
+          sortSelect.addEventListener('change', () => {
+            sortRows();
+            applyFilters();
+          });
+        }
+        scopeBtns.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            scope = btn.getAttribute('data-scope') || 'all';
+            applyFilters();
+          })
+        );
+        accessBtns.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            accessFilter = btn.getAttribute('data-access') || '';
+            if (accessFilter && scope === 'mapas') scope = 'all';
+            applyFilters();
+          })
+        );
+        mapStatusBtns.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            mapStatusFilter = btn.getAttribute('data-map-status') || '';
+            if (mapStatusFilter && scope === 'bases') scope = 'all';
+            applyFilters();
+          })
+        );
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            if (originSelect) originSelect.value = '';
+            if (sortSelect) sortSelect.value = 'default';
+            scope = 'all';
+            accessFilter = '';
+            mapStatusFilter = '';
+            sortRows();
+            applyFilters();
+          });
+        }
 
-  .timeline-row {
-    display: grid;
-    grid-template-columns: minmax(180px, 0.35fr) minmax(0, 1fr) auto;
-    gap: 0.85rem 1.5rem;
-    align-items: center;
-  }
+        // Copy dataset ID buttons
+        document.querySelectorAll('[data-copy-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-copy-id') || '';
+            try {
+              await navigator.clipboard.writeText(id);
+              btn.textContent = 'Copiado ✓';
+              setTimeout(() => {
+                btn.textContent = 'Copiar ID';
+              }, 1400);
+            } catch (e) {}
+          });
+        });
 
-  .timeline-row__date {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-  }
+        // Second-Brain Pick Tray
+        const PICK_STORE = 'eixo1-hermes-picks';
+        const pickBtns = Array.from(document.querySelectorAll('[data-pick]'));
+        const trayEl = document.querySelector('[data-tray]');
+        const trayN = document.querySelector('[data-tray-n]');
+        const trayWord = document.querySelector('[data-tray-word]');
+        const trayCopy = document.querySelector('[data-tray-copy]');
+        const trayClear = document.querySelector('[data-tray-clear]');
+        const trayStatus = document.querySelector('[data-tray-status]');
 
-  .timeline-date {
-    font-weight: 700;
-    font-size: 0.92rem;
-    color: var(--ink);
-  }
+        let pickedIds = [];
+        try {
+          const saved = JSON.parse(localStorage.getItem(PICK_STORE) || '[]');
+          if (Array.isArray(saved)) pickedIds = saved;
+        } catch (e) {}
 
-  .timeline-row__body h3 {
-    margin: 0 0 0.3rem;
-    font-size: 1.08rem;
-    color: var(--ink);
-  }
+        const syncPicks = () => {
+          const set = new Set(pickedIds);
+          pickBtns.forEach((b) => {
+            const on = set.has(b.getAttribute('data-pick'));
+            b.classList.toggle('is-picked', on);
+            b.textContent = on ? 'Marcada ✓' : '+ Marcar';
+          });
+          if (trayEl && trayN && trayWord) {
+            trayEl.hidden = pickedIds.length === 0;
+            trayN.textContent = String(pickedIds.length);
+            trayWord.textContent = pickedIds.length === 1 ? 'base marcada' : 'bases marcadas';
+          }
+          try {
+            localStorage.setItem(PICK_STORE, JSON.stringify(pickedIds));
+          } catch (e) {}
+        };
 
-  .timeline-row__body p {
-    margin: 0;
-    font-size: 0.92rem;
-    color: var(--ink-2);
-  }
+        pickBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-pick') || '';
+            if (!id) return;
+            if (pickedIds.includes(id)) {
+              pickedIds = pickedIds.filter((x) => x !== id);
+            } else {
+              pickedIds = [...pickedIds, id];
+            }
+            if (trayStatus) trayStatus.textContent = '';
+            syncPicks();
+          });
+        });
 
-  .about-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 2rem;
-    align-items: start;
-  }
+        if (trayCopy) {
+          trayCopy.addEventListener('click', async () => {
+            const byId = new Map(
+              pickBtns.map((b) => [
+                b.getAttribute('data-pick'),
+                { title: b.getAttribute('data-pick-title'), access: b.getAttribute('data-pick-access') },
+              ])
+            );
+            const lines = pickedIds.map((id) => {
+              const info = byId.get(id);
+              return info ? `- ${id} — ${info.title} (${info.access})` : `- ${id}`;
+            });
+            const text = `Bases selecionadas — Eixo 1 CP2b (${lines.length}):\n${lines.join('\n')}`;
+            try {
+              await navigator.clipboard.writeText(text);
+              if (trayStatus) trayStatus.textContent = 'Lista copiada ✓';
+            } catch (e) {}
+          });
+        }
 
-  .block-title {
-    margin: 0 0 0.85rem;
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    color: var(--ink);
-  }
+        if (trayClear) {
+          trayClear.addEventListener('click', () => {
+            pickedIds = [];
+            if (trayStatus) trayStatus.textContent = '';
+            syncPicks();
+          });
+        }
 
-  .about-p {
-    margin: 0 0 1rem;
-    color: var(--ink-2);
-  }
-
-  .mission-title {
-    margin: 0 0 0.85rem;
-    font-size: 1.15rem;
-    color: var(--ink);
-  }
-
-  .mission-list {
-    margin: 0;
-    padding-left: 1.2rem;
-    display: grid;
-    gap: 0.6rem;
-    color: var(--ink-2);
-  }
-
-  .person-card h3 {
-    margin: 0.7rem 0 0.2rem;
-    font-size: 1.12rem;
-    color: var(--ink);
-  }
-
-  .person-affil {
-    margin: 0 0 0.6rem;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .person-focus {
-    margin: 0 0 0.75rem;
-    font-size: 0.9rem;
-    color: var(--ink-2);
-  }
-
-  .person-link {
-    margin: 0;
-    font-size: 0.85rem;
-  }
-
-  .contact-strip {
-    margin-top: 1.5rem;
-    background: var(--paper);
-  }
-
-  @media (max-width: 820px) {
-    .statement-grid,
-    .timeline-row,
-    .about-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+        applyFilters();
+        syncPicks();
+      })();
+    </script>
+  </body>
+</html>
